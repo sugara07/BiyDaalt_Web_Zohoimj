@@ -1,0 +1,13 @@
+.lab6 { background: #eef3f5; }
+.lab6-panel { background: #fff; border: 1px solid #dce3e9; border-radius: 16px; padding: 24px; margin: 18px 0; min-width: 0; }
+.lab6-panel h3 { margin-bottom: 16px; }
+.lab6-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.lab6-secondary { padding: 10px 16px; border: 1px solid #102747; border-radius: 9px; background: white; color: #102747; cursor: pointer; }
+.lab6-scroll { overflow-x: auto; }
+.lab6 form { max-width: 560px; gap: 14px; }
+.lab6 form button { justify-self: start; }
+.lab6 [role="status"] { min-height: 1.5em; margin: 12px 0; font-size: .95rem; }
+.lab6 [data-state="error"] { color: #a12626; }
+.lab6 [data-state="success"] { color: #245c38; }
+.lab6 small { color: #5e6d79; }
+@media (max-width: 600px) { .lab6-panel { padding: 16px; } }

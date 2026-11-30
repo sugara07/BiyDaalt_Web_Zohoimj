@@ -1,0 +1,10 @@
+HTTP requests via Python bridge to real local server; browser localhost blocked.
+GET http://127.0.0.1:8000/fragments/news-notice.html → 200
+GET http://127.0.0.1:8000/data/news.json → 200
+GET http://127.0.0.1:8000/data/empty-news.json → 200
+GET http://127.0.0.1:8000/data/missing.json → 404
+GET http://127.0.0.1:8000/fragments/missing.html → 404
+GET http://127.0.0.1:8000/fragments/news-notice.html → 200
+GET http://127.0.0.1:8000/data/news.json → 200
+POST http://127.0.0.1:8000/api/feedback → 200 {"name":"Тест","message":"Туршилтын санал"} {"message": "Туршилтын санал хүлээн авлаа.", "saved": false}
+POST http://127.0.0.1:8000/api/feedback → 400 {"name":"","message":""} {"message": "Нэр 2–60, санал 5–300 тэмдэгт байна.", "saved": false}

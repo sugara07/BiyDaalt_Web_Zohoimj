@@ -21,3 +21,6 @@
 
 ## Lab 5
 [Лабораторийн ажлын тайлбар, туршилт](lab5/README.md). [Бууз, хуушуурын сонголт](index.html#lab5-choice).
+
+## Lab 6 — AJAX ба JSON
+[Ажиллуулах заавар, туршилт](lab6/README.md). [Мэдээ ба санал хүсэлт](news.html#lab6-news). POST ашиглахдаа `python server.py` ажиллуулна.
