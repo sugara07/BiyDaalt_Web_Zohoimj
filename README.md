@@ -8,7 +8,7 @@
 - `contact.html` — холбоо барих жишээ, HTML маягт
 - `sitemap.html` — багийн 30 хуудасны бүтэц, төлөв
 
-**Нээх:** VS Code Live Server ашиглах эсвэл `index.html` файлыг браузераар нээнэ. Эдгээр HTML хуудас JavaScript ачаалахгүй. `js/app.js` нь өмнөх `main` branch-ээс өвлөгдсөн боловч 1-р шатны хуудсанд холбогдоогүй, эцсийн шат-1 багцаас хасна.
+**Нээх:** VS Code Live Server ашиглах эсвэл `index.html` файлыг браузераар нээнэ. Анхны 1-р шатны хувилбар JavaScript ачаалахгүй байсан; одоо нүүр хуудас Lab 5-ын JavaScript-ийг ачаална. `js/app.js` нь өмнөх `main` branch-ээс өвлөгдсөн боловч 1-р шатны хуудсанд холбогдоогүй, эцсийн шат-1 багцаас хасна.
 
 ## Судалгааны эх сурвалж
 [docs/restaurant-research.md](docs/restaurant-research.md) — Modern Nomads, Хаан Бууз, Din Tai Fung, Wagamama.
@@ -18,3 +18,6 @@
 
 ## Lab 4
 [Лабораторийн ажлын тайлбар](lab4/README.md). Хөдөлгөөнт дүрслэл: [news.html](news.html#lab4-animation).
+
+## Lab 5
+[Лабораторийн ажлын тайлбар, туршилт](lab5/README.md). [Бууз, хуушуурын сонголт](index.html#lab5-choice).
