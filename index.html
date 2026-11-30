@@ -121,43 +121,49 @@
   </section>
 
   <section class="section lab5" id="lab5-choice" aria-labelledby="lab5-title">
-    <div class="wrap">
-      <p class="section-kicker">ТАНЫ СОНГОЛТ</p>
-      <h2 id="lab5-title">Та аль хоолыг илүүд үздэг вэ?</h2>
-      <p>Дуртай хоолоо сонгож, хоёр хоолны сонголтын харьцааг хараарай.</p>
-      <div class="lab5-options">
-        <article class="lab5-card">
-          <img src="img/buuz.svg" alt="Ууранд жигнэсэн бууз" width="720" height="540">
-          <h3>Бууз</h3>
-          <p>Үхрийн мах, сонгинотой. 5 ширхэг · 9,500₮</p>
-          <p class="lab5-percent" id="buuzPercent">50%</p>
-          <p>Санал: <span id="buuzCount">0</span></p>
-          <button class="btn" id="buuzButton" type="button">Бууз сонгох</button>
-        </article>
-        <article class="lab5-card">
-          <img src="img/khuushuur.svg" alt="Алтан шаргал хуушуур" width="720" height="540">
-          <h3>Хуушуур</h3>
-          <p>Шүүслэг, шарсан. 3 ширхэг · 10,500₮</p>
-          <p class="lab5-percent" id="huushuurPercent">50%</p>
-          <p>Санал: <span id="huushuurCount">0</span></p>
-          <button class="btn" id="huushuurButton" type="button">Хуушуур сонгох</button>
-        </article>
-      </div>
-      <div class="lab5-result" aria-live="polite" aria-atomic="true">
-        <div class="lab5-labels">
-          <span>Бууз</span>
-          <span>Хуушуур</span>
+        <div class="wrap">
+          <p class="section-kicker">ТАНЫ СОНГОЛТ</p>
+          <h2 id="lab5-title">Та аль хоолыг илүүд үздэг вэ?</h2>
+          <p class="lab5-intro">Дуртай хоолоо сонгож, хоёр хоолны харьцаа хэрхэн өөрчлөгдөхийг хараарай.</p>
+
+          <div class="lab5-visuals" aria-hidden="true">
+            <div class="lab5-visual lab5-visual-buuz" id="buuzBar">
+              <span class="lab5-visual-title">Бууз</span>
+              <img src="img/buuz.svg" alt="" width="720" height="540">
+            </div>
+            <div class="lab5-visual lab5-visual-huushuur" id="huushuurBar">
+              <span class="lab5-visual-title">Хуушуур</span>
+              <img src="img/khuushuur.svg" alt="" width="720" height="540">
+            </div>
+          </div>
+
+          <div class="lab5-meter" aria-hidden="true">
+            <div class="lab5-meter-buuz" id="buuzMeter"></div>
+            <div class="lab5-meter-huushuur" id="huushuurMeter"></div>
+          </div>
+
+          <div class="lab5-options">
+            <article class="lab5-card">
+              <h3>Бууз</h3>
+              <p>Үхрийн мах, сонгинотой. 5 ширхэг · 9,500₮</p>
+              <p class="lab5-percent" id="buuzPercent">50%</p>
+              <p>Санал: <span id="buuzCount">0</span></p>
+              <button class="btn" id="buuzButton" type="button">Бууз сонгох</button>
+            </article>
+            <article class="lab5-card">
+              <h3>Хуушуур</h3>
+              <p>Шүүслэг, шарсан. 3 ширхэг · 10,500₮</p>
+              <p class="lab5-percent" id="huushuurPercent">50%</p>
+              <p>Санал: <span id="huushuurCount">0</span></p>
+              <button class="btn" id="huushuurButton" type="button">Хуушуур сонгох</button>
+            </article>
+          </div>
+
+          <p class="lab5-total" role="status" aria-live="polite" aria-atomic="true">Нийт санал: <strong id="totalCount">0</strong><span class="lab5-sr-only" id="voteSummary">, Бууз 50%, Хуушуур 50%</span></p>
+          <button class="lab5-reset" id="resetButton" type="button">Дахин эхлүүлэх</button>
+          <p class="lab5-note">Түр төлөв: хуудсыг дахин ачаалахад санал арилна.</p>
         </div>
-        <div class="lab5-bar" aria-hidden="true">
-          <div id="buuzBar"></div>
-          <div id="huushuurBar"></div>
-        </div>
-        <p>Нийт санал: <strong id="totalCount">0</strong></p>
-      </div>
-      <button class="lab5-reset" id="resetButton" type="button">Дахин эхлүүлэх</button>
-      <p class="lab5-note">Сонголт зөвхөн энэ хуудсанд түр хадгалагдана. Хуудсыг дахин ачаалахад арилна. Энэ нь бодит санал асуулга, хоолны захиалга биш.</p>
-    </div>
-  </section>
+      </section>
 
   <section class="section story-section" id="story" aria-labelledby="story-title">
     <div class="wrap story-grid">

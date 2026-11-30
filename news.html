@@ -46,7 +46,10 @@
           <h2 id="lab6-title">Шинэ мэдээ ба санал хүсэлт</h2>
           <div class="lab6-panel">
             <h3>Онцлох мэдээлэл</h3>
-            <button class="btn" id="loadNotice" type="button">Мэдээлэл ачаалах</button>
+            <div class="lab6-actions">
+              <button class="btn" id="loadNotice" type="button">Мэдээлэл ачаалах</button>
+              <button class="lab6-secondary" id="noticeError" type="button">GET алдаа турших</button>
+            </div>
             <p id="noticeStatus" role="status"></p>
             <div id="noticeContent"></div>
           </div>
@@ -56,6 +59,7 @@
             <div class="lab6-actions">
               <button class="btn" id="loadNews" type="button">Мэдээ шинэчлэх</button>
               <button class="lab6-secondary" id="loadEmpty" type="button">Хоосон жагсаалт</button>
+              <button class="lab6-secondary" id="newsError" type="button">GET алдаа турших</button>
             </div>
             <p id="newsStatus" role="status"></p>
             <div class="lab6-scroll" tabindex="0" aria-label="Мэдээний хүснэгт">
@@ -67,7 +71,10 @@
             <form id="newsFeedback">
               <label>Нэр <input name="name" required maxlength="60" minlength="2"></label>
               <label>Санал <textarea name="message" required minlength="5" maxlength="300" rows="3"></textarea></label>
-              <button class="btn" id="sendFeedback" type="submit">Санал илгээх</button>
+              <div class="lab6-actions">
+                <button class="btn" id="sendFeedback" type="submit">Санал илгээх</button>
+                <button class="lab6-secondary" id="postError" type="button">POST алдаа турших</button>
+              </div>
             </form>
             <p id="postStatus" role="status"></p>
             <small>Туршилтын маягт. Сервер саналын хариу өгөх боловч хадгалахгүй.</small>

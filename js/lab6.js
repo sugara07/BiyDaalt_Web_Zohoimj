@@ -7,14 +7,24 @@ function showStatus(element, state, message) {
   element.textContent = message;
 }
 
-async function loadNotice() {
-  const button = document.getElementById('loadNotice');
+function request(url, options = {}) {
+  return fetch(url, { ...options, cache: 'no-store', signal: AbortSignal.timeout(10000) });
+}
+
+function errorMessage(error) {
+  if (error.name === 'TimeoutError') return 'Хүсэлтийн хугацаа дууслаа.';
+  if (error instanceof TypeError) return 'Сүлжээний холболтоо шалгана уу.';
+  return error.message;
+}
+
+async function loadNotice(url) {
+  const buttons = [document.getElementById('loadNotice'), document.getElementById('noticeError')];
   const content = document.getElementById('noticeContent');
-  button.disabled = true;
+  buttons.forEach(button => button.disabled = true);
   content.textContent = '';
   showStatus(noticeStatus, 'loading', 'Ачаалж байна...');
   try {
-    const response = await fetch('fragments/news-notice.html');
+    const response = await request(url);
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const html = await response.text();
     if (!html.trim()) {
@@ -25,14 +35,14 @@ async function loadNotice() {
       showStatus(noticeStatus, 'success', 'Мэдээлэл ачаалагдлаа.');
     }
   } catch (error) {
-    showStatus(noticeStatus, 'error', 'Ачаалах боломжгүй: ' + error.message);
+    showStatus(noticeStatus, 'error', 'Ачаалах боломжгүй: ' + errorMessage(error));
   } finally {
-    button.disabled = false;
+    buttons.forEach(button => button.disabled = false);
   }
 }
 
 async function loadNews(url) {
-  const buttons = [document.getElementById('loadNews'), document.getElementById('loadEmpty')];
+  const buttons = [document.getElementById('loadNews'), document.getElementById('loadEmpty'), document.getElementById('newsError')];
   const table = document.getElementById('newsTable');
   const rows = document.getElementById('newsRows');
   buttons.forEach(button => button.disabled = true);
@@ -40,7 +50,7 @@ async function loadNews(url) {
   table.hidden = true;
   showStatus(newsStatus, 'loading', 'Мэдээ ачаалж байна...');
   try {
-    const response = await fetch(url);
+    const response = await request(url);
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const news = await response.json();
     if (!Array.isArray(news)) throw new Error('JSON массив биш');
@@ -49,7 +59,7 @@ async function loadNews(url) {
       return;
     }
     for (const item of news) {
-      if (typeof item.id !== 'number' || typeof item.title !== 'string' ||
+      if (!item || typeof item.id !== 'number' || typeof item.title !== 'string' ||
           typeof item.category !== 'string' || typeof item.views !== 'number' ||
           typeof item.date !== 'string' || typeof item.published !== 'boolean') {
         throw new Error('Өгөгдлийн төрөл буруу');
@@ -68,39 +78,55 @@ async function loadNews(url) {
     showStatus(newsStatus, 'success', news.length + ' мэдээ ачаалагдлаа.');
   } catch (error) {
     rows.textContent = '';
-    showStatus(newsStatus, 'error', 'Ачаалах боломжгүй: ' + error.message);
+    showStatus(newsStatus, 'error', 'Ачаалах боломжгүй: ' + errorMessage(error));
   } finally {
     buttons.forEach(button => button.disabled = false);
   }
 }
 
-async function sendFeedback(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = document.getElementById('sendFeedback');
-  const data = { name: form.elements.name.value.trim(), message: form.elements.message.value.trim() };
-  button.disabled = true;
+async function sendFeedback(data, form) {
+  const buttons = [document.getElementById('sendFeedback'), document.getElementById('postError')];
+  buttons.forEach(button => button.disabled = true);
   showStatus(postStatus, 'loading', 'Илгээж байна...');
   try {
-    const response = await fetch('/api/feedback', {
+    const response = await request('/api/feedback', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error('HTTP ' + response.status + ': ' + result.message);
+    const isJson = (response.headers.get('Content-Type') || '').includes('application/json');
+    let result = null;
+    if (isJson) {
+      try { result = await response.json(); } catch (error) {
+        if (error.name !== 'SyntaxError') throw error;
+      }
+    }
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status + (result && result.message ? ': ' + result.message : ''));
+    }
+    if (!result || typeof result.message !== 'string' || result.saved !== false) {
+      throw new Error('Серверийн JSON хариу буруу байна.');
+    }
     showStatus(postStatus, 'success', result.message + ' Хадгалаагүй.');
-    form.reset();
+    if (form) form.reset();
   } catch (error) {
-    showStatus(postStatus, 'error', 'Илгээж чадсангүй: ' + error.message);
+    showStatus(postStatus, 'error', 'Илгээж чадсангүй: ' + errorMessage(error));
   } finally {
-    button.disabled = false;
+    buttons.forEach(button => button.disabled = false);
   }
 }
 
-document.getElementById('loadNotice').addEventListener('click', loadNotice);
+document.getElementById('loadNotice').addEventListener('click', () => loadNotice('fragments/news-notice.html'));
+document.getElementById('noticeError').addEventListener('click', () => loadNotice('fragments/missing.html'));
 document.getElementById('loadNews').addEventListener('click', () => loadNews('data/news.json'));
 document.getElementById('loadEmpty').addEventListener('click', () => loadNews('data/empty-news.json'));
-document.getElementById('newsFeedback').addEventListener('submit', sendFeedback);
-loadNotice();
+document.getElementById('newsError').addEventListener('click', () => loadNews('data/missing.json'));
+document.getElementById('newsFeedback').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = { name: form.elements.name.value.trim(), message: form.elements.message.value.trim() };
+  sendFeedback(data, form);
+});
+document.getElementById('postError').addEventListener('click', () => sendFeedback({ name: '', message: '' }));
+loadNotice('fragments/news-notice.html');
 loadNews('data/news.json');

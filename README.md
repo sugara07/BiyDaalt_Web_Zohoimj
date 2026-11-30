@@ -24,3 +24,5 @@
 
 ## Lab 6 — AJAX ба JSON
 [Ажиллуулах заавар, туршилт](lab6/README.md). [Мэдээ ба санал хүсэлт](news.html#lab6-news). POST ашиглахдаа `python server.py` ажиллуулна.
+
+Lab 6 шинэчлэл: GET/POST алдааны товч, 10 секундийн хугацааны хязгаар, JSON бус HTTP алдааг боловсруулах; Lab 5 Balanced загварыг нэгтгэсэн. [Lab 6 тайлбар](lab6/README.md).

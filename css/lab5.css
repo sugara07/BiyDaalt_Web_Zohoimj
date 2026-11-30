@@ -1,83 +1,134 @@
+/* Lab 5 — JavaScript ба DOM */
 .lab5 {
   text-align: center;
   background-color: #eef3f5;
 }
 
+.lab5-intro {
+  max-width: 720px;
+  margin: 0 auto 22px;
+  color: #405766;
+}
+
+.lab5-visuals {
+  display: flex;
+  width: min(100%, 920px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #dce3e9;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(16, 39, 71, 0.08);
+}
+
+.lab5-visual {
+  min-width: 0;
+  flex-shrink: 0;
+  padding: 14px 14px 10px;
+  transition: width 0.3s ease;
+}
+
+.lab5-visual-buuz {
+  width: 50%;
+  background: linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%);
+}
+
+.lab5-visual-huushuur {
+  width: 50%;
+  background: linear-gradient(180deg, #fffaf0 0%, #fbf1db 100%);
+}
+
+.lab5-visual-title {
+  display: block;
+  margin-bottom: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #102747;
+}
+
+.lab5-visual img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(140px, 32vw, 340px);
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.lab5-meter {
+  display: flex;
+  width: min(100%, 920px);
+  height: 18px;
+  margin: 12px auto 22px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dce3e9;
+}
+
+.lab5-meter-buuz,
+.lab5-meter-huushuur {
+  min-width: 0;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+}
+
+.lab5-meter-buuz {
+  width: 50%;
+  background-color: #254c77;
+}
+
+.lab5-meter-huushuur {
+  width: 50%;
+  background-color: #d5a447;
+}
+
 .lab5-options {
   display: flex;
-  gap: 24px;
-  max-width: 780px;
-  margin: 26px auto;
+  gap: 16px;
+  max-width: 920px;
+  margin: 0 auto;
 }
 
 .lab5-card {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   padding: 18px;
   border: 1px solid #dce3e9;
-  border-radius: 16px;
-  background-color: white;
-}
-
-.lab5-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  margin-bottom: 16px;
+  border-radius: 14px;
+  background-color: #ffffff;
 }
 
 .lab5-card p {
-  margin: 8px 0;
+  margin: 6px 0;
 }
 
 .lab5-card .lab5-percent {
+  margin-top: auto;
   font-size: 2rem;
-  font-weight: bold;
+  font-weight: 700;
   color: #102747;
 }
 
 .lab5-card button {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
-.lab5-result {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.lab5-labels {
-  display: flex;
-  justify-content: space-between;
-  font-weight: bold;
-}
-
-.lab5-bar {
-  display: flex;
-  width: 100%;
-  height: 28px;
-  margin: 8px 0;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-#buuzBar {
-  width: 50%;
-  background-color: #254c77;
-  transition: width 0.3s;
-}
-
-#huushuurBar {
-  width: 50%;
-  background-color: #d5a447;
-  transition: width 0.3s;
+.lab5-total {
+  margin: 18px 0 14px;
+  font-size: 1.1rem;
 }
 
 .lab5-reset {
   padding: 10px 20px;
   border: 1px solid #102747;
   border-radius: 8px;
-  background-color: white;
+  background-color: #ffffff;
   color: #102747;
   cursor: pointer;
 }
@@ -92,19 +143,54 @@
 }
 
 .lab5-note {
+  margin-top: 16px;
   color: #5e6d79;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  .lab5-visual img {
+    height: 180px;
+  }
+
   .lab5-options {
     flex-direction: column;
   }
 }
 
+@media (max-width: 480px) {
+  .lab5-visual {
+    padding: 10px 8px 8px;
+  }
+
+  .lab5-visual-title {
+    font-size: 0.85rem;
+  }
+
+  .lab5-visual img {
+    height: 110px;
+  }
+
+  .lab5-card {
+    padding: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #buuzBar,
-  #huushuurBar {
+  .lab5-visual,
+  .lab5-meter-buuz,
+  .lab5-meter-huushuur {
     transition: none;
   }
+}
+
+.lab5-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
