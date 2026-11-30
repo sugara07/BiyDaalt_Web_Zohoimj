@@ -1,0 +1,3 @@
+Browser mode: inlined HTML assets + real local HTTP via Python bridge
+External font requests blocked; reduced motion enabled. Sticky header made static for screenshots only.
+PASS: HTML/JSON success, empty JSON, both GET 404s, POST 200/400, recovery, 3 rows and boolean display; simulated HTML 502, network failure, and TimeoutError (not an actual timed-out network request); 360/768/1280px; Lab 5 vote/reset; other three pages opened.
