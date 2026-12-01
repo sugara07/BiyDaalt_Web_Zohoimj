@@ -42,7 +42,7 @@
       <h2 id="sets-title">Багц хоолны сонголт</h2>
       <p class="lead" style="margin-bottom:28px">Хоолыг тусад нь авснаас багцаар авбал хямд. Дарсан тоо нь тусад нь авсан нийт үнэ, тод тоо нь багцын үнэ.</p>
       <div class="set-grid">
-      <article class="set-card">
+      <article class="set-card" data-capacity="2">
         
         <h3>Хосын багц</h3>
         <p class="who">2 хүнд тохиромжтой</p>
@@ -50,7 +50,7 @@
         <p class="set-total"><s>34,000₮</s><b>31,000₮</b></p>
         <p class="save">3,000₮ хэмнэнэ</p>
       </article>
-      <article class="set-card featured">
+      <article class="set-card featured" data-capacity="4">
         <span class="set-badge">ХАМГИЙН ИХ СОНГОДОГ</span>
         <h3>Гэр бүлийн багц</h3>
         <p class="who">3–4 хүнд тохиромжтой</p>
@@ -58,7 +58,7 @@
         <p class="set-total"><s>61,500₮</s><b>56,000₮</b></p>
         <p class="save">5,500₮ хэмнэнэ</p>
       </article>
-      <article class="set-card">
+      <article class="set-card" data-capacity="1">
         
         <h3>Өдрийн хөнгөн багц</h3>
         <p class="who">1 хүнд тохиромжтой</p>
@@ -67,6 +67,13 @@
         <p class="save">2,000₮ хэмнэнэ</p>
       </article>
       </div>
+      <form class="live-extra" id="set-form">
+        <h3>Багцын тооцоо</h3><label>Багц<select name="set"></select></label>
+        <label>Хүний тоо<input type="number" name="guests" min="1" max="80" value="2" required></label>
+        <label>Хүн бүрийн порц<input type="number" name="servings" min="1" max="5" value="1" required></label>
+        <button type="button" id="set-minus">Порц хасах</button> <button type="button" id="set-plus">Порц нэмэх</button>
+        <button type="reset">Дахин эхлүүлэх</button><output id="set-result" aria-live="polite"></output>
+      </form>
       <p class="notice"><strong>Санамж:</strong> Багцын үнэ сургалтын жишиг. Бодит захиалга үүсгэхгүй. Үнийн дэлгэрэнгүйг <a href="compare.html">харьцуулах хүснэгтээс</a> үзнэ үү.</p>
     </div>
   </section>

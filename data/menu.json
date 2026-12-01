@@ -48,7 +48,7 @@
       "serving": "1 аяга",
       "ingredients": "Сүү, цай, ус",
       "allergens": "Сүү",
-      "image": ""
+      "image": "../media/suuteitsai.png"
     },
     {
       "id": "salad",
@@ -58,7 +58,7 @@
       "serving": "1 таваг",
       "ingredients": "Байцаа, лууван, өргөст хэмх",
       "allergens": "Амтлагчийн орцыг лавлах",
-      "image": ""
+      "image": "../img/salad.svg"
     }
   ],
   "seasonal": [

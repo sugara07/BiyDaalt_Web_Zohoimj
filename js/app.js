@@ -164,6 +164,11 @@
                 heading.textContent = item.name + " · " + money(item.price);
                 card.append(heading);
                 addFood(card, item.name, item.price);
+                if (new URLSearchParams(location.search).get("food") === item.id) {
+                    const selected = foods.at(-1);
+                    selected.quantity = 1;
+                    selected.counter.textContent = "1";
+                }
                 compact.append(card);
             }
         }
