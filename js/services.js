@@ -104,9 +104,9 @@
       if (!data) {
         showResult(
           zoneResult,
-          "Бүс олдсонгүй",
-          [["Сонгосон дүүрэг", zoneSelect.value]],
-          "Дүүргээ дахин сонгоно уу.",
+          "Хүргэлтийн бүсээс гадуур",
+          [["Байршил", "Бусад байршил"]],
+          "Энэ байршилд жишиг хүргэлт хийхгүй.",
           true
         );
         return;
@@ -139,6 +139,18 @@
   const cateringResult = document.getElementById("catering-result");
 
   if (cateringForm && cateringResult) {
+    const rates = {"Буфет": 35000, "Ширээний үйлчилгээ": 45000, "Хайрцагт": 25000};
+    const estimate = document.getElementById("catering-price");
+    function quote() {
+      const fields = cateringForm.elements;
+      const rate = rates[fields.serviceStyle.value];
+      estimate.textContent = fields.guests.validity.valid
+        ? fields.guests.value + " хүн × " + rate.toLocaleString("en-US") + "₮ = " + (Number(fields.guests.value) * rate).toLocaleString("en-US") + "₮"
+        : "10–500 хүний тоо оруулна уу.";
+    }
+    cateringForm.addEventListener("input", () => { quote(); cateringResult.hidden = true; });
+    cateringForm.addEventListener("reset", () => { cateringResult.hidden = true; setTimeout(quote); });
+    quote();
     const dateInput = cateringForm.querySelector('input[name="date"]');
     dateInput.addEventListener("input", () => dateInput.setCustomValidity(""));
 
@@ -169,6 +181,7 @@
           ["Огноо", data.get("date")],
           ["Эхлэх цаг", data.get("time")],
           ["Зочдын тоо", data.get("guests")],
+          ["Жишиг тооцоо", estimate.textContent],
           ["Байршил", data.get("venue")],
           ["Үйлчилгээний хэлбэр", data.get("serviceStyle")],
           ["Хоолны чиглэл", diets.length ? diets.join(", ") : "Сонгоогүй"],
@@ -211,6 +224,9 @@
   if (couponForm && couponResult) {
     const codeInput = couponForm.querySelector('input[name="code"]');
 
+    couponForm.addEventListener("reset", () => { couponResult.hidden = true; });
+    couponForm.addEventListener("input", () => { couponResult.hidden = true; });
+
     codeInput.addEventListener("input", () => {
       codeInput.value = codeInput.value.toUpperCase().replace(/\s+/g, "");
       codeInput.setCustomValidity("");
@@ -223,7 +239,7 @@
       const code = codeInput.value.trim().toUpperCase();
       const coupon = COUPONS[code];
 
-      if (!coupon) {
+      if (!Object.hasOwn(COUPONS, code)) {
         showResult(
           couponResult,
           "Купон код хүчингүй",
@@ -234,12 +250,33 @@
         return;
       }
 
+      if (todayValue() > coupon.expiry.replaceAll(".", "-")) {
+        showResult(couponResult, "Хугацаа дууссан", [["Код", code]], "Хүчинтэй хугацаа " + coupon.expiry, true);
+        return;
+      }
+      const fields = couponForm.elements;
+      const amount = Number(fields.amount.value);
+      const delivery = Number(fields.delivery.value);
+      const discounts = {
+        BUUZ10: amount > 30000 ? Math.round(amount * 0.1) : 0,
+        EVENT20: Number(fields.guests.value) > 50 ? Math.round(amount * 0.2) : 0,
+        FIRST5: fields.first.checked && amount > 20000 ? 5000 : 0,
+        FREEDEL: amount > 50000 ? delivery : 0
+      };
+      const discount = discounts[code];
+      if (!discount) {
+        showResult(couponResult, "Купоны нөхцөл хангагдаагүй", [["Нөхцөл", coupon.condition]], "", true);
+        return;
+      }
+
       showResult(
         couponResult,
         "✓ Купон идэвхтэй",
         [
           ["Код", code],
           ["Урамшуулал", coupon.title],
+          ["Хөнгөлөлт", discount.toLocaleString("en-US") + "₮"],
+          ["Хүргэлттэй нийлбэр", (amount + delivery - discount).toLocaleString("en-US") + "₮"],
           ["Нөхцөл", coupon.condition],
           ["Хүчинтэй хугацаа", coupon.expiry]
         ],

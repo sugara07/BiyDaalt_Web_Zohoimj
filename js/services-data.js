@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   function display() {
     target.replaceChildren();
     const rows = services.filter(function (item) {
-      return select.value === "all" || select.value === item.id;
+      return !select || select.value === "all" || select.value === item.id;
     });
     status.dataset.state = rows.length ? "success" : "empty";
     status.textContent = rows.length ? rows.length + " үйлчилгээ харуулж байна." : "Өгөгдөл хоосон байна.";
@@ -37,6 +37,6 @@ document.addEventListener("DOMContentLoaded", async function () {
       target.append(article);
     });
   }
-  select.addEventListener("change", display);
+  select?.addEventListener("change", display);
   display();
 });

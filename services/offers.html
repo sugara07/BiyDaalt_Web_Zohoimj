@@ -61,6 +61,11 @@
           <label>Купон код
             <input class="code-input" id="coupon-code" type="text" name="code" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Жишээ: BUUZ10" required>
           </label>
+          <label>Захиалгын дүн, ₮<input type="number" name="amount" min="1" max="50000000" value="60000" required></label>
+          <label>Зочдын тоо<input type="number" name="guests" min="1" max="500" value="2" required></label>
+          <label>Хүргэлтийн бүс<select name="delivery"><option value="0">Танхимд</option><option value="3000">I бүс</option><option value="5000">II бүс</option><option value="7000">III бүс</option></select></label>
+          <label><input type="checkbox" name="first"> Анхны захиалга</label>
+          <button type="reset" class="btn btn-outline">Цэвэрлэх</button>
           <button class="btn" type="submit" disabled>Кодыг шалгах</button>
         </form>
         <div id="coupon-result" class="form-result" role="status" aria-live="polite" hidden></div>
