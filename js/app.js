@@ -107,7 +107,7 @@
     }
 
     // Хоолны цэсийг захиалгатай холбох
-    function prepareMenu() {
+    function prepareMenu(items = []) {
         if (menuReady) return;
 
         // Бууз, хуушуур, цуйван, хорхог
@@ -156,6 +156,18 @@
             });
         }
 
+        const compact = document.getElementById("booking-foods");
+        if (compact) {
+            for (const item of items) {
+                const card = document.createElement("article");
+                const heading = document.createElement("strong");
+                heading.textContent = item.name + " · " + money(item.price);
+                card.append(heading);
+                addFood(card, item.name, item.price);
+                compact.append(card);
+            }
+        }
+
         // Сагсны хэсэг
         cart = document.createElement("div");
         cart.style.cssText =
@@ -173,6 +185,7 @@
         const saveButton = document.createElement("button");
         saveButton.type = "button";
         saveButton.className = "btn";
+        saveButton.hidden = !bookingId;
         saveButton.textContent = "Хоолны захиалга хадгалах";
 
         message = document.createElement("p");
@@ -263,8 +276,9 @@
             zone: data.get("zone"),
             birthday: data.has("bday"),
             note: data.get("note") || "",
-            foods: [],
-            total: 0
+            area: data.get("area") || "",
+            foods: foods.filter(food => food.quantity > 0).map(({name, price, quantity}) => ({name, price, quantity})),
+            total: menuReady ? updateCart() : 0
         };
 
         try {
@@ -288,14 +302,15 @@
             "Дугаар: #" + id +
             ". Одоо хоолоо сонгоно уу.";
         const lookupLink = document.createElement("a");
-        lookupLink.href = "booking/manage.html?id=" + encodeURIComponent(id);
+        lookupLink.href = new URL("/booking/manage.html?id=" + encodeURIComponent(id), location.origin);
         lookupLink.textContent = "Энэ захиалгыг шалгах";
         result.append(" ", lookupLink);
 
         prepareMenu();
 
         // Өмнөх сонголтуудыг цэвэрлэх
-        foods.forEach(food => {
+        cart.querySelector("button").hidden = false;
+        if (!document.getElementById("booking-foods")) foods.forEach(food => {
             food.quantity = 0;
             food.counter.textContent = "0";
         });
@@ -306,7 +321,23 @@
         // Хоолны цэс рүү шилжих
         menu.scrollIntoView();
     });
-    submitButton.disabled = false;
+    if (document.getElementById("booking-foods")) {
+        document.addEventListener("booking-ready", event => {
+            prepareMenu(event.detail);
+            const preview = document.getElementById("order-preview");
+            function showPreview() {
+                const fields = form.elements;
+                preview.textContent = [fields.date.value, fields.time.value, fields.guests.value + " хүн", fields.area.value].filter(Boolean).join(" · ");
+            }
+            form.addEventListener("input", showPreview);
+            form.addEventListener("change", showPreview);
+            showPreview();
+            updateCart();
+            submitButton.disabled = false;
+        }, { once: true });
+    } else {
+        submitButton.disabled = false;
+    }
 
     // Хоолны захиалгыг хадгалах
     function saveFoodOrder() {
