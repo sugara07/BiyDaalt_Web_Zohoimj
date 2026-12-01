@@ -41,18 +41,33 @@ document.addEventListener("DOMContentLoaded", async function () {
       if (number === index) row.style.fontWeight = "bold";
       const th = element("th", item.day + (number === index ? " (өнөөдөр)" : ""));
       th.scope = "row";
-      row.append(th, element("td", item.open), element("td", item.close));
+      row.append(th, element("td", item.closed ? "Хаалттай" : item.open),
+        element("td", item.closed ? "—" : item.close + (number > 4 ? " · Амралтын өдөр" : "")));
       target.appendChild(row);
     });
   }
   if (page === "spaces") {
     const target = document.getElementById("visit-spaces");
-    info.spaces.forEach(function (space) {
+    const count = document.getElementById("space-count");
+    const onlyFit = document.getElementById("only-fit");
+    function drawSpaces() {
+      target.replaceChildren();
+      const notice = document.getElementById("space-note");
+      if (!count.validity.valid) { notice.textContent = "1–40 хүн оруулна уу."; return; }
+      const fits = info.spaces.filter(space => space.capacity >= Number(count.value));
+      notice.textContent = fits.length ? fits.length + " танхим хүрэлцэнэ." : "Хүрэлцэх танхим олдсонгүй.";
+      const rooms = onlyFit.checked ? fits : info.spaces;
+      rooms.forEach(function (space) {
       const article = document.createElement("article");
       article.className = "project-tile";
       article.append(element("h3", space.name), element("p", "Жишиг багтаамж: " + space.capacity + " хүн"), element("p", space.purpose));
+      article.append(element("strong", fits.includes(space) ? "Хүрэлцэнэ" : "Багтаамж хүрэхгүй"));
       target.appendChild(article);
-    });
+      });
+    }
+    count.addEventListener("input", drawSpaces);
+    onlyFit.addEventListener("change", drawSpaces);
+    drawSpaces();
   }
   if (page === "access") {
     const target = document.getElementById("access-list");
@@ -74,21 +89,41 @@ document.addEventListener("DOMContentLoaded", async function () {
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     };
     dateInput.min = formatDate(today);
+    spaces.forEach(room => form.elements.space.add(new Option(room.name, room.name)));
+    const result = document.getElementById("visit-plan-result");
+    function clearPlan() { result.textContent = "Мэдээллээ оруулаад төлөвлөгөө гаргана уу."; }
+    form.addEventListener("input", clearPlan);
+    form.addEventListener("reset", clearPlan);
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const date = dateInput.value;
       const guests = Number(form.elements.guests.value);
       const reason = document.getElementById("plan-reason").value;
-      const result = document.getElementById("visit-plan-result");
+      const time = form.elements.time.value;
+      const arrival = new Date(date + "T" + time);
+      const hours = info.hours[(arrival.getDay() + 6) % 7];
+      if (!hours || hours.closed || time < hours.open || time >= hours.close || arrival <= new Date()) {
+        result.textContent = hours && !hours.closed ? "Ирээдүйн цаг сонгоно уу. Жишиг хуваарь " + hours.open + "–" + hours.close : "Энэ өдөр хаалттай.";
+        return;
+      }
       if (date < formatDate(new Date()) || guests < 1 || guests > 40) {
         result.textContent = "Өдөр, зочдын тоог дахин шалгана уу.";
         return;
       }
-      const space = spaces.find(function (item) { return guests <= item.capacity; });
+      const requested = form.elements.space.value;
+      const space = spaces.find(item => guests <= item.capacity && (!requested || item.name === requested));
+      if (!space) {
+        result.textContent = "Тохирох багтаамж алга. Өөр танхим сонгох эсвэл бүлгийн тооцоо нээнэ үү. ";
+        const group = element("a", "Бүлгийн захиалга"); group.href = "../booking/group.html"; result.append(group);
+        return;
+      }
       result.textContent = date + " · " + guests + " зочин · " + reason +
         ". Санал болгох жишиг хэсэг: " + (space ? space.name : "Бүлгийн захиалгаар лавлах") +
         ". Энэ нь бодит захиалга биш.";
+      const link = element("a", "Ширээ захиалах");
+      link.href = "../booking/index.html?" + new URLSearchParams({date, time, guests, area: space.bookingArea}) + "#book";
+      result.append(" " + time + " · ", link);
     });
     form.querySelector('button[type="submit"]').disabled = false;
   }
