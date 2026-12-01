@@ -360,7 +360,12 @@ const contactForm = document.getElementById("contact-form");
 if (contactForm) {
     contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        const subject = contactForm.elements.subject.value;
+        const {name, message, subject: topic} = contactForm.elements;
+        if (name.value.trim().length < 2 || message.value.trim().length < 10) {
+            document.getElementById("contact-result").textContent = "Нэр, саналаа хоосон зайгүй бүтэн бичнэ үү.";
+            return;
+        }
+        const subject = topic.value;
         const result = document.getElementById("contact-result");
         result.textContent = subject + " сэдвийн маягт шалгагдлаа. Таны бичсэн мэдээллийг энэ хуудсанд хадгалаагүй.";
     });
