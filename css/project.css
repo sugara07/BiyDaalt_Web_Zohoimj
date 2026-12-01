@@ -80,3 +80,19 @@
 @media(max-width:768px){.project-split{flex-direction:column}.project-header .project-top{padding:14px 20px}.project-hero{padding:38px 0 25px}.project-page main{padding:0 15px 35px}.project-site-nav,.project-subnav{gap:4px 8px;font-size:.85rem}}
 @media(max-width:420px){.project-grid{grid-template-columns:1fr}.project-flag{font-size:.68rem}.project-top{flex-wrap:wrap}.project-tile img{height:115px}}
 @media(prefers-reduced-motion:reduce){.project-paper,.project-tile{animation:none!important}.project-page *, .project-page *::before,.project-page *::after{transition:none!important;scroll-behavior:auto!important}}
+
+.project-page { font-family: var(--body); }
+.project-brand, .project-hero h1, .project-paper h2 { font-family: var(--head); }
+#booking-foods { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 10px; }
+#booking-foods article, #term-list details { border-bottom: 1px solid #ccd5d8; padding: 10px 0; }
+#booking-form fieldset { min-width: 0; }
+#seat-options button:disabled { opacity: .48; cursor: default; }
+#seat-options button[aria-pressed=true] { border: 2px solid #a47724; background: #fff3ce; }
+#visit-spaces .project-tile { transition: transform .18s ease; }
+#visit-spaces .project-tile:hover { transform: translateY(-3px); }
+#booking-result a { display: inline-block; padding: 6px; }
+#cook-step { transition: background-color .2s; }
+#cook-step:focus-within { background-color: #fff1d0; }
+#term-list summary, .lab6-panel summary { cursor: pointer; padding: 8px 0; }
+#set-result, #catering-price { display: block; margin: 12px 0; font-weight: 650; }
+@media(prefers-reduced-motion:reduce) { #visit-spaces .project-tile, #cook-step { transition: none; transform: none; } }

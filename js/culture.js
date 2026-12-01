@@ -33,7 +33,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!hasContent) return;
   } catch (error) {
     status.dataset.state = "error";
-    status.textContent = "JSON татаж чадсангүй. Live Server ашиглаж үзнэ үү.";
+    status.textContent = "JSON татаж чадсангүй";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => location.reload());
+    status.append(" ", retry);
     return;
   }
   function textNode(tag, value) {

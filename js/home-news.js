@@ -14,7 +14,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!Array.isArray(news)) throw new Error("JSON массив биш");
   } catch (error) {
     status.dataset.state = "error";
-    status.textContent = "Алдаа: мэдээг ачаалж чадсангүй. Live Server дээр шалгана уу.";
+    status.textContent = "Алдаа: мэдээг ачаалж чадсангүй";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => location.reload());
+    status.append(" ", retry);
     return;
   }
   function render() {

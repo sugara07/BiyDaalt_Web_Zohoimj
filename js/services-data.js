@@ -14,7 +14,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!Array.isArray(services)) throw new Error("Өгөгдөл буруу");
   } catch (error) {
     status.dataset.state = "error";
-    status.textContent = "Алдаа: мэдээлэл татаж чадсангүй. Live Server ашиглана уу.";
+    status.textContent = "Алдаа: мэдээлэл татаж чадсангүй";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => location.reload());
+    status.append(" ", retry);
     return;
   }
   function display() {

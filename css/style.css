@@ -1,3 +1,5 @@
+@font-face { font-family: Bitter; src: url("../fonts/Bitter.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Rubik; src: url("../fonts/Rubik.woff") format("woff"); font-weight: 300 900; font-display: swap; }
 :root{
   --navy:#102747;--navy2:#193b5d;--cream:#faf7f0;--surface:#ffffff;--soft:#f0f4f5;
   --text:#152b3e;--muted:#5e6d79;--accent:#f2b43b;--accent-dark:#8c5700;--line:#dce3e9;
@@ -274,3 +276,14 @@ button:disabled{opacity:.6;cursor:not-allowed;transform:none!important;box-shado
 .modal-price-tag{margin-top:20px;padding:8px 20px;border-radius:24px;background:#fef5ec;color:#ad5e0d;display:inline-block;font-weight:800}
 .food-detail-btn{margin:0 17px 13px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#f5f7fa;color:var(--navy);font:700 .84rem var(--body);cursor:pointer}
 .food-detail-btn:hover,.food-detail-btn:focus-visible{background:#e7eef7}
+
+/* Anchor headings remain visible below the desktop menu. */
+html { scroll-padding-top: 5.5rem; }
+@media (max-width: 850px) {
+  .topbar { position: static; }
+  html { scroll-padding-top: 1rem; }
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #9b630e; outline-offset: 3px; }
+
+.hero-actions .text-link { color: #ffe0a1; align-self: center; padding: 10px 0; }

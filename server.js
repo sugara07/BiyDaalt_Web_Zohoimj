@@ -11,7 +11,7 @@ const types = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.wav': 'audio/wav', '.mp4': 'video/mp4', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp'
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff': 'font/woff'
 };
 
 function reply(res, status, message) {
@@ -65,7 +65,7 @@ const server = http.createServer(async (req, res) => {
     let name = decodeURIComponent(url.pathname).slice(1);
     if (!name || name.endsWith('/')) name += 'index.html';
     const page = /^(?:(?:services|booking|menu|visit)\/)?[a-z0-9-]+\.html$/i;
-    const asset = /^(?:css|js|img|audio|media|data|fragments)\/[a-z0-9 ._-]+\.[a-z0-9]+$/i;
+    const asset = /^(?:css|js|img|audio|media|data|fonts|fragments)\/[a-z0-9 ._-]+\.[a-z0-9]+$/i;
     const type = types[path.extname(name)];
     if (!type || !(page.test(name) || asset.test(name))) return reply(res, 404, 'Файл олдсонгүй.');
     const file = await fs.realpath(path.join(__dirname, name));

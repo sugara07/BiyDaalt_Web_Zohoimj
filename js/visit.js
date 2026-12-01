@@ -19,7 +19,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!hasContent) return;
   } catch (error) {
     status.dataset.state = "error";
-    status.textContent = "Мэдээлэл татахад алдаа гарлаа. Live Server ашиглана уу.";
+    status.textContent = "Мэдээлэл татахад алдаа гарлаа";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => location.reload());
+    status.append(" ", retry);
     return;
   }
   function element(tag, value) {

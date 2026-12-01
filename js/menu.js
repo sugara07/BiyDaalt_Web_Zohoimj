@@ -15,7 +15,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     status.textContent = rows.length ? "Цэсийн мэдээлэл ачааллаа." : "Харуулах мэдээлэл алга.";
   } catch (error) {
     status.dataset.state = "error";
-    status.textContent = "Цэс ачаалж чадсангүй. Live Server ашиглана уу.";
+    status.textContent = "Цэс ачаалж чадсангүй";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => location.reload());
+    status.append(" ", retry);
     return;
   }
   const money = function (n) { return Number(n).toLocaleString("en-US") + "₮"; };

@@ -13,8 +13,8 @@ const groups = [
   ["visit", ["index", "hours", "spaces", "access", "planner"]],
   ["", ["cultureint", "cooking", "recipe", "media", "terminology"]]
 ];
-const scriptNames = ["app","services","home-news","services-data","booking","menu","visit","culture"];
-const jsonNames = ["home-news","service-guide","booking","menu","visit","culture"];
+const scriptNames = ["app","services","home-news","services-data","booking","menu","visit","culture","lab5","lab6"];
+const jsonNames = ["home-news","service-guide","booking","menu","visit","culture","news","empty-news"];
 const errors = [];
 let totalPages = 0;
 let linksChecked = 0;
@@ -31,6 +31,9 @@ for (const [folder, pageNames] of [...groups, ["", ["recipedelge"]]]) {
       totalPages++;
       if (!sitemapLinks.has(pagePath)) errors.push("Зураглалд алга: " + pagePath);
     }
+    const ids = [...html.matchAll(/\sid=["']([^"']+)["']/gi)].map(match => match[1]);
+    if (new Set(ids).size !== ids.length) errors.push("Давхардсан id: " + pagePath);
+
     if (!/<html[^>]*lang=["']mn["']/i.test(html)) errors.push("lang=mn: " + file);
     if (!/<meta[^>]+name=["']viewport["']/i.test(html)) errors.push("viewport: " + file);
     if (!/<h1\b/i.test(html) || !/<main\b/i.test(html)) errors.push("h1/main: " + file);

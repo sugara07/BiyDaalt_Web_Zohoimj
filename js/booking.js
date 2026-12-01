@@ -28,7 +28,11 @@ document.addEventListener("DOMContentLoaded", async function () {
   } catch (error) {
     list?.replaceChildren();
     status.dataset.state = "error";
-    status.textContent = "Мэдээлэл ачаалахад алдаа гарлаа. Live Server ашиглаж дахин үзнэ үү.";
+    status.textContent = "Мэдээлэл ачаалахад алдаа гарлаа";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => location.reload());
+    status.append(" ", retry);
     return;
   }
 
