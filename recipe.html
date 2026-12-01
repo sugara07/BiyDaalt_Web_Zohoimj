@@ -18,7 +18,7 @@
   <style>
     .filter-radio,
     .recipe-checkbox {
-      display: none;
+      position: absolute; width: 1px; height: 1px; opacity: 0;
     }
 
     .recipe-categories {
@@ -177,6 +177,8 @@
         height: 180px;
       }
     }
+    .food-card[hidden] { display: none; }
+    .filter-radio:focus-visible ~ .recipe-categories, .recipe-checkbox:focus-visible + label { outline: 2px solid #234c77; }
   </style>
 <link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script></head>
 
@@ -211,6 +213,7 @@
 
     <section class="section">
       <div class="wrap">
+        <label>Жор хайх<input id="recipe-search" type="search"></label><p id="recipe-matches" role="status"></p>
         <input type="radio" id="all" name="recipe-filter" checked class="filter-radio">
         <input type="radio" id="guril-checked" name="recipe-filter" class="filter-radio">
         <input type="radio" id="makhan-checked" name="recipe-filter" class="filter-radio">
@@ -231,6 +234,7 @@
             </div>
             <div class="food-info">
               <h3>Бууз хийх уламжлалт жор</h3>
+              <a href="recipedelge.html">Жорын дэлгэрэнгүй →</a>
               <p class="food-desc">Амт чанартай шүүслэг бууз хийх уламжлалт арга. Шинэ сайн чанарын хонь эсвэл үхрийн
                 махыг сонгон сонгино, сармисаар амталж чимхэнэ.</p>
 

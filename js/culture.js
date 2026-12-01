@@ -1,5 +1,14 @@
 "use strict";
 // Гишүүн 6: Монгол хоолны өв, жорын тооцоо, хайлт.
+// Видео болон source-ийн алдаа тусдаа үйл явдлаар ирдэг.
+document.querySelectorAll("video").forEach(video => {
+  const note = document.createElement("p");
+  note.setAttribute("role", "status");
+  video.after(note);
+  const failed = () => { note.textContent = "Бичлэг ачаалагдсангүй. Хуудсыг дахин ачаална уу."; };
+  video.addEventListener("error", failed);
+  video.querySelector("source")?.addEventListener("error", failed);
+});
 document.addEventListener("DOMContentLoaded", async function () {
   const page = document.body.dataset.page;
   const status = document.getElementById("data-status");
@@ -33,9 +42,39 @@ document.addEventListener("DOMContentLoaded", async function () {
     return node;
   }
   if (page === "index") {
+    const search = document.getElementById("culture-query");
+    const list = document.getElementById("heritage-list");
+    function drawHeritage() {
+      list.replaceChildren();
+      for (const item of data.heritage || []) {
+        if (!(item.topic + " " + item.name + " " + item.text).toLowerCase().includes(search.value.trim().toLowerCase())) continue;
+        const card = textNode("article", "");
+        card.append(textNode("small", item.topic), textNode("h3", item.name), textNode("p", item.text));
+        list.append(card);
+      }
+      if (!list.children.length) list.textContent = "Тохирох мэдээлэл олдсонгүй.";
+    }
+    search.addEventListener("input", drawHeritage);
+    drawHeritage();
     document.getElementById("culture-fact").textContent = data.fact || "Одоогоор танилцуулга алга.";
   }
   if (page === "recipes") {
+    const search = document.getElementById("recipe-search");
+    const cards = [...document.querySelectorAll(".food-container .food-card")];
+    function filterRecipes() {
+      const category = document.querySelector("[name=recipe-filter]:checked").id.split("-")[0];
+      let matches = 0;
+      for (const card of cards) {
+        const included = (category === "all" || card.classList.contains("cat-" + category)) &&
+          card.querySelector("h3").textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+        card.hidden = !included;
+        if (included) matches++;
+      }
+      document.getElementById("recipe-matches").textContent = matches ? matches + " жор" : "Тохирох жор олдсонгүй.";
+    }
+    search.addEventListener("input", filterRecipes);
+    document.querySelectorAll("[name=recipe-filter]").forEach(radio => radio.addEventListener("change", filterRecipes));
+    filterRecipes();
     const select = document.getElementById("recipe-kind");
     const form = document.getElementById("recipe-form");
     const result = document.getElementById("recipe-result");
@@ -66,6 +105,20 @@ document.addEventListener("DOMContentLoaded", async function () {
     form.querySelector('button[type="submit"]').disabled = false;
   }
   if (page === "sourcing") {
+    const input = document.getElementById("term-query");
+    const list = document.getElementById("term-list");
+    function drawTerms() {
+      list.replaceChildren();
+      for (const term of data.heritage || []) {
+        if (!(term.name + " " + term.text).toLowerCase().includes(input.value.trim().toLowerCase())) continue;
+        const definition = document.createElement("details");
+        definition.append(textNode("summary", term.name), textNode("p", term.text));
+        list.append(definition);
+      }
+      if (!list.children.length) list.textContent = "Тохирох нэр томьёо олдсонгүй.";
+    }
+    input.addEventListener("input", drawTerms);
+    drawTerms();
     const root = document.getElementById("sourcing-list");
     data.sources.forEach(function (item) {
       const article = document.createElement("article");
@@ -75,6 +128,21 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
   }
   if (page === "etiquette") {
+    const steps = data.recipes.find(recipe => recipe.id === "buuz")?.steps || [];
+    const outputStep = document.getElementById("cook-step");
+    const prev = document.getElementById("prev-step");
+    const next = document.getElementById("next-step");
+    const first = document.getElementById("first-step");
+    let step = 0;
+    function showStep() {
+      outputStep.textContent = steps.length ? (step + 1) + " / " + steps.length + " · " + steps[step] : "Алхам байхгүй.";
+      prev.disabled = first.disabled = step === 0;
+      next.disabled = step >= steps.length - 1;
+    }
+    prev.addEventListener("click", () => { step--; showStep(); });
+    next.addEventListener("click", () => { step++; showStep(); });
+    first.addEventListener("click", () => { step = 0; showStep(); });
+    showStep();
     const tabs = document.getElementById("etiquette-tabs");
     const output = document.getElementById("etiquette-output");
     const categories = [...new Set((data.etiquette || []).map(function (row) { return row.category; }))];

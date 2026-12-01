@@ -120,7 +120,8 @@
             }
         }
     </style>
-<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script></head>
+<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script><link rel="stylesheet" href="css/culture-seasons.css">
+</head>
 
 <body data-page="stories">
     <a class="skip-link" href="#main">Үндсэн агуулга руу</a>
@@ -181,7 +182,7 @@
 
                 <article class="media-card">
                     <div class="media-visual">
-                        <video controls poster="media/huushuur.png">
+                        <video preload="metadata" controls poster="media/huushuur.png">
                             <source src="media/huushuur.mp4" type="video/mp4">
                             Таны хөтөч бичлэг тоглуулахыг дэмжихгүй байна.
                         </video>
@@ -203,7 +204,7 @@
 
                 <article class="media-card">
                     <div class="media-visual">
-                        <video controls poster="media/buuz.png">
+                        <video preload="metadata" controls poster="media/buuz.png">
                             <source src="media/buuz.mp4" type="video/mp4">
                             Таны хөтөч бичлэг тоглуулахыг дэмжихгүй байна.
                         </video>
@@ -311,7 +312,7 @@
 
                 <article class="media-card">
                     <div class="media-visual">
-                        <video controls>
+                        <video preload="metadata" controls>
                             <source src="media/shimiin arhi.mp4" type="video/mp4">
                             Таны хөтөч бичлэг тоглуулахыг дэмжихгүй байна.
                         </video>
@@ -336,7 +337,7 @@
 
                 <article class="media-card">
                     <div class="media-visual">
-                        <video controls>
+                        <video preload="metadata" controls>
                             <source src="media/tagaanidee.mp4" type="video/mp4">
                             Таны хөтөч бичлэг тоглуулахыг дэмжихгүй байна.
                         </video>
@@ -358,7 +359,40 @@
 
             </div>
         </section>
-    <section class="section"><div class="wrap live-extra"><h2>Богино өгүүлэмжүүд</h2><label for="story-query">Хоолны нэр, сэдвээр хайх</label><input id="story-query" type="search" placeholder="Бууз, цуйван…" aria-label="Түүх хайх"><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><div id="stories-list" class="project-stack"></div><p>Эдгээр богино өгүүлэмж сургалтын зохиомол тайлбар юм.</p></div></section></main>
+    <section class="section culture-seasons"><div class="wrap"><h2>Нүүдэлчний дөрвөн улирал</h2><section class="scene-wrap reveal" aria-label="Улирал солигдох хөдөлгөөнт дүрслэл">
+        <input type="checkbox" aria-label="Улирлын хөдөлгөөнийг түр зогсоох" id="motion-toggle" class="motion-toggle">
+        <label for="motion-toggle" class="motion-btn"></label>
+
+        <div class="scene" aria-hidden="true">
+          <div class="sky"></div>
+          <div class="sun"></div>
+
+          <div class="layer clouds"><div class="tile"></div><div class="tile"></div></div>
+          <div class="layer far"><div class="tile"></div><div class="tile"></div></div>
+          <div class="layer mid"><div class="tile"></div><div class="tile"></div></div>
+          <div class="ground"></div>
+
+          <div class="cart">
+            <div class="cart-body">
+              <div class="steam"><i></i><i></i><i></i></div>
+              <div class="pot"></div>
+              <div class="bed"></div>
+            </div>
+            <div class="wheel"></div>
+            <div class="wheel"></div>
+          </div>
+
+          <div class="layer near"><div class="tile"></div><div class="tile"></div></div>
+
+          <div class="badge">
+            <span>🌱 Хавар · шар идээ</span>
+            <span>☀️ Зун · цагаан идээ</span>
+            <span>🍂 Намар · ногоон идээ</span>
+            <span>❄️ Өвөл · улаан идээ</span>
+          </div>
+        </div>
+      </section></div></section>
+<section class="section"><div class="wrap live-extra"><h2>Богино өгүүлэмжүүд</h2><label for="story-query">Хоолны нэр, сэдвээр хайх</label><input id="story-query" type="search" placeholder="Бууз, цуйван…" aria-label="Түүх хайх"><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><div id="stories-list" class="project-stack"></div><p>Эдгээр богино өгүүлэмж сургалтын зохиомол тайлбар юм.</p></div></section></main>
 
     <footer class="site-footer">
         <div class="wrap footer-grid">
