@@ -1,4 +1,3 @@
-/* Sarangerel · lab4-B252270162, 0cb15b0. */
 @scope (.culture-seasons) {
     .scene-wrap { position: relative; margin-bottom: 24px; }
     .motion-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }

@@ -1,38 +1,51 @@
-# Хөх тэнгэр — F.ITM202 веб хөгжүүлэлтийн багийн төсөл
+# Хөх тэнгэр · F.ITM202 Бие даалт 2
 
-Монгол уламжлалт хоолны тухай **6 гишүүний 30 үндсэн HTML хуудас** бүхий сургалтын веб төсөл. Жорын дэлгэрэнгүй `recipedelge.html` нь нэмэлт хуудас тул repository-д **31 HTML файл** байна. Бодит ресторан биш; үнэ, хаяг, утас, танхим, цаг, захиалга сургалтын жишээ.
+Монгол уламжлалт хоол сонирхогч цэс, орц, үйлчилгээг судалж, ирэх цагаа төлөвлөн, ширээ болон хоолоо туршилтаар захиалах багийн веб. Зургаан чиглэлд 30 үндсэн хуудас, нэмэлт нэг жорын хуудас бий.
 
-## Нээх
-1. Repository-г VS Code дээр нээнэ.
-2. **Live Server** ашиглан `index.html`-ийг нээнэ. Эсвэл `python -m http.server 8000` ажиллуулаад `http://localhost:8000` хаягаар нээнэ.
-3. JSON ачаалдаг учир `file://` протоколоор шууд нээхэд `fetch()` ажиллахгүй байж болно.
-4. `sitemap.html`-ээс 30 үндсэн хуудас, нэмэлт жорын хуудсыг нээж болно.
+## Ажиллуулах
 
-## Гишүүн бүрийн 5 гол хуудас
-| Чиглэл | 5 хуудас | JavaScript / JSON |
+Node.js 22 буюу түүнээс шинэ хувилбар ашиглана. ZIP задалж, `server.js` байрлах хавтсанд терминал нээгээд ажиллуулна. Нэмэлт багц суулгах шаардлагагүй.
+
+```sh
+node server.js
+```
+
+Браузераар [нүүр хуудас](http://127.0.0.1:8000/) эсвэл [сайтын зураглал](http://127.0.0.1:8000/sitemap.html) нээнэ. Серверийг Ctrl+C дарж зогсооно. Хуудсыг файлаар шууд нээхэд JSON болон санал илгээх боломж ажиллахгүй.
+
+## Хуудасны хариуцлага
+
+| Чиглэл | Эх ажлын нотолгоо | Таван үндсэн хуудас |
 | --- | --- | --- |
-| Нүүр (home-sugara) | `index.html`, `about.html`, `news.html`, `contact.html`, `sitemap.html` | `js/app.js`, `js/home-news.js`, `data/home-news.json` |
-| Үйлчилгээ (services-amraa) | `services/index.html`, `delivery.html`, `catering.html`, `offers.html`, `feedback.html` | `js/services.js`, `js/services-data.js`, `data/service-guide.json` |
-| Захиалга (booking-javkhlantugs) | `booking/index.html`, `seating.html`, `group.html`, `manage.html`, `faq.html` | `js/booking.js`, `data/booking.json` |
-| Цэс (PR #5 · Davkharbayr) | `menu/index.html`, `dish.html`, `compare.html`, `ingredients.html`, `sets.html` | `js/menu.js`, `data/menu.json` |
-| Зочлох (visit-javhaa) | `visit/index.html`, `hours.html`, `spaces.html`, `access.html`, `planner.html` | `js/visit.js`, `data/visit.json` |
-| Соёл (sarangerelbatmunkh089-web) | `cultureint.html`, `cooking.html`, `recipe.html`, `media.html`, `terminology.html` | `js/culture.js`, `data/culture.json` |
-Нэмэлт: `recipedelge.html` — жорын дэлгэрэнгүй.
+| Нүүр, мэдээлэл | PR #1 | `index.html`, `about.html`, `news.html`, `contact.html`, `sitemap.html` |
+| Үйлчилгээ | PR #2 | `services/` дотор index, delivery, catering, offers, feedback |
+| Захиалга | PR #3 | `booking/` дотор index, seating, group, manage, faq |
+| Хоолны цэс | PR #5 | `menu/` дотор index, dish, compare, ingredients, sets |
+| Зочлох | PR #4 | `visit/` дотор index, hours, spaces, access, planner |
+| Соёл | 6dea779, 21b2a81, 0cb15b0 | `cultureint.html`, `cooking.html`, `recipe.html`, `media.html`, `terminology.html` |
 
-Гишүүдийн нэр, оюутны код болон хуудасны хариуцлагыг `docs/team-responsibilities.md`-д баталгаажуулах шаардлагатай.
+Нэр, кодын хүснэгтийг багийн хүлээлгэн өгөх хуулбарт хадгалав. Дэд хавтас дахь бүх хуудас `.html` өргөтгөлтэй. [Нэмэлт жор](recipedelge.html) · [Хуудас бүрийн хариуцлага ба өмнөх оролцооны нотолгоо](docs/team-responsibilities.md).
 
-## Бүтэц ба технологи
-- HTML5, CSS3, Vanilla JavaScript ашиглан боловсруулсан. React, Bootstrap, jQuery, Font Awesome зэрэг бэлэн UI сан ашиглахгүй.
-- Нийтлэг `css/style.css`, үйлчилгээний `css/services.css`, бусад бүлгийн `css/project.css`, холбогч `css/project-bridge.css`, цэсийн `css/menu.css`, соёлын `css/buuz.css`.
-- Бүлгүүдийн JSON өгөгдөл `fetch()`-ээр ачаалагддаг; UI-д loading/success/empty/error үеийг ялгана.
-- Responsive media queries; `@keyframes`, transition, хөдөлгөөн багасгах тохиргоо.
-- `restaurant_bookings` нь зөвхөн тухайн браузерын localStorage дахь демо захиалга; бодит ресторан руу мэдээлэл илгээхгүй. Хоолны цэс JSON-оос хайлт, харьцуулалт, дуртай хоолны тэмдэглэгээ, улирлын саналыг ачаална.
+## Лаборатори ба нэгтгэл
 
-## Шалгалт ба өгөгдөл
-- Файлын холбоос, JS синтакс, JSON бүтцийг шалгах: `node tests/check-site.mjs` (npm install шаардлагагүй).
-- Хоёр хувилбар 360px, 768px, 1280px өргөнд Chrome болон GitHub Actions ашиглан шалгагдсан. [Браузерын туршилтын дүн](docs/test-checklist.md).
-- `docs/change-log.md` — багийн өөрчлөлт, `docs/research-sources.md` — судалгааны холбоос.
-- **Бие даалт 1** нь [submission/phase1-static](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/submission/phase1-static) салбарын HTML/CSS хувилбар. **Бие даалт 2** нь [main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) салбарын интерактив хувилбар.
-- [16 + 16 онооны шалгуурын тулгалт](docs/assignment-review.md), [хуудас ба лабораторийн хариуцлага](docs/team-responsibilities.md).
+| Хэсэг | Туршиж үзэх үйлдэл | Эх код |
+| --- | --- | --- |
+| Lab 4 · Мэдээ | Өдөр, шөнийн хүргэлтийн хөдөлгөөнийг түр зогсоох | `css/lab4-animation.css`, `css/lab03-news.css` |
+| Lab 5 · Нүүр | Буузад гурав, хуушуурт хоёр санал өгөхөд 60% ба 40% гарна | `js/lab5.js`, `css/lab5.css` |
+| Lab 6 · Мэдээ | Зар болон мэдээг шинэчлэх, санал илгээх, туршилтын хэсэгт GET/POST алдаа үүсгэх | `js/lab6.js`, `fragments/news-notice.html`, `data/news.json`, `server.js` |
+| Үйлчилгээ | Зочдын тоо, үйлчилгээний хэлбэрээр кетерингийн дүн гаргах. Купоны нөхцөл, хугацаа шалгах | `js/services.js`, `js/services-data.js` |
+| Захиалга, цэс | Хоолны дэлгэрэнгүйгээс порц сонгох, ширээнд багтах хүний тоог шалгах, дугаараар хайх | `js/app.js`, `js/booking.js`, `js/menu.js` |
+| Зочлох | Өдөр, цаг, хүний тоо, танхимын сонголтыг захиалгад дамжуулах | `js/visit.js`, `data/visit.json` |
+| Соёл | Жорын алхам, порц, нэр томьёо болон улирлын хөдөлгөөнийг үзэх | `js/culture.js`, `data/culture.json`, `css/culture-seasons.css` |
 
-[Зургаан гишүүний хоёр минутын хамгаалалтын материал](docs/defense-guide.md).
+HTML5, CSS3, Vanilla JavaScript, Node.js-ийн үндсэн сангууд ашиглав. SVG зураг, видео, аудио, Bitter болон Rubik фонт багц дотроос ачаалагдана. Сервер зөвхөн энэ компьютерт холбогдоно.
+
+## Демо өгөгдөл
+
+Үнэ, хаяг, цаг, ширээ, купон нь сургалтын жишээ. Маягтад жишээ нэр, утас хэрэглэнэ. Саналын тоолуур хуудас дахин ачаалахад арилна. Захиалга болон дуртай хоол тухайн браузерын `localStorage`-д үлдэнэ. Мэдээний POST оролтыг шалгаад `saved:false` буцаана. Кетеринг, холбоо, одны үнэлгээний маягт тойм эсвэл шалгалтын дүн харуулна. Бодит захиалга, төлбөр, хамтын ширээний нөөц, хүргэлтийн байршил, өгөгдлийн сан, имэйл илгээлт хэрэгжүүлээгүй.
+
+## Хувилбар, туршилт, хамгаалалт
+
+- Өмнөх статик хувилбар [616f042](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f042). Өмнөх интерактив эх [d51c536](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/d51c536). Энэ удаагийн нэгтгэл [integration/phase2-verification](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/integration/phase2-verification) салбарт бий.
+- Өмнөх хувилбарт JSON ачаалалт, хайлт, сагс, дуртай хоол, локал захиалга байсан. Энэ удаагийн өөрчлөлт болон AI туслалцааг [өөрчлөлтийн бүртгэл](docs/change-log.md), [эх сурвалж](docs/research-sources.md)-д заав.
+- `node tests/check-site.mjs` командыгаар статик шалгалтыг ажиллуулна. [Браузерын шалгалт, бодит зураг, дахин ажиллуулах заавар](docs/test-checklist.md).
+- [16 онооны шалгуурын нотолгоо](docs/assignment-review.md) · [Гишүүн бүрийн хоёр минутын хамгаалалт ба багийн бичлэгийн дараалал](docs/defense-guide.md).
