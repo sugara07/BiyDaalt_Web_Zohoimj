@@ -17,7 +17,7 @@ function updateResult() {
   document.getElementById("buuzCount").textContent = buuz;
   document.getElementById("huushuurCount").textContent = huushuur;
   document.getElementById("totalCount").textContent = total;
-  document.getElementById("voteSummary").textContent = ", Бууз " + buuzPercent + "%, Хуушуур " + huushuurPercent + "%";
+  document.getElementById("voteSummary").textContent = total === 0 ? " · Одоогоор санал өгөөгүй." : ", Бууз " + buuzPercent + "%, Хуушуур " + huushuurPercent + "%";
   document.getElementById("buuzPercent").textContent = buuzPercent + "%";
   document.getElementById("huushuurPercent").textContent = huushuurPercent + "%";
 

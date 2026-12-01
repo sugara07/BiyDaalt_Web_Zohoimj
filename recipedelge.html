@@ -174,31 +174,38 @@
       }
     }
   </style>
-<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"></head>
+<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><link rel="stylesheet" href="css/site-shell.css">
+</head>
 
 <body>
 
-  <header class="site-header">
-    <nav class="navbar">
-      <div class="logo">
-        <a class="logo-link" href="index.html">
-          <span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр
-        </a>
-      </div>
-      <ul class="nav-links">
-        <li><a href="index.html">Нүүр</a></li>
-        <li><a href="about.html">Бидний тухай</a></li>
-        <li><a href="recipe.html" class="active">Жор</a></li>
-        <li><a href="media.html">Медиа</a></li>
-        <li><a href="contact.html">Холбоо барих</a></li>
-        <li><a href="sitemap.html">Сайтын зураглал</a></li>
-      </ul>
-      <div class="nav-btn">
-        <a href="menu/index.html" class="menu-btn">Цэс үзэх ↗</a>
-      </div>
-    </nav>
+  <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
+  <header class="site-masthead">
+    <div class="shell-width masthead-row">
+      <a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+      <nav class="primary-links" aria-label="Сайтын үндсэн хэсгүүд">
+          <a href="index.html">Нүүр</a>
+          <a href="menu/index.html">Хоолны цэс</a>
+          <a href="services/index.html">Үйлчилгээ</a>
+          <a href="booking/index.html">Захиалга</a>
+          <a href="visit/index.html">Зочлох</a>
+          <a href="cultureint.html" aria-current="location">Хоолны өв</a>
+      </nav>
+    </div>
+    <div class="section-links-band">
+      <nav class="shell-width section-links" aria-label="Хоолны өв хэсгийн хуудаснууд">
+          <a href="cultureint.html">Танилцуулга</a>
+          <a href="cooking.html">Хийх арга</a>
+          <a href="recipe.html">Жор</a>
+          <a href="media.html">Медиа</a>
+          <a href="terminology.html">Нэр томьёо</a>
+          <a href="recipedelge.html" aria-current="page">Жорын дэлгэрэнгүй</a>
+      </nav>
+    </div>
+  </header>
 
-    <div style="max-width: 1150px; margin: 0 auto; padding: 20px 20px 30px 20px;">
+  <main id="main">
+    <section class="culture-recipe-hero"><div style="max-width: 1150px; margin: 0 auto; padding: 20px 20px 30px 20px;">
       <div style="color: #a0aec0; font-size: 13px; margin-bottom: 8px;">
         Нүүр / Жорын жагсаалт
       </div>
@@ -211,10 +218,7 @@
       <p style="color: #cbd5e0; font-size: 15px; margin: 0;">
         Та дуртай хоолны ангиллаа сонгон жортой танилцаарай.
       </p>
-    </div>
-  </header><nav class="team-shortcuts" aria-label="Багийн зургаан хэсэг"><a href="index.html">Нүүр</a><a href="services/index.html">Үйлчилгээ</a><a href="booking/index.html">Захиалга</a><a href="menu/index.html">Цэс</a><a href="visit/index.html">Зочлох</a><a href="cultureint.html">Хоолны өв</a></nav>
-
-  <main id="main">
+    </div></section>
     <section class="section">
       <div class="recipe-container">
 
@@ -322,9 +326,16 @@
     </section>
   </main>
 
-  <footer
-    style="text-align: center; padding: 30px; color: #718096; font-size: 14px; background-color: #f7fafc; border-top: 1px solid #e2e8f0; margin-top: 50px;">
-    <p>&copy; 2026 Хөх Тэнгэр - Монгол Үндэсний Хоолны Вэб Төсөл</p>
+  <footer class="site-end">
+    <div class="shell-width end-row">
+      <div><a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+        <p>© 2026 Хөх тэнгэр · Монгол гэрийн хоолны сургалтын сайт</p>
+      </div>
+      <nav aria-label="Нэмэлт холбоос">
+        <a href="contact.html">Холбоо барих</a>
+        <a href="sitemap.html">Сайтын зураглал</a>
+      </nav>
+    </div>
   </footer>
 
 </body>

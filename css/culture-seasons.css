@@ -148,6 +148,6 @@
         transition: none !important;
       }
       .culture-btn:hover, .culture-btn:focus-visible, .motion-btn:hover, .season-legend li:hover { transform: none; }
-      .badge, .motion-btn { display: none; }
+      .badge, .motion-btn, .motion-toggle { display: none; }
     }
 }

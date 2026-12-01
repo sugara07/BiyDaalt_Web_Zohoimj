@@ -1,0 +1,149 @@
+/* The same two navigation levels stay available on every page, including without JavaScript. */
+html { scroll-padding-top: 1rem; }
+.site-masthead, .site-end { font-family: var(--body); line-height: 1.45; }
+.site-masthead { color: #fff; background: var(--navy); }
+.shell-width { width: min(calc(100% - 40px), 1180px); margin-inline: auto; }
+.masthead-row, .end-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.masthead-row { min-height: 64px; padding-block: 7px; }
+.site-masthead .brand-link, .site-end .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #fff;
+  font: 750 1.22rem var(--head);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-link img { display: block; width: 32px; height: 32px; border: 1px solid #778596; border-radius: 9px; }
+.primary-links, .section-links, .site-end nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  overflow: visible;
+}
+.site-masthead .primary-links, .site-end nav { width: auto; }
+.site-masthead nav a, .site-end nav a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  padding: 7px 10px;
+  min-height: 44px;
+  color: #f1f5f9;
+  font: 550 .91rem/1.35 var(--body);
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+}
+.site-masthead .primary-links a[aria-current] { color: var(--accent); box-shadow: inset 0 -3px var(--accent); }
+.section-links-band { background: #f4f1e9; border-bottom: 1px solid #dfd9cb; }
+.site-masthead .section-links { padding-block: 3px; }
+.site-masthead .section-links a { color: #304458; }
+.site-masthead .section-links a[aria-current] { color: var(--navy); background: #e5ddcc; font-weight: 750; }
+.site-masthead nav a:hover, .site-end nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.site-end { padding-block: 24px; background: #0a1c34; color: #d0dce8; }
+.site-end p { margin: 5px 0; font-size: .82rem; }
+.site-end nav a { text-decoration: underline; text-underline-offset: .22em; }
+
+body.project-page { font-family: var(--body); }
+.project-page main :is(h1, h2, h3) { font-family: var(--head); }
+.project-page .project-kicker { color: #84481a !important; }
+html body :focus-visible {
+  outline: 3px solid #125ca1;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.site-masthead .primary-links a:focus-visible, .site-masthead .brand-link:focus-visible,
+.site-end a:focus-visible { outline-color: #ffd77e; box-shadow: 0 0 0 2px var(--navy); }
+body .skip-link { position: fixed; z-index: 110; color: var(--navy); font: 650 1rem/1.5 var(--body); }
+.hero-actions .text-link { display: inline-flex; min-height: 44px; color: #fff1ce; align-items: center; }
+.hero-note a { display: inline-flex; align-items: center; min-height: 32px; color: #e4ebf1; text-underline-offset: .22em; }
+.f-layout-container { margin-top: 24px; }
+.f-layout-container .featured-media-card img { height: auto; object-fit: contain; }
+.culture-recipe-hero { color: #fff; background: var(--navy); }
+.f-layout-container .expandable-checkbox {
+  position: absolute;
+  display: block;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.expandable-checkbox:focus-visible ~ .see-more-btn { outline: 3px solid #125ca1; outline-offset: 2px; }
+.f-layout-container .see-more-btn { color: #774c11; min-height: 35px; }
+.f-layout-container .see-more-btn::after { content: "Дэлгэрэнгүй унших ▾"; }
+.f-layout-container .expandable-checkbox:checked ~ .see-more-btn::after { content: "Хураах ▴"; }
+.site-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 24px;
+  padding-block: clamp(32px, 6vw, 76px);
+}
+.map-group { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.map-group h2 { margin: 0 0 12px; color: var(--navy); font-size: 1.4rem; }
+.map-group ul { margin: 0; padding: 0; list-style: none; }
+.map-group li + li { border-top: 1px solid var(--line); }
+.map-group a { display: flex; align-items: center; min-height: 44px; color: #1b4968; text-underline-offset: .24em; }
+
+@media (max-width: 800px) {
+  .shell-width { width: min(calc(100% - 28px), 1180px); }
+  .masthead-row { gap: 2px 8px; }
+  .primary-links, .section-links { gap: 2px; }
+  .site-masthead nav a { padding-inline: 8px; }
+}
+@media (max-width: 620px) {
+  .masthead-row { display: block; padding-block: 3px 5px; }
+  .site-masthead .primary-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-masthead nav a { min-height: 38px; font-size: .85rem; padding: 6px; }
+  .site-masthead .section-links { justify-content: flex-start; }
+  .site-end nav { margin-left: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
+
+/* The review may contain long dish names and two-digit quantities. */
+.cart-review {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 22px);
+  margin-block: 16px;
+  color: var(--text);
+  background: #f4f7f8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.cart-review ul { list-style: none; padding: 0; margin: 0; }
+.cart-review li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-block: 10px; }
+.cart-review li + li { border-top: 1px solid #cbd6df; }
+.cart-controls { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; }
+[data-cart-change] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #8699a9;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font: 700 1rem/1.25 var(--body);
+  cursor: pointer;
+}
+[data-cart-change]:hover { background: #fff1cd; border-color: #94702b; }
+[data-cart-change]:disabled { opacity: .65; cursor: default; }
+.section-kicker { color: #85540d; }
+.f-layout-container .media-caption p { color: #62656b; }
+.f-layout-container .f-middle-bar, .f-layout-container .culture-btn:hover { background: #825914; }
+main :is(input, select, textarea):focus-visible { outline: 3px solid #125ca1 !important; outline-offset: 2px; }

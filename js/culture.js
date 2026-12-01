@@ -4,10 +4,22 @@
 document.querySelectorAll("video").forEach(video => {
   const note = document.createElement("p");
   note.setAttribute("role", "status");
-  video.after(note);
-  const failed = () => { note.textContent = "Бичлэг ачаалагдсангүй. Хуудсыг дахин ачаална уу."; };
+  function failed() {
+    if (note.isConnected) return;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => {
+      note.replaceChildren();
+      note.remove();
+      video.load();
+    });
+    note.append("Бичлэг ачаалагдсангүй. ", retry);
+    video.after(note);
+  }
   video.addEventListener("error", failed);
   video.querySelector("source")?.addEventListener("error", failed);
+  video.addEventListener("loadedmetadata", () => note.remove());
 });
 document.addEventListener("DOMContentLoaded", async function () {
   const page = document.body.dataset.page;
@@ -15,30 +27,37 @@ document.addEventListener("DOMContentLoaded", async function () {
   status.dataset.state = "loading";
   let data;
   try {
-    const response = await fetch("data/culture.json");
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    data = await response.json();
-    if (!Array.isArray(data.recipes) || !Array.isArray(data.stories)) throw new Error("Формат буруу");
-    if (data.recipes.some(recipe => !recipe || !Number.isFinite(recipe.base) || recipe.base <= 0 ||
-        !Array.isArray(recipe.ingredients) || !Array.isArray(recipe.steps) ||
-        recipe.ingredients.some(item => !item || !Number.isFinite(item.amount) || item.amount < 0 || !item.unit))) {
-      throw new Error("Жорын өгөгдөл буруу");
+    const response = await fetch("data/culture.json", { signal: AbortSignal.timeout(10000) });
+    if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
+      throw new Error("JSON хариу шаардлагатай.");
     }
-    const collections = {
-      recipes: data.recipes,
-      stories: data.stories,
-      sourcing: data.sources ?? [],
-      etiquette: data.etiquette ?? []
+    data = await response.json();
+    const hasText = value => typeof value === "string" && value.trim().length > 0;
+    const validRows = (rows, fields) => Array.isArray(rows) &&
+      rows.every(row => row && fields.every(field => hasText(row[field])));
+    const validRecipes = rows => validRows(rows, ["id", "name"]) &&
+      new Set(rows.map(recipe => recipe.id)).size === rows.length &&
+      rows.every(recipe => Number.isInteger(recipe.base) && recipe.base > 0 &&
+        Array.isArray(recipe.steps) && recipe.steps.length > 0 && recipe.steps.every(hasText) &&
+        validRows(recipe.ingredients, ["name", "unit"]) && recipe.ingredients.length > 0 &&
+        recipe.ingredients.every(item => Number.isFinite(item.amount) && item.amount > 0));
+    const validHeritage = () => validRows(data.heritage, ["name", "topic", "text"]);
+    const sections = {
+      index: ["heritage", () => validHeritage() && hasText(data.fact)],
+      recipes: ["recipes", () => validRecipes(data.recipes)],
+      stories: ["stories", () => validRows(data.stories, ["title", "food", "text"])],
+      sourcing: ["sources", () => validRows(data.sources, ["name", "stage", "desc"]) && validHeritage()],
+      etiquette: ["etiquette", () => validRows(data.etiquette, ["category", "title", "text"]) && validRecipes(data.recipes)]
     };
-    const rows = collections[page];
-    if (page !== "index" && !Array.isArray(rows)) throw new Error("Формат буруу");
-    const hasContent = page === "index" ? Boolean(data.fact) : rows.length > 0;
+    const [key, valid] = sections[page];
+    if (!valid()) throw new Error("Соёлын өгөгдөл буруу байна.");
+    const hasContent = data[key].length > 0;
     status.dataset.state = hasContent ? "success" : "empty";
     status.textContent = hasContent ? "Соёлын мэдээлэл ачааллаа." : "Өгөгдөл хоосон байна.";
     if (!hasContent) return;
   } catch (error) {
     status.dataset.state = "error";
-    status.textContent = "JSON татаж чадсангүй";
+    status.textContent = error.name === "TimeoutError" ? "Мэдээлэл хүлээх хугацаа дууслаа." : "JSON татаж чадсангүй.";
     const retry = document.createElement("button");
     retry.type = "button"; retry.textContent = "Дахин ачаалах";
     retry.addEventListener("click", () => location.reload());
@@ -93,24 +112,34 @@ document.addEventListener("DOMContentLoaded", async function () {
       option.textContent = recipe.name;
       select.appendChild(option);
     });
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const recipe = data.recipes.find(function (row) { return row.id === select.value; });
-      const count = Number(document.getElementById("recipe-people").value);
-      if (!recipe || count < 1 || count > 30) { result.textContent = "Сонголтоо шалгана уу."; return; }
-      result.replaceChildren();
-      result.appendChild(textNode("h3", recipe.name + " — " + count + " хүн"));
+    const people = document.getElementById("recipe-people");
+    const quantity = new Intl.NumberFormat("mn-MN", { maximumSignificantDigits: 10, useGrouping: false });
+    function updateIngredients() {
+      const recipe = data.recipes.find(row => row.id === select.value);
+      const count = people.valueAsNumber;
+      if (!recipe || !Number.isInteger(count) || !people.validity.valid) {
+        people.setAttribute("aria-invalid", "true");
+        result.textContent = "Хүний тоог 1–30 хүртэл бүхэл тоогоор оруулна уу.";
+        return;
+      }
+      people.removeAttribute("aria-invalid");
       const list = document.createElement("ul");
-      recipe.ingredients.forEach(function (row) {
-        const amount = Math.round(row.amount * count / recipe.base);
-        list.appendChild(textNode("li", row.name + ": " + amount + " " + row.unit));
-      });
-      result.appendChild(list);
+      for (const item of recipe.ingredients) {
+        const amount = quantity.format(item.amount * count / recipe.base);
+        list.append(textNode("li", item.name + ": " + amount + " " + item.unit));
+      }
       const steps = document.createElement("ol");
-      recipe.steps.forEach(function (step) { steps.appendChild(textNode("li", step)); });
-      result.append(textNode("h4", "Хийх дараалал"), steps);
+      for (const step of recipe.steps) steps.append(textNode("li", step));
+      result.replaceChildren(textNode("h3", recipe.name + " — " + count + " хүн"), list,
+        textNode("h4", "Хийх дараалал"), steps);
+    }
+    people.addEventListener("input", updateIngredients);
+    select.addEventListener("change", updateIngredients);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      updateIngredients();
     });
+    updateIngredients();
     form.querySelector('button[type="submit"]').disabled = false;
   }
   if (page === "sourcing") {
@@ -183,7 +212,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       const rows = data.stories.filter(function (item) {
         return (item.title + " " + item.food + " " + item.text).toLowerCase().includes(query);
       });
-      if (!rows.length) { target.appendChild(textNode("p", "Тохирох түүх олдсонгүй.")); return; }
+      if (!rows.length) { target.appendChild(textNode("p", "Тохирох тайлбар олдсонгүй.")); return; }
       rows.forEach(function (item) {
         const article = document.createElement("article");
         article.append(textNode("h3", item.title), textNode("p", item.text));

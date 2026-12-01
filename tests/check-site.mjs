@@ -1,5 +1,5 @@
 // F.ITM202: 30 гол хуудасны smoke test (Node built-in; npm install хийхгүй).
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 
@@ -13,8 +13,10 @@ const groups = [
   ["visit", ["index", "hours", "spaces", "access", "planner"]],
   ["", ["cultureint", "cooking", "recipe", "media", "terminology"]]
 ];
-const scriptNames = ["app","services","home-news","services-data","booking","menu","visit","culture","lab5","lab6"];
-const jsonNames = ["home-news","service-guide","booking","menu","visit","culture","news","empty-news"];
+const names = (folder, extension) => staticOnly ? [] : readdirSync(resolve(root, folder))
+  .filter(name => name.endsWith(extension)).map(name => name.slice(0, -extension.length));
+const scriptNames = names("js", ".js");
+const jsonNames = names("data", ".json");
 const errors = [];
 let totalPages = 0;
 let linksChecked = 0;

@@ -8,11 +8,12 @@ document.addEventListener("DOMContentLoaded", async function () {
   status.dataset.state = "loading";
   status.textContent = "Мэдээг ачаалж байна…";
   try {
-    const response = await fetch("data/home-news.json");
+    const response = await fetch("data/home-news.json", {signal: AbortSignal.timeout(10000)});
     if (!response.ok) throw new Error("HTTP " + response.status);
+    if (!(response.headers.get("Content-Type") || "").includes("application/json")) throw Error("JSON мэдээлэл шаардлагатай.");
     news = await response.json();
     if (!Array.isArray(news)) throw new Error("JSON массив биш");
-    if (news.some(item => !item || typeof item.title !== "string" || typeof item.desc !== "string" || typeof item.tag !== "string")) {
+    if (news.some(item => !item || typeof item.title !== "string" || typeof item.date !== "string" || typeof item.desc !== "string" || typeof item.tag !== "string")) {
       throw new Error("Мэдээний өгөгдөл буруу");
     }
   } catch (error) {

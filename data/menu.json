@@ -59,6 +59,35 @@
       "ingredients": "Байцаа, лууван, өргөст хэмх",
       "allergens": "Амтлагчийн орцыг лавлах",
       "image": "../img/salad.svg"
+    },
+    {
+      "id": "airag",
+      "name": "Айраг",
+      "type": "drink",
+      "price": 6000,
+      "serving": "1 аяга",
+      "ingredients": "Гүүний сүү",
+      "allergens": "Сүү",
+      "image": "../media/airag.png"
+    },
+    {
+      "id": "mutton-soup",
+      "name": "Хонины шөл",
+      "type": "main",
+      "price": 12000,
+      "serving": "1 аяга",
+      "ingredients": "Хонины мах, ногоо, шөл",
+      "allergens": "Шөлний амтлагчийг лавлах",
+      "image": "../img/shul.svg"
+    },
+    {
+      "id": "curd-cake",
+      "name": "Аарцтай бялуу",
+      "type": "dessert",
+      "price": 9000,
+      "serving": "1 зүсэм",
+      "ingredients": "Аарц, гурил, өндөг, сахар",
+      "allergens": "Сүү, улаан буудайн гурил, өндөг"
     }
   ],
   "seasonal": [
@@ -81,6 +110,40 @@
       "season": "Намар",
       "title": "Уламжлалт бууз",
       "text": "Гэр бүлээрээ хуваалцах порцын жишээ."
+    }
+  ],
+  "sets": [
+    {
+      "id": "set-couple",
+      "name": "Хосын багц",
+      "price": 31000,
+      "capacity": 2,
+      "contents": [
+        "buuz",
+        "khuushuur",
+        "tsuivan"
+      ]
+    },
+    {
+      "id": "set-family",
+      "name": "Гэр бүлийн багц",
+      "price": 56000,
+      "capacity": 4,
+      "contents": [
+        "khorkhog",
+        "buuz",
+        "tsuivan"
+      ]
+    },
+    {
+      "id": "set-lunch",
+      "name": "Өдрийн хөнгөн багц",
+      "price": 18000,
+      "capacity": 1,
+      "contents": [
+        "buuz",
+        "khuushuur"
+      ]
     }
   ]
 }

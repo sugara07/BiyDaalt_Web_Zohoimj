@@ -10,34 +10,28 @@ document.addEventListener("DOMContentLoaded", async function () {
   const status = document.getElementById("data-status");
   const list = document.querySelector("#booking-summary, #seat-options, #booking-faq-list");
   status.dataset.state = "loading";
-  let data;
+  let rooms = [];
+  let faqs = [];
   try {
-    const response = await fetch("../data/booking.json");
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    data = await response.json();
-    if (!Array.isArray(data.areas) || !Array.isArray(data.faqs)) throw new Error("Өгөгдөл дутуу");
-    if (data.areas.some(area => !area || typeof area.name !== "string" ||
-        !Number.isInteger(area.capacity) || area.capacity < 1) ||
-        data.faqs.some(row => !row || typeof row.q !== "string" || typeof row.a !== "string")) {
-      throw new Error("Захиалгын өгөгдөл буруу");
+    if (page === "faq") {
+      const data = await Reservation.readJSON("../data/booking.json");
+      if (!Array.isArray(data?.faqs) || data.faqs.some(row =>
+        !row || typeof row.q !== "string" || typeof row.a !== "string")) throw new Error("Асуултын бүтэц буруу.");
+      faqs = data.faqs;
+    } else if (page !== "group") {
+      rooms = (await Reservation.load()).spaces;
     }
-    const rows = page === "faq" ? data.faqs : data.areas;
-    if (!rows.length) {
+    if (page !== "group" && !(page === "faq" ? faqs : rooms).length) {
       list?.replaceChildren();
       status.dataset.state = "empty";
       status.textContent = "Өгөгдөл хоосон байна.";
       return;
     }
     status.dataset.state = "success";
-    status.textContent = "Мэдээлэл амжилттай ачааллаа.";
-  } catch (error) {
+    status.textContent = page === "group" ? "Төсөв тооцоход бэлэн." : "Мэдээлэл амжилттай ачааллаа.";
+  } catch {
     list?.replaceChildren();
-    status.dataset.state = "error";
-    status.textContent = "Мэдээлэл ачаалахад алдаа гарлаа";
-    const retry = document.createElement("button");
-    retry.type = "button"; retry.textContent = "Дахин ачаалах";
-    retry.addEventListener("click", () => location.reload());
-    status.append(" ", retry);
+    Reservation.showError(status);
     return;
   }
 
@@ -47,47 +41,14 @@ document.addEventListener("DOMContentLoaded", async function () {
     root.appendChild(p);
   }
   if (page === "index") {
-    const form = document.getElementById("booking-form");
-    const fields = form.elements;
-    const params = new URLSearchParams(location.search);
-    if (params.get("date") >= fields.date.min) fields.date.value = params.get("date");
-    if (params.has("time")) fields.time.value = params.get("time");
-    const guests = Number(params.get("guests"));
-    if (Number.isInteger(guests) && guests >= 1 && guests <= 24) fields.guests.value = guests;
-    function refreshTables() {
-      const selected = fields.area.value;
-      fields.area.replaceChildren();
-      for (const area of data.areas) {
-        if (fields.guests.validity.valid && area.capacity >= Number(fields.guests.value)) {
-          fields.area.add(new Option(area.name, area.name));
-        }
-      }
-      if ([...fields.area.options].some(option => option.value === selected)) fields.area.value = selected;
-    }
-    fields.guests.addEventListener("input", refreshTables);
-    refreshTables();
-    if (data.areas.some(area => area.name === params.get("area") && area.capacity >= Number(fields.guests.value))) {
-      fields.area.value = params.get("area");
-    }
-    try {
-      const response = await fetch("../data/menu.json");
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const menu = await response.json();
-      if (!Array.isArray(menu.items)) throw new Error("Цэсийн формат буруу");
-      document.dispatchEvent(new CustomEvent("booking-ready", {detail: menu.items}));
-    } catch {
-      status.dataset.state = "error";
-      status.textContent = "Хоолны цэс ачаалагдсангүй. Хуудсыг дахин ачаална уу.";
-      return;
-    }
     const target = document.getElementById("booking-summary");
     target.replaceChildren();
-    data.areas.forEach(function (area) {
+    rooms.forEach(function (area) {
       const article = document.createElement("article");
       const heading = document.createElement("strong");
       heading.textContent = area.name + " · " + area.capacity + " хүн";
       article.append(heading);
-      appendParagraph(article, area.desc);
+      appendParagraph(article, area.tableType + " · " + area.purpose);
       target.appendChild(article);
     });
   }
@@ -95,21 +56,23 @@ document.addEventListener("DOMContentLoaded", async function () {
     const container = document.getElementById("seat-options");
     const output = document.getElementById("seat-result");
     const guests = document.getElementById("seat-guests");
+    guests.max = Reservation.maxGuests();
     function refreshSeats() {
       for (const button of container.querySelectorAll("button")) {
         button.disabled = !guests.validity.valid || Number(guests.value) > Number(button.dataset.capacity);
         button.setAttribute("aria-pressed", "false");
       }
-      output.textContent = guests.validity.valid ? "Хүрэлцэх ширээг сонгоно уу." : "1–24 хүн оруулна уу.";
+      output.textContent = guests.validity.valid ? "Хүрэлцэх ширээг сонгоно уу." : "1–" + guests.max + " хүн оруулна уу.";
     }
     guests.addEventListener("input", refreshSeats);
-    data.areas.forEach(function (area) {
+    rooms.forEach(function (area) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "project-pick";
       button.dataset.capacity = area.capacity;
+      button.dataset.roomId = area.id;
       button.setAttribute("aria-pressed", "false");
-      button.textContent = area.name + " · " + area.capacity + " хүн — " + area.desc;
+      button.textContent = area.name + " · " + area.capacity + " хүн · " + area.tableType + " — " + area.purpose;
       button.addEventListener("click", function () {
         container.querySelectorAll("button").forEach(function (other) {
           other.setAttribute("aria-pressed", "false");
@@ -117,7 +80,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         button.setAttribute("aria-pressed", "true");
         output.textContent = "Сонгосон хэсэг: " + area.name + ". Бодит сул суудлын баталгаа биш.";
         const link = document.createElement("a");
-        link.href = "index.html?" + new URLSearchParams({area: area.name, guests: guests.value}) + "#book";
+        link.href = "index.html?" + new URLSearchParams({room: area.id, guests: guests.value}) + "#book";
         link.textContent = "Энэ ширээгээр үргэлжлүүлэх";
         output.append(" ", link);
       });
@@ -154,7 +117,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     function drawFaq() {
       target.replaceChildren();
       const query = input.value.trim().toLowerCase();
-      const rows = data.faqs.filter(function (item) {
+      const rows = faqs.filter(function (item) {
         return (item.q + " " + item.a).toLowerCase().includes(query);
       });
       if (!rows.length) { appendParagraph(target, "Тохирох асуулт олдсонгүй."); return; }
@@ -208,8 +171,25 @@ function setupBookingLookup() {
 
       selectedId = id;
       result.textContent = "Дугаар: #" + item.id + " · " + item.date + " " + item.time + " · " + item.guests + (item.area ? " · " + item.area : "");
-      if (item.foods?.length && Number.isFinite(item.total)) {
-        result.append(" · Хоолны нийт үнэ: " + item.total.toLocaleString("en-US") + "₮");
+      const money = value => value.toLocaleString("en-US") + "₮";
+      if (Array.isArray(item.foods) && item.foods.length) {
+        const lines = document.createElement("ul");
+        for (const food of item.foods) {
+          const price = food?.unitPrice ?? food?.price;
+          if (!food || typeof food.name !== "string" || !Number.isFinite(price) || !Number.isSafeInteger(food.quantity)) continue;
+          const row = document.createElement("li");
+          row.textContent = food.name + " · " + food.quantity + " × " + money(price) + " = " + money(food.quantity * price);
+          lines.append(row);
+        }
+        result.append(lines);
+      }
+      for (const [label, value] of [["Хоолны дүн", item.subtotal], ["Хүргэлт", item.deliveryFee],
+                                    ["Хөнгөлөлт" + (item.coupon ? " (" + item.coupon + ")" : ""), item.discount], ["Нийт", item.total]]) {
+        if (Number.isFinite(value)) {
+          const line = document.createElement("p");
+          line.textContent = label + " · " + money(value);
+          result.append(line);
+        }
       }
       removeButton.hidden = false;
     } catch (error) {

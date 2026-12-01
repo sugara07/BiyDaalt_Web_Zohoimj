@@ -204,7 +204,7 @@ const cases = [
   ["services/index.html", "service-guide", "#service-load-status", []],
   ["booking/faq.html", "booking", "#data-status", { areas: [], faqs: [] }],
   ["menu/index.html", "menu", "#data-status", { items: [], seasonal: [] }],
-  ["menu/sets.html", "menu", "#data-status", { items: [{ id: "buuz" }], seasonal: [] }],
+  ["menu/sets.html", "menu", "#data-status", { items: [], sets: [], seasonal: [] }],
   ["visit/hours.html", "visit", "#data-status", { info: {}, hours: [], spaces: [] }],
   ["recipe.html", "culture", "#data-status", { recipes: [], stories: [{}] }]
 ];

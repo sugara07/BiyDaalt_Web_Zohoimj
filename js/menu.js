@@ -6,14 +6,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   status.dataset.state = "loading";
   let data;
   try {
-    const response = await fetch("../data/menu.json");
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    data = await response.json();
-    if (!Array.isArray(data.items) || !Array.isArray(data.seasonal)) throw new Error("Формат буруу");
-    if (page !== "seasonal" && data.items.some(item => !item || typeof item.id !== "string" || typeof item.name !== "string" ||
-        !Number.isFinite(item.price) || item.price < 0 || typeof item.ingredients !== "string")) {
-      throw new Error("Хоолны мэдээлэл буруу");
-    }
+    data = await RestaurantCart.load();
     const rows = page === "seasonal" ? data.seasonal : data.items;
     status.dataset.state = rows.length ? "success" : "empty";
     status.textContent = rows.length ? "Цэсийн мэдээлэл ачааллаа." : "Харуулах мэдээлэл алга.";
@@ -32,7 +25,21 @@ document.addEventListener("DOMContentLoaded", async function () {
     node.textContent = String(value);
     return node;
   };
-  const labels = {main: "Үндсэн хоол", side: "Хачир", drink: "Ундаа"};
+  const labels = {main: "Үндсэн хоол", side: "Хачир", drink: "Ундаа", dessert: "Амттан"};
+  function addToCart(id, quantity, output) {
+    try {
+      const previous = RestaurantCart.lines().find(row => row.id === id)?.quantity || 0;
+      if (previous + quantity > RestaurantCart.limit) {
+        output.textContent = "Нэг төрлөөс 20 хүртэл захиална. Сагсанд одоо " + previous + " байна.";
+        return false;
+      }
+      RestaurantCart.change(id, quantity);
+      return true;
+    } catch {
+      output.textContent = "Сагсыг энэ браузерт хадгалж чадсангүй.";
+      return false;
+    }
+  }
   function addRow(root, values) {
     const tr = document.createElement("tr");
     values.forEach(function (value, index) {
@@ -59,7 +66,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         return (select.value === "all" || food.type === select.value) &&
           food.name.toLowerCase().includes(query);
       });
-      if (!rows.length) { target.appendChild(text("p", "Тохирох хоол олдсонгүй.")); return; }
+      status.dataset.state = rows.length ? "success" : "empty";
+      status.textContent = rows.length ? rows.length + " хоол олдлоо." : "Тохирох хоол олдсонгүй.";
+      if (!rows.length) { target.append(text("p", "Өөр нэр эсвэл төрөл сонгоно уу.")); return; }
       rows.forEach(function (food) {
         const card = document.createElement("article");
         card.className = "project-tile";
@@ -127,17 +136,20 @@ document.addEventListener("DOMContentLoaded", async function () {
   if (page === "ingredients") {
     const root = document.getElementById("ingredients-body");
     const input = document.getElementById("ingredient-query");
+    const type = document.getElementById("ingredient-type");
     function filterIngredients() {
       root.replaceChildren();
       const query = input.value.trim().toLowerCase();
       for (const food of data.items) {
-        if ((food.name + " " + food.ingredients + " " + food.allergens).toLowerCase().includes(query)) {
+        const matchesType = type.value === "all" || food.type === type.value;
+        if (matchesType && (food.name + " " + food.ingredients + " " + food.allergens).toLowerCase().includes(query)) {
           addRow(root, [food.name, food.ingredients, food.allergens]);
         }
       }
       if (!root.children.length) addRow(root, ["Тохирох орц олдсонгүй."]);
     }
     input.addEventListener("input", filterIngredients);
+    type.addEventListener("change", filterIngredients);
     filterIngredients();
   }
   if (page === "favorites") {
@@ -153,19 +165,37 @@ document.addEventListener("DOMContentLoaded", async function () {
       if (id !== "buuz") {
         document.getElementById("page-title").textContent = dish.name + " — дэлгэрэнгүй";
         document.title = dish.name + " | Хөх тэнгэр";
-        figure.querySelector("img").src = dish.image;
-        figure.querySelector("img").alt = dish.name;
-        figure.querySelector("figcaption").textContent = dish.name + " · Жишиг дүрслэл";
+        figure.hidden = !dish.image;
+        if (dish.image) {
+          figure.querySelector("img").src = dish.image;
+          figure.querySelector("img").alt = dish.name;
+          figure.querySelector("figcaption").textContent = dish.name + " · Жишиг дүрслэл";
+        }
         const title = text("h2", dish.name);
         title.id = "dish-title";
         info.replaceChildren(title, text("strong", money(dish.price) + " / " + dish.serving),
           text("p", labels[dish.type]), text("h3", "Найрлага"), text("p", dish.ingredients),
           text("p", "Анхаарах орц · " + dish.allergens));
       }
-      const order = text("a", "Ширээ, хоол захиалах");
+      if (id === "buuz") {
+        info.querySelector(".dish-price").textContent = money(dish.price) + " / " + dish.serving;
+        info.querySelector(".ing-list").replaceChildren(...dish.ingredients.split(", ").map(part => text("li", part)));
+      }
+      const actionStatus = text("p", "");
+      actionStatus.setAttribute("role", "status");
+      const order = text("a", "Сагсанд нэмээд захиалах");
       order.className = "btn";
-      order.href = "../booking/index.html?food=" + encodeURIComponent(dish.id) + "#book";
-      info.append(order);
+      order.href = "../booking/index.html#book";
+      let navigating = false;
+      order.addEventListener("click", event => {
+        if (navigating || !addToCart(dish.id, 1, actionStatus)) {
+          event.preventDefault();
+          return;
+        }
+        navigating = !event.ctrlKey && !event.metaKey && !event.shiftKey;
+      });
+      window.addEventListener("pageshow", () => { navigating = false; });
+      info.append(order, actionStatus);
     }
     const back = text("a", "Цэс рүү буцах"); back.href = "index.html"; info.append(" ", back);
 
@@ -215,24 +245,56 @@ document.addEventListener("DOMContentLoaded", async function () {
   if (page === "seasonal") {
     const form = document.getElementById("set-form");
     const fields = form.elements;
-    const sets = [...document.querySelectorAll(".set-card")].map(card => ({
-      name: card.querySelector("h3").textContent,
-      capacity: Number(card.dataset.capacity),
-      price: Number(card.querySelector(".set-total b").textContent.replace(/[^0-9]/g, ""))
-    }));
-    sets.forEach((item, index) => fields.set.add(new Option(item.name, index)));
-    function updateSet() {
-      const set = sets[fields.set.selectedIndex];
-      const count = Math.ceil(Number(fields.guests.value) * Number(fields.servings.value) / set.capacity);
-      document.getElementById("set-result").textContent = form.checkValidity()
-        ? count + " багц × " + money(set.price) + " = " + money(count * set.price)
-        : "1–80 хүн, нэг хүнд 1–5 порц оруулна уу.";
+    const sets = data.sets;
+    const order = document.getElementById("add-set");
+    const output = document.getElementById("set-result");
+    const grid = document.querySelector(".set-grid");
+    const cards = new Map([...grid.querySelectorAll(".set-card")].map(card => [card.querySelector("h3").textContent, card]));
+    grid.replaceChildren();
+    for (const item of sets) {
+      fields.set.add(new Option(item.name, item.id));
+      const card = cards.get(item.name) || document.createElement("article");
+      card.classList.add("set-card");
+      card.dataset.setId = item.id;
+      const list = document.createElement("ul");
+      list.className = "set-items";
+      let individualPrice = 0;
+      for (const id of item.contents) {
+        const food = data.items.find(food => food.id === id);
+        individualPrice += food.price;
+        const line = document.createElement("li");
+        line.append(text("span", food.name), text("span", money(food.price)));
+        list.append(line);
+      }
+      const price = document.createElement("p");
+      price.className = "set-total";
+      price.append(text("s", money(individualPrice)), text("b", money(item.price)));
+      card.replaceChildren(text("h3", item.name), text("p", item.capacity + " хүний порц"), list, price, text("p", money(individualPrice - item.price) + " хэмнэнэ"));
+      grid.append(card);
     }
+    function updateSet() {
+      const set = sets.find(item => item.id === fields.set.value);
+      const count = set && Math.ceil(Number(fields.guests.value) * Number(fields.servings.value) / set.capacity);
+      const valid = set && form.checkValidity() && Number.isSafeInteger(count) && count > 0;
+      output.textContent = valid ? count + " багц × " + money(set.price) + " = " + money(count * set.price)
+        : sets.length ? "1–80 хүн, нэг хүнд 1–5 порц оруулна уу." : "Сонгох багц алга.";
+      if (valid && count > RestaurantCart.limit) output.textContent += " Нэг багцаас 20 хүртэл сагсанд нэмнэ.";
+      order.disabled = !valid || count > RestaurantCart.limit;
+      return count;
+    }
+    order.addEventListener("click", () => {
+      const count = updateSet();
+      if (!order.disabled && addToCart(fields.set.value, count, output)) {
+        order.disabled = true;
+        location.assign("../booking/index.html#book");
+      }
+    });
     document.getElementById("set-minus").addEventListener("click", () => { fields.servings.stepDown(); updateSet(); });
     document.getElementById("set-plus").addEventListener("click", () => { fields.servings.stepUp(); updateSet(); });
     form.addEventListener("submit", event => event.preventDefault());
     form.addEventListener("input", updateSet);
     form.addEventListener("reset", () => setTimeout(updateSet));
+    window.addEventListener("pageshow", updateSet);
     updateSet();
     const target = document.getElementById("seasonal-items");
     data.seasonal.forEach(function (row) {

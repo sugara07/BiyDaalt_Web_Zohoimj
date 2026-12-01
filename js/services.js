@@ -41,7 +41,7 @@
     box.classList.toggle("is-error", isError);
     box.replaceChildren(...nodes);
     box.hidden = false;
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
   };
 
   const copyText = async (text) => {
@@ -79,17 +79,26 @@
   });
 
   /* ---------- Хүргэлтийн бүс шалгах ---------- */
-  const ZONES = {
-    "Сүхбаатар дүүрэг": { zone: "I бүс", fee: "3,000₮", min: "25,000₮", time: "30–40 мин", free: true },
-    "Чингэлтэй дүүрэг": { zone: "I бүс", fee: "3,000₮", min: "25,000₮", time: "30–40 мин", free: true },
-    "Баянзүрх дүүрэг (1–5 хороо)": { zone: "II бүс", fee: "5,000₮", min: "30,000₮", time: "40–55 мин", free: true },
-    "Хан-Уул дүүрэг": { zone: "II бүс", fee: "5,000₮", min: "30,000₮", time: "40–55 мин", free: true },
-    "Баянзүрх дүүрэг (6–15 хороо)": { zone: "III бүс", fee: "7,000₮", min: "35,000₮", time: "55–70 мин", free: false },
-    "Сонгинохайрхан дүүрэг": { zone: "III бүс", fee: "7,000₮", min: "35,000₮", time: "55–70 мин", free: false },
-    "Налайх дүүрэг": { zone: "IV бүс", fee: "Тохиролцоно", min: "50,000₮", time: "60–90 мин", free: false },
-    "Багануур дүүрэг": { zone: "IV бүс", fee: "Тохиролцоно", min: "50,000₮", time: "60–90 мин", free: false }
+  const zoneByDistrict = {
+    "Сүхбаатар дүүрэг": "I", "Чингэлтэй дүүрэг": "I",
+    "Баянзүрх дүүрэг (1–5 хороо)": "II", "Хан-Уул дүүрэг": "II",
+    "Баянзүрх дүүрэг (6–15 хороо)": "III", "Сонгинохайрхан дүүрэг": "III",
+    "Налайх дүүрэг": "IV", "Багануур дүүрэг": "IV"
   };
-
+  function checkoutLink(result, label, preferences) {
+    const link = document.createElement("a");
+    link.href = "../booking/index.html#book";
+    link.textContent = label;
+    link.addEventListener("click", event => {
+      try {
+        RestaurantCart.setPreferences(preferences);
+      } catch {
+        event.preventDefault();
+        showResult(result, "Сонголтыг браузерт хадгалж чадсангүй.", [], "", true);
+      }
+    });
+    result.append(link);
+  }
   const zoneForm = document.getElementById("zone-form");
   const zoneResult = document.getElementById("zone-result");
 
@@ -100,7 +109,8 @@
       event.preventDefault();
       if (!zoneForm.reportValidity()) return;
 
-      const data = ZONES[zoneSelect.value];
+      const zone = zoneByDistrict[zoneSelect.value];
+      const data = RestaurantCart.zones[zone];
       if (!data) {
         showResult(
           zoneResult,
@@ -112,20 +122,21 @@
         return;
       }
 
-      const freeNote = data.free
+      const freeNote = zone === "I" || zone === "II"
         ? "80,000₮-өөс дээш захиалгад энэ бүсэд хүргэлт үнэгүй."
         : "Энэ бүсэд үнэгүй хүргэлтийн нөхцөл үйлчлэхгүй.";
 
       showResult(
         zoneResult,
-        data.zone + " — " + zoneSelect.value,
+        zone + " бүс — " + zoneSelect.value,
         [
-          ["Хүргэлтийн төлбөр", data.fee],
-          ["Захиалгын доод дүн", data.min],
+          ["Хүргэлтийн төлбөр", data.fee === null ? "Тохиролцоно" : data.fee.toLocaleString("en-US") + "₮"],
+          ["Захиалгын доод дүн", data.min.toLocaleString("en-US") + "₮"],
           ["Хүлээгдэх хугацаа", data.time]
         ],
         freeNote + " Хугацаа нь цаг агаар, замын нөхцөлөөс хамаарч өөрчлөгдөж болно."
       );
+      if (data.fee !== null) checkoutLink(zoneResult, "Энэ бүсийг сагсанд сонгох", {delivery: zone});
     });
 
     zoneForm.querySelector('button[type="submit"]').disabled = false;
@@ -195,33 +206,21 @@
   }
 
   /* ---------- Купон код ---------- */
-  const COUPONS = {
-    BUUZ10: {
-      title: "Бүх захиалгад 10% хямдрал",
-      condition: "30,000₮-өөс дээш захиалгад",
-      expiry: "2026.12.31"
-    },
-    FREEDEL: {
-      title: "Хүргэлтийн төлбөр үнэгүй",
-      condition: "I–III бүсэд 50,000₮-өөс дээш захиалгад",
-      expiry: "2026.11.30"
-    },
-    EVENT20: {
-      title: "Арга хэмжээний захиалгад 20% хямдрал",
-      condition: "50-аас дээш зочны арга хэмжээнд",
-      expiry: "2026.12.15"
-    },
-    FIRST5: {
-      title: "Шинэ хэрэглэгчийн 5,000₮ бонус",
-      condition: "Анхны захиалга 20,000₮-өөс дээш бол",
-      expiry: "2026.12.31"
-    }
-  };
-
   const couponForm = document.getElementById("coupon-form");
   const couponResult = document.getElementById("coupon-result");
 
   if (couponForm && couponResult) {
+    function refreshOffers() {
+      for (const card of qsa(".coupon")) {
+        const code = card.querySelector(".coupon-code").textContent.trim();
+        const expired = RestaurantCart.expired(code);
+        card.querySelector(".badge").textContent = expired ? "Хугацаа дууссан" : "Хүчинтэй";
+        card.querySelector(".copy-btn").disabled = expired;
+      }
+    }
+    refreshOffers();
+    window.addEventListener("pageshow", refreshOffers);
+    document.addEventListener("visibilitychange", refreshOffers);
     const codeInput = couponForm.querySelector('input[name="code"]');
 
     couponForm.addEventListener("reset", () => { couponResult.hidden = true; });
@@ -237,51 +236,23 @@
       if (!couponForm.reportValidity()) return;
 
       const code = codeInput.value.trim().toUpperCase();
-      const coupon = COUPONS[code];
-
-      if (!Object.hasOwn(COUPONS, code)) {
-        showResult(
-          couponResult,
-          "Купон код хүчингүй",
-          [["Оруулсан код", code || "—"]],
-          "Код буруу эсвэл хугацаа дууссан байна. Дээрх купонуудаас кодоо хуулж аваад дахин оролдоно уу.",
-          true
-        );
-        return;
-      }
-
-      if (todayValue() > coupon.expiry.replaceAll(".", "-")) {
-        showResult(couponResult, "Хугацаа дууссан", [["Код", code]], "Хүчинтэй хугацаа " + coupon.expiry, true);
-        return;
-      }
       const fields = couponForm.elements;
-      const amount = Number(fields.amount.value);
-      const delivery = Number(fields.delivery.value);
-      const discounts = {
-        BUUZ10: amount > 30000 ? Math.round(amount * 0.1) : 0,
-        EVENT20: Number(fields.guests.value) > 50 ? Math.round(amount * 0.2) : 0,
-        FIRST5: fields.first.checked && amount > 20000 ? 5000 : 0,
-        FREEDEL: amount > 50000 ? delivery : 0
-      };
-      const discount = discounts[code];
-      if (!discount) {
-        showResult(couponResult, "Купоны нөхцөл хангагдаагүй", [["Нөхцөл", coupon.condition]], "", true);
+      const price = RestaurantCart.pricing({
+        subtotal: Number(fields.amount.value), guests: Number(fields.guests.value),
+        first: fields.first.checked, delivery: fields.delivery.value, coupon: code
+      });
+      const offer = RestaurantCart.offers[code];
+      if (!price.validCoupon || !price.validDelivery) {
+        showResult(couponResult, price.deliveryMessage || price.couponMessage, [["Код", code]], "", true);
         return;
       }
-
-      showResult(
-        couponResult,
-        "✓ Купон идэвхтэй",
-        [
-          ["Код", code],
-          ["Урамшуулал", coupon.title],
-          ["Хөнгөлөлт", discount.toLocaleString("en-US") + "₮"],
-          ["Хүргэлттэй нийлбэр", (amount + delivery - discount).toLocaleString("en-US") + "₮"],
-          ["Нөхцөл", coupon.condition],
-          ["Хүчинтэй хугацаа", coupon.expiry]
-        ],
-        "Код нь сургалтын демо. Бодит захиалгад ашиглагдахгүй."
-      );
+      showResult(couponResult, "Купон идэвхтэй", [
+        ["Код", code], ["Урамшуулал", offer.title],
+        ["Хөнгөлөлт", price.discount.toLocaleString("en-US") + "₮"],
+        ["Хүргэлттэй нийлбэр", price.total.toLocaleString("en-US") + "₮"],
+        ["Нөхцөл", offer.condition], ["Хүчинтэй хугацаа", offer.until]
+      ], "Сагсанд шилжихэд кодыг таны сонгосон хоол, хүргэлт, зочдын тоогоор дахин шалгана.");
+      checkoutLink(couponResult, "Кодыг сагсандаа хэрэглэх", {coupon: code});
     });
 
     couponForm.querySelector('button[type="submit"]').disabled = false;

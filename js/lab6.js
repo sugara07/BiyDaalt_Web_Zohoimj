@@ -55,6 +55,7 @@ async function loadNews(url) {
   try {
     const response = await request(url);
     if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!(response.headers.get("Content-Type") || "").includes("application/json")) throw Error("JSON мэдээлэл шаардлагатай.");
     const news = await response.json();
     if (!Array.isArray(news)) throw new Error('JSON массив биш');
     if (news.length === 0) {

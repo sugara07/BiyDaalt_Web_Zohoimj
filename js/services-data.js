@@ -8,11 +8,11 @@ document.addEventListener("DOMContentLoaded", async function () {
   status.dataset.state = "loading";
   status.textContent = "Үйлчилгээний мэдээлэл ачаалж байна…";
   try {
-    const response = await fetch("../data/service-guide.json");
-    if (!response.ok) throw new Error("HTTP " + response.status);
+    const response = await fetch("../data/service-guide.json", {signal: AbortSignal.timeout(10000)});
+    if (!response.ok || !/application\/json/i.test(response.headers.get("Content-Type") || "")) throw new Error("HTTP " + response.status);
     services = await response.json();
     if (!Array.isArray(services)) throw new Error("Өгөгдөл буруу");
-    if (services.some(item => !item || typeof item.id !== "string" || typeof item.name !== "string" ||
+    if (services.some(item => !item || typeof item.id !== "string" || typeof item.name !== "string" || typeof item.answer !== "string" ||
         !["delivery.html", "catering.html", "offers.html", "feedback.html"].includes(item.url))) {
       throw new Error("Үйлчилгээний өгөгдөл буруу");
     }

@@ -1,7 +1,7 @@
 // Эхлээд node server.js ажиллуулна. Playwright нь зөвхөн браузерын шалгалтад хэрэгтэй.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { readdirSync, mkdirSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 const { chromium } = createRequire(import.meta.url)(
   process.env.PLAYWRIGHT_MODULE || "playwright",
@@ -355,8 +355,8 @@ try {
   );
   await go("booking/seating.html");
   await fill("#seat-guests", "7");
-  assert.equal(await page.locator("#seat-options button:enabled").count(), 1);
-  await click("#seat-options button:enabled");
+  assert.equal(await page.locator("#seat-options button:enabled").count(), 2);
+  await click('#seat-options button[data-room-id="group"]:enabled');
   await click("#seat-result a");
   await page.waitForSelector("#booking-form [type=submit]:enabled");
   assert.equal(await l("[name=guests]").inputValue(), "7");
@@ -393,7 +393,7 @@ try {
   await select("#menu-filter", "drink");
   assert.equal(await page.locator("#menu-items article").count(), 0);
   await click("#clear-menu");
-  assert.equal(await page.locator("#menu-items article").count(), 6);
+  assert.equal(await page.locator("#menu-items article").count(), JSON.parse(readFileSync(resolve(root, "data/menu.json"))).items.length);
   await go("menu/dish.html?id=tsuivan");
   assert.equal(await content("#dish-title"), "Цуйван");
   await click(".dish-info a.btn");
@@ -440,11 +440,12 @@ try {
   await click("#visit-plan-form [type=submit]");
   assert.match(await content("#visit-plan-result"), /хуваарь/);
   await fill("[name=time]", "14:00");
+  await fill("#plan-guests", "4");
+  await select("[name=space]", "quiet");
   await fill("#plan-guests", "17");
-  await select("[name=space]", "Тайван булан");
-  await click("#visit-plan-form [type=submit]");
-  assert.match(await content("#visit-plan-result"), /багтаамж алга/);
-  await select("[name=space]", "");
+  assert.ok(await l('[name=space] option[value="quiet"]').evaluate(el => el.disabled));
+  assert.notEqual(await l("[name=space]").inputValue(), "quiet");
+  await select("[name=space]", "central");
   await click("#visit-plan-form [type=submit]");
   await snap("visit-plan", "#visit-plan-result");
   await click("#visit-plan-result a");

@@ -13,36 +13,44 @@
 <link rel="stylesheet" href="css/lab03-news.css">
 <link rel="stylesheet" href="css/lab4-animation.css">
 <link rel="stylesheet" href="css/lab6.css">
-<script defer src="js/lab6.js"></script></head>
+<script defer src="js/lab6.js"></script><link rel="stylesheet" href="css/site-shell.css">
+</head>
 
 <body class="lab03-news"><a class="skip-link" href="#main">Үндсэн агуулга руу</a>
-    <header class="topbar">
-        <div class="wrap nav-bar"><a class="logo" href="index.html"><span class="logo-symbol"
-                    aria-hidden="true">✦</span> Хөх тэнгэр</a>
-            <nav aria-label="Үндсэн цэс">
-                <ul>
-                    <li><a href="index.html">Нүүр</a></li>
-                    <li><a href="about.html">Бидний тухай</a></li>
-                    <li><a href="news.html" aria-current="page">Мэдээлэл</a></li>
-                    <li><a href="contact.html">Холбоо барих</a></li>
-                    <li><a href="sitemap.html">Сайтын зураглал</a></li>
-                </ul>
-            </nav><a class="nav-cta" href="index.html#menu">Цэс үзэх ↗</a>
-        </div>
-    </header><nav class="team-shortcuts" aria-label="Багийн зургаан хэсэг"><a href="index.html">Нүүр</a><a href="services/index.html">Үйлчилгээ</a><a href="booking/index.html">Захиалга</a><a href="menu/index.html">Цэс</a><a href="visit/index.html">Зочлох</a><a href="cultureint.html">Хоолны өв</a></nav>
+    <header class="site-masthead">
+    <div class="shell-width masthead-row">
+      <a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+      <nav class="primary-links" aria-label="Сайтын үндсэн хэсгүүд">
+          <a href="index.html" aria-current="location">Нүүр</a>
+          <a href="menu/index.html">Хоолны цэс</a>
+          <a href="services/index.html">Үйлчилгээ</a>
+          <a href="booking/index.html">Захиалга</a>
+          <a href="visit/index.html">Зочлох</a>
+          <a href="cultureint.html">Хоолны өв</a>
+      </nav>
+    </div>
+    <div class="section-links-band">
+      <nav class="shell-width section-links" aria-label="Нүүр хэсгийн хуудаснууд">
+          <a href="index.html">Нүүр хуудас</a>
+          <a href="about.html">Бидний тухай</a>
+          <a href="news.html" aria-current="page">Мэдээлэл</a>
+          <a href="contact.html">Холбоо барих</a>
+          <a href="sitemap.html">Сайтын зураглал</a>
+      </nav>
+    </div>
+  </header>
     <main id="main">
         <section class="page-hero">
             <div class="wrap">
                 <p class="crumb"><a href="index.html">Нүүр</a> / Мэдээлэл</p>
                 <p class="section-kicker">МЭДЭЭЛЭЛ</p>
-                <h1>Хөгжүүлэлтийн тэмдэглэл</h1>
-                <p>Энд зөвхөн сайтын хөгжүүлэлтийн бодитой тэмдэглэлийг харуулна. Рестораны бодит мэдээ, урамшуулал гэж
-                    ойлгож болохгүй.</p>
+                <h1>Хүргэлт ба шинэ мэдээ</h1>
+                <p>Гал тогооноос таны хаалга хүртэлх замыг үзэж, сургалтын сайтын шинэ мэдээлэлтэй танилцаарай.</p>
             </div>
         </section>
         <section id="lab4-animation" class="section lab4" aria-labelledby="lab4-title">
         <div class="wrap">
-          <p class="section-kicker">ХӨГЖҮҮЛЭЛТИЙН ШИНЭЧЛЭЛ · ҮЙЛЧИЛГЭЭНИЙ ЗАГВАР</p>
+          <p class="section-kicker">ГАЛ ТОГООНООС ТАНЫ ХААЛГА ХҮРТЭЛ</p>
           <h2 id="lab4-title">Хоол хүргэлтийн аялал</h2>
           <p>Сайтын хүргэлтийн үйлчилгээний хөдөлгөөнт загварыг өдөр, шөнийн мөчлөгөөр харуулав. Энэ нь бодит хүргэлт хянах мэдээлэл биш.</p>
           <input type="checkbox" id="lab4-motion" autocomplete="off">
@@ -69,7 +77,7 @@
             </div>
           </div>
           <p class="lab4-note">Энэ бол хүргэлтийн жишиг дүрслэл. Бодит байршил, захиалгын төлөв харуулахгүй. Алсын уулс 16 секунд, ойрын модод 4 секундэд ижил зай туулна. Машин бага зэрэг доргиж, урагш хойш шилжинэ. Өдөр, шөнийн мөчлөг 10 секунд үргэлжилнэ.</p>
-          <a class="lab4-button" href="#lab6-news">Шинэ мэдээ →</a>
+          <a class="lab4-button" href="services/delivery.html">Хүргэлтийн бүс, үнэ үзэх →</a>
         </div>
       </section>
 <section class="section lab6" id="lab6-news" aria-labelledby="lab6-title">
@@ -118,16 +126,17 @@
         </div>
       </section>
 <section class="section" aria-labelledby="news-dynamic-title"><div class="wrap live-extra"><h2 id="news-dynamic-title">GitHub-ийн хөгжүүлэлтийн мэдээ</h2><p>Хийсэн өөрчлөлтүүдийн баталгаат түүхийг JSON өгөгдлөөс харуулна.</p><label for="news-filter">Мэдээ хайх</label><input id="news-filter" type="search" placeholder="PR, үйлчилгээ, захиалга"><p id="news-load-status" role="status">Мэдээ ачаалж байна…</p><div id="news-live" class="live-grid"></div></div></section></main>
-    <footer class="site-footer">
-        <div class="wrap footer-grid">
-            <div><a class="logo" href="index.html">✦ Хөх тэнгэр</a>
-                <p>Монгол хоолны сэдэвтэй сургалтын веб төсөл.</p>
-            </div>
-            <div>
-                <p>© 2026. Сургалтын зориулалттай.</p><a href="sitemap.html">Сайтын зураглал ↗</a>
-            </div>
-        </div>
-    </footer>
+    <footer class="site-end">
+    <div class="shell-width end-row">
+      <div><a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+        <p>© 2026 Хөх тэнгэр · Монгол гэрийн хоолны сургалтын сайт</p>
+      </div>
+      <nav aria-label="Нэмэлт холбоос">
+        <a href="contact.html">Холбоо барих</a>
+        <a href="sitemap.html">Сайтын зураглал</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 
 </html>

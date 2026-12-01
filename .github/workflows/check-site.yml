@@ -49,6 +49,7 @@ jobs:
           curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused \
             http://127.0.0.1:8000/index.html --output /dev/null
           node tests/check-phase2.mjs 2>&1 | tee "$RUNNER_TEMP/itm202-logs/phase2.log"
+          node tests/check-final.mjs 2>&1 | tee "$RUNNER_TEMP/itm202-logs/final.log"
       - name: Preserve failure logs
         if: failure()
         uses: actions/upload-artifact@v4
