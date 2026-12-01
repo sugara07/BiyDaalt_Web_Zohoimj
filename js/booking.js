@@ -16,6 +16,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!response.ok) throw new Error("HTTP " + response.status);
     data = await response.json();
     if (!Array.isArray(data.areas) || !Array.isArray(data.faqs)) throw new Error("Өгөгдөл дутуу");
+    if (data.areas.some(area => !area || typeof area.name !== "string" ||
+        !Number.isInteger(area.capacity) || area.capacity < 1) ||
+        data.faqs.some(row => !row || typeof row.q !== "string" || typeof row.a !== "string")) {
+      throw new Error("Захиалгын өгөгдөл буруу");
+    }
     const rows = page === "faq" ? data.faqs : data.areas;
     if (!rows.length) {
       list?.replaceChildren();

@@ -27,6 +27,9 @@ async function loadNotice(url) {
     const response = await request(url);
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const html = await response.text();
+    if (!(response.headers.get('Content-Type') || '').includes('text/html')) {
+      throw new Error('HTML мэдээлэл хүлээж байлаа.');
+    }
     if (!html.trim()) {
       showStatus(noticeStatus, 'empty', 'Мэдээлэл байхгүй.');
     } else {
@@ -59,9 +62,9 @@ async function loadNews(url) {
       return;
     }
     for (const item of news) {
-      if (!item || typeof item.id !== 'number' || typeof item.title !== 'string' ||
-          typeof item.category !== 'string' || typeof item.views !== 'number' ||
-          typeof item.date !== 'string' || typeof item.published !== 'boolean') {
+      if (!item || !Number.isSafeInteger(item.id) || typeof item.title !== 'string' ||
+          typeof item.category !== 'string' || !Number.isSafeInteger(item.views) || item.views < 0 ||
+          typeof item.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(item.date) || typeof item.published !== 'boolean') {
         throw new Error('Өгөгдлийн төрөл буруу');
       }
       const row = document.createElement('tr');

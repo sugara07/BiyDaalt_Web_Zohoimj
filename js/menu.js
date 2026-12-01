@@ -10,6 +10,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!response.ok) throw new Error("HTTP " + response.status);
     data = await response.json();
     if (!Array.isArray(data.items) || !Array.isArray(data.seasonal)) throw new Error("Формат буруу");
+    if (page !== "seasonal" && data.items.some(item => !item || typeof item.id !== "string" || typeof item.name !== "string" ||
+        !Number.isFinite(item.price) || item.price < 0 || typeof item.ingredients !== "string")) {
+      throw new Error("Хоолны мэдээлэл буруу");
+    }
     const rows = page === "seasonal" ? data.seasonal : data.items;
     status.dataset.state = rows.length ? "success" : "empty";
     status.textContent = rows.length ? "Цэсийн мэдээлэл ачааллаа." : "Харуулах мэдээлэл алга.";

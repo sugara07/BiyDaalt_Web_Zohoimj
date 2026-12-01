@@ -12,6 +12,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!response.ok) throw new Error("HTTP " + response.status);
     services = await response.json();
     if (!Array.isArray(services)) throw new Error("Өгөгдөл буруу");
+    if (services.some(item => !item || typeof item.id !== "string" || typeof item.name !== "string" ||
+        !["delivery.html", "catering.html", "offers.html", "feedback.html"].includes(item.url))) {
+      throw new Error("Үйлчилгээний өгөгдөл буруу");
+    }
   } catch (error) {
     status.dataset.state = "error";
     status.textContent = "Алдаа: мэдээлэл татаж чадсангүй";

@@ -12,6 +12,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!info.info || !Array.isArray(info.hours) || !Array.isArray(info.spaces)) {
       throw new Error("Өгөгдөл бүрэн бус");
     }
+    if (info.spaces.some(room => !room || typeof room.name !== "string" || !Number.isInteger(room.capacity) || room.capacity < 1) ||
+        info.hours.some(row => !row || typeof row.day !== "string" || (!row.closed && (!row.open || !row.close)))) {
+      throw new Error("Зочлох мэдээлэл буруу");
+    }
     const rows = page === "hours" ? info.hours : page === "access" ? info.accessQuestions : info.spaces;
     const hasContent = page === "index" ? Boolean(info.info.address) : Boolean(rows?.length);
     status.dataset.state = hasContent ? "success" : "empty";

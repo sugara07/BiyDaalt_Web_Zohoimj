@@ -12,6 +12,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!response.ok) throw new Error("HTTP " + response.status);
     news = await response.json();
     if (!Array.isArray(news)) throw new Error("JSON массив биш");
+    if (news.some(item => !item || typeof item.title !== "string" || typeof item.desc !== "string" || typeof item.tag !== "string")) {
+      throw new Error("Мэдээний өгөгдөл буруу");
+    }
   } catch (error) {
     status.dataset.state = "error";
     status.textContent = "Алдаа: мэдээг ачаалж чадсангүй";

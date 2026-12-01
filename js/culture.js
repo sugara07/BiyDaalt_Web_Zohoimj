@@ -19,6 +19,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!response.ok) throw new Error("HTTP " + response.status);
     data = await response.json();
     if (!Array.isArray(data.recipes) || !Array.isArray(data.stories)) throw new Error("Формат буруу");
+    if (data.recipes.some(recipe => !recipe || !Number.isFinite(recipe.base) || recipe.base <= 0 ||
+        !Array.isArray(recipe.ingredients) || !Array.isArray(recipe.steps) ||
+        recipe.ingredients.some(item => !item || !Number.isFinite(item.amount) || item.amount < 0 || !item.unit))) {
+      throw new Error("Жорын өгөгдөл буруу");
+    }
     const collections = {
       recipes: data.recipes,
       stories: data.stories,

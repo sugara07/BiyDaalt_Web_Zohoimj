@@ -268,6 +268,10 @@
             return;
         }
 
+        if (form.elements.guests.type === "number" && (!form.elements.guests.validity.valid || !data.get("area"))) {
+            result.textContent = "Зочдын тоонд хүрэлцэх ширээ сонгоно уу.";
+            return;
+        }
         const id = Date.now().toString(36) +
             Math.random().toString(36).slice(2, 7);
 
