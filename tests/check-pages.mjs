@@ -22,7 +22,10 @@ try {
       await mkdir(process.env.EVIDENCE_DIR,{recursive:true});
       await page.screenshot({path:process.env.EVIDENCE_DIR+"/home-"+width+".png"});
     }
-    console.log("PASS project homepage",width);
+    await page.locator(".hero-art figcaption a").click({timeout: 5000});
+    assert.equal(new URL(page.url()).pathname, new URL("menu/dish.html",base).pathname);
+    assert.equal(new URL(page.url()).searchParams.get("id"), "buuz");
+    console.log("PASS project homepage and dish link",width);
   }
   if (process.env.LIVE_PAGES === "1") {
     const folders = ["","booking","menu","services","visit"];
@@ -36,6 +39,7 @@ try {
           const path = [folder,name].filter(Boolean).join("/");
           const res = await page.goto(base+path,{waitUntil:"load"});
           assert.equal(res.status(),200,path);
+          if (path === "menu/index.html") await page.locator('#data-status[data-state="success"]').waitFor();
           await page.evaluate(async () => {
             await document.fonts.ready;
             await Promise.all([...document.images].map(img => {img.loading="eager";return img.decode().catch(()=>{});}));
@@ -63,7 +67,7 @@ try {
   const catalog = JSON.parse(await readFile(new URL("../data/menu.json",import.meta.url)));
   catalog.items.find(item => item.id === "buuz").price = 10000;
   await page.route("**/data/menu.json", req => req.fulfill({json:catalog}));
-  await page.reload({waitUntil:"networkidle"});
+  await page.goto(base,{waitUntil:"networkidle"});
   const card = page.locator('.food-card[data-food-id="buuz"]');
   assert.match(await card.locator(".price").innerText(),/10,000₮/);
   await card.locator(".food-detail-btn").click();

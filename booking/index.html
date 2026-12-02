@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Хөх тэнгэр сургалтын рестораны Захиалгын заавар хуудас.">
-<title>Захиалгын заавар | Хөх тэнгэр</title><link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<meta name="description" content="Ирэх өдөр, цаг, танхимаа сонгож, сургалтын демо захиалга үүсгээрэй.">
+<title>Ширээ захиалах | Хөх тэнгэр</title><link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/project.css">
 <script defer src="../js/reservation.js"></script><script defer src="../js/cart.js"></script>
 <script defer src="../js/booking.js"></script><script defer src="../js/app.js"></script>
@@ -24,7 +24,7 @@
     </div>
     <div class="section-links-band">
       <nav class="shell-width section-links" aria-label="Захиалга хэсгийн хуудаснууд">
-          <a href="index.html" aria-current="page">Заавар</a>
+          <a href="index.html" aria-current="page">Ширээ захиалах</a>
           <a href="seating.html">Суудал сонгох</a>
           <a href="group.html">Бүлгийн захиалга</a>
           <a href="manage.html">Захиалга шалгах</a>
@@ -32,10 +32,14 @@
       </nav>
     </div>
   </header>
-<main id="main"><section class="project-hero"><p class="project-kicker">ЗАХИАЛГА / 01</p><h1>Захиалгын заавар</h1><p>Хоол идэх өдрөө төлөвлөхөөс эхлээд захиалгын мэдээллээ шалгах хүртэлх бүх алхмыг ойлгомжтой харуулна.</p>
-<p class="project-status" id="data-status" role="status">Мэдээлэл ачаалж байна…</p></section><section class="project-split"><article class="project-paper"><h2>Ширээ захиалах 3 алхам</h2><ol class="project-steps"><li><strong>Өдөр, цагаа сонгоно.</strong><p>Нүүр хуудсан дахь маягтад хүссэн хугацаагаа оруулна.</p></li><li><strong>Хүсэлтээ браузерт хадгална.</strong><p>Жишиг дугаар үүсэж, зөвхөн таны төхөөрөмжид хадгалагдана.</p></li><li><strong>Хоолоо урьдчилан сонгоно.</strong><p>Хүсвэл хоолны сагстай нэгтгэж туршиж болно.</p></li></ol><a class="project-action" href="#book">Ширээ захиалгын демо нээх</a></article><aside class="project-paper"><h2>Сонголт хийхэд тусална</h2><div id="booking-summary" class="project-stack"><p>Суудлын төрлүүдийг ачаалж байна…</p></div><p class="project-hint">Энэ нь бодит рестораны баталгаажсан захиалга биш.</p></aside></section>
+<main id="main">
+  <section class="project-hero booking-heading">
+    <h1>Ширээ захиалах</h1>
+    <p>Ирэх өдөр, цаг, зочдын тоогоо сонгоорой. Демо захиалгаа энэ браузерт дугаараар нь шалгаж болно.</p>
+    <a href="manage.html">Өмнөх захиалгаа шалгах</a>
+  </section>
 <section class="project-split" id="book">
-  <div class="project-paper"><h2>Ширээ захиалах</h2><p>Жишээ нэр, утас оруулна уу. Демо хүсэлт энэ браузерт хадгалагдана.</p>
+  <div class="project-paper"><h2>Захиалгын мэдээлэл</h2><p>Сургалтын демод жишээ нэр, утас ашиглаарай.</p>
   <form id="booking-form">
               <fieldset>
                 <legend>Таны мэдээлэл</legend>
@@ -45,7 +49,7 @@
                     title="Утасны дугаарыг 6–20 тэмдэгтээр оруулна уу" placeholder="+976 99xxxxxx" required></label>
               </fieldset>
               <fieldset>
-                <legend>Захиалгын мэдээлэл</legend>
+                <legend>Хэзээ, хаана суух вэ?</legend>
                 <p id="reservation-status" class="form-hint" role="status" data-state="loading">Ажиллах цаг, танхим ачаалж байна…</p>
                 <label>Огноо <input id="booking-date" type="date" name="date" required></label>
                 <label>Цаг <input type="time" name="time" required></label>
@@ -70,6 +74,21 @@
             </form><p id="booking-result" role="status" hidden></p></div>
   <div class="project-paper" id="menu"><h2>Хоол урьдчилан сонгох</h2><div id="booking-foods"></div>
     <p id="order-preview" role="status"></p></div>
+</section>
+<section class="project-split booking-help" aria-label="Захиалгын тусламж">
+  <article class="project-paper">
+    <h2>Захиалга хэрхэн үүсгэх вэ?</h2>
+    <ol class="project-steps">
+      <li>Маягтад ирэх өдөр, цаг, зочдын тоо, танхимаа сонгоно.</li>
+      <li>Хоол урьдчилж сонгох бол сагсандаа нэмээд нийт дүнгээ шалгана.</li>
+      <li>«Демо захиалга үүсгэх» товчийг дарна. Гарч ирсэн дугаараар захиалгаа шалгаж, цуцалж болно.</li>
+    </ol>
+  </article>
+  <aside class="project-paper">
+    <h2>Танхимын багтаамж</h2>
+    <p class="project-status" id="data-status" role="status">Танхимын мэдээлэл ачаалж байна…</p>
+    <div id="booking-summary" class="project-stack"></div>
+  </aside>
 </section>
 <section class="project-next"><h2>Энэ хэсгийн бусад хуудас</h2><div class="project-small-links"><a href="seating.html">Суудлын сонголт</a><a href="group.html">Бүлгийн захиалга</a><a href="manage.html">Захиалга шалгах</a><a href="faq.html">Түгээмэл асуулт</a></div></section></main>
 <footer class="site-end">

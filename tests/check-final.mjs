@@ -434,7 +434,16 @@ for (const [member, path, selector] of motions) {
       assert.equal((await motion()).paused, "paused");
       await page.locator('label[for="motion-toggle"]').click();
     }
+    if (member === "Visit") {
+      await el.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
+      await el.hover();
+      await page.waitForFunction(css => {
+        const transform = getComputedStyle(document.querySelector(css)).transform;
+        return new DOMMatrixReadOnly(transform === "none" ? undefined : transform).m42 < -2.5;
+      }, selector);
+    }
     await page.emulateMedia({ reducedMotion: "reduce" });
+    if (member === "Visit") assert.equal(await el.evaluate(node => getComputedStyle(node).transform), "none");
     const reduced = await motion();
     assert.ok(reduced.name === "none" || reduced.duration <= .001 || reduced.paused === "paused", selector);
   }));
