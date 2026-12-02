@@ -38,3 +38,13 @@ node server.js
 [Бие даалт 1 · статик](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f042) · [Нэгтгэлийн өмнөх main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/d51c536) · [Өмнөх Бие даалт 2](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/725bac27) · [Засварласан салбар](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/integration/phase2-verification) · [PR #10 ба тухайн хувилбарын шалгалтууд](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/pull/10/checks).
 
 [Өөрчлөлтийн бүртгэл](docs/change-log.md) · [Тест ажиллуулах заавар ба бодит үр дүн](docs/test-checklist.md) · [16 онооны тулгалт](docs/assignment-review.md) · [Хамгаалалтын бэлтгэл](docs/defense-guide.md) · [Эх сурвалж ба туслах хэрэгсэл](docs/research-sources.md).
+
+## GitHub Pages, Windows ба Render
+
+GitHub Pages-ийн `gh-pages` салбарт зөвхөн браузерт хэрэгтэй файл гарна. Цэс, үнэ, сагс, захиалгын дугаар, жор, медиа болон AJAX GET статик хаяг дээр ажиллана. Lab 6-ын POST туршилтыг Node.js дээр ажиллуулна. Зөвхөн жишээ нэр, утас хэрэглээрэй. Захиалга тухайн браузер, төхөөрөмж, сайтын хаягт хадгалагдана.
+
+Windows дээр Node.js 22 буюу шинэ хувилбар суулгасан бол `Start.bat`-ийг давхар дарна. Ажиллаж буй энэ төслийн серверийг таньж нээнэ. Цонхоо хаах эсвэл Ctrl+C дарж зогсооно. Өөр орчинд `npm start` ашиглана. `HOST`, `PORT` нь серверийн сонсох хаяг, портыг тохируулна. Анхдагч хаяг нь `127.0.0.1:8000`, бэлэн байдлын зам нь `/healthz`.
+
+Render дээр Node Web Service үүсгэхэд зориулсан `render.yaml` бэлэн. Free plan, `HOST=0.0.0.0`, Render-ийн олгосон PORT, `npm start`, `/healthz` ашиглана. Үнэгүй сервер удаан хугацаанд хүсэлтгүй бол унтаж, дараагийн хүсэлтээр дахин асна. Автомат шинэчлэлтэд тухайн commit-ийн шалгалт тэнцсэн байх шаардлагатай.
+
+Нүүрийн буузны гол зургийг AI-аар вебт зориулан бүтээв. Хоолны картуудад төслийн өөрийн гэрэл зураг, санал асуулгад өмнөх SVG зургууд орсон. [GitHub Pages-ийн эх үүсвэр](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Render Web Service](https://render.com/docs/web-services) · [Render Free](https://render.com/docs/free)

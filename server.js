@@ -48,10 +48,18 @@ async function feedback(req, res) {
   reply(res, 200, 'Туршилтын санал хүлээн авлаа.');
 }
 
-const server = http.createServer(async (req, res) => {
+const server = http.createServer({requestTimeout: 20000, headersTimeout: 10000, connectionsCheckingInterval: 2000}, async (req, res) => {
 
   try {
     const url = new URL(req.url, 'http://127.0.0.1');
+    if (url.pathname === '/healthz') {
+      if (!['GET','HEAD'].includes(req.method)) {
+        res.setHeader('Allow', 'GET, HEAD');
+        return reply(res, 405, 'GET эсвэл HEAD хүсэлт шаардлагатай.');
+      }
+      res.writeHead(200, {'Content-Type': types['.json'], 'X-Khukh-Tenger':'demo', 'Cache-Control':'no-store'});
+      return res.end(req.method === 'HEAD' ? undefined : JSON.stringify({status:'ok'}));
+    }
     if (url.pathname === '/api/feedback') {
       if (req.method === 'POST') return await feedback(req, res);
       res.setHeader('Allow', 'POST');
@@ -92,6 +100,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'HEAD') return res.end();
     await pipeline(createReadStream(file, range), res);
   } catch (error) {
+    if (res.destroyed || req.aborted) return;
     if (error.code === 'ENOENT' || error.code === 'EISDIR') return reply(res, 404, 'Файл олдсонгүй.');
     if (error instanceof URIError) return reply(res, 400, 'Хаяг буруу байна.');
     if (!res.headersSent) reply(res, 500, 'Серверийн алдаа.');
@@ -99,6 +108,17 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(8000, '127.0.0.1', () => {
-  console.log('http://127.0.0.1:8000/');
-});
+const rawPort = process.env.PORT ?? "8000";
+const port = Number(rawPort);
+const host = process.env.HOST || "127.0.0.1";
+if (!/^\d+$/.test(rawPort) || !Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error("PORT must be an integer from 1 to 65535.");
+  process.exitCode = 1;
+} else {
+  server.on("error", error => {
+    console.error(error.code === "EADDRINUSE" ? "Port " + port + " is already in use." :
+      "Unable to listen on HOST=" + host + ", PORT=" + port + " (" + error.code + ").");
+    process.exitCode = 1;
+  });
+  server.listen(port, host, () => console.log("http://" + host + ":" + port + "/"));
+}

@@ -1,3 +1,4 @@
+const pollNames = { buuz: "Бууз", khuushuur: "Хуушуур" };
 let buuz = 0;
 let huushuur = 0;
 
@@ -17,7 +18,7 @@ function updateResult() {
   document.getElementById("buuzCount").textContent = buuz;
   document.getElementById("huushuurCount").textContent = huushuur;
   document.getElementById("totalCount").textContent = total;
-  document.getElementById("voteSummary").textContent = total === 0 ? " · Одоогоор санал өгөөгүй." : ", Бууз " + buuzPercent + "%, Хуушуур " + huushuurPercent + "%";
+  document.getElementById("voteSummary").textContent = total === 0 ? " · Одоогоор санал өгөөгүй." : ", " + pollNames.buuz + " " + buuzPercent + "%, " + pollNames.khuushuur + " " + huushuurPercent + "%";
   document.getElementById("buuzPercent").textContent = buuzPercent + "%";
   document.getElementById("huushuurPercent").textContent = huushuurPercent + "%";
 
@@ -45,3 +46,19 @@ document.getElementById("resetButton").addEventListener("click", function () {
 });
 
 updateResult();
+
+RestaurantCart.load().then(({items}) => {
+  for (const card of document.querySelectorAll(".lab5-card[data-food-id]")) {
+    const item = items.find(food => food.id === card.dataset.foodId);
+    if (!item) continue;
+    pollNames[item.id] = item.name;
+    card.querySelector("h3").textContent = item.name;
+    card.querySelector("p").textContent = item.serving + " · " + item.price.toLocaleString("en-US") + "₮";
+    card.querySelector("button").textContent = item.name + " сонгох";
+    const bar = document.getElementById(item.id === "buuz" ? "buuzBar" : "huushuurBar");
+    bar.querySelector(".lab5-visual-title").textContent = item.name;
+  }
+  updateResult();
+}).catch(() => {
+  for (const card of document.querySelectorAll(".lab5-card")) card.querySelector("p").textContent = "Цэсийн үнэ түр ачаалагдсангүй.";
+});

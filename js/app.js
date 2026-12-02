@@ -130,7 +130,17 @@
       header.scope = "col"; header.textContent = "Сагс"; table?.tHead?.rows[0].append(header);
       for (const el of menu.querySelectorAll("[data-food-id]")) {
         const item = records.find(row => row.id === el.dataset.foodId);
-        if (item) addControls(el.tagName === "TR" ? el.insertCell() : el, item);
+        if (!item) continue;
+        if (el.tagName === "TR") {
+          el.cells[0].textContent = item.name;
+          el.cells[1].textContent = item.serving;
+          el.cells[2].textContent = money(item.price);
+        } else {
+          el.querySelector("figcaption span").textContent = item.name;
+          el.querySelector(".price").textContent = money(item.price);
+          el.querySelector("p").textContent = item.serving + " · " + item.ingredients;
+        }
+        addControls(el.tagName === "TR" ? el.insertCell() : el, item);
       }
     }
     if (!compact) {
@@ -184,7 +194,7 @@
     editingId = order.foods.length ? null : order.id;
     save.hidden = !editingId;
     const link = document.createElement("a");
-    link.href = "/booking/manage.html?id=" + encodeURIComponent(order.id);
+    link.href = (compact ? "manage.html?id=" : "booking/manage.html?id=") + encodeURIComponent(order.id);
     link.textContent = "Энэ захиалгыг шалгах";
     result.replaceChildren("Демо захиалга хадгалагдлаа. Дугаар: #" + order.id + " · " + money(order.total) + ". ", link);
     try { cart.clear(); } catch { feedback.textContent = "Захиалга хадгалагдсан. Сагсыг цэвэрлэж чадсангүй."; }
@@ -231,21 +241,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!modal || !closeButton) return;
 
-    const details = {
-        buuz: "Үхэр, хонины мах, сонгиноор амталж, ууранд жигнэсэн уламжлалт бууз. 5 ширхэг.",
-        khuushuur: "Нимгэн элдсэн гурилд амталсан мах хийж, тосонд шарсан шүүслэг хуушуур. 3 ширхэг.",
-        tsuivan: "Гар аргаар элдсэн гурил, мах, сонгино, ногоотой цуйван.",
-        khorkhog: "Халуун чулуу ашиглан битүү саванд болгосон хонины махтай хорхог. 2–3 хүнд."
-    };
-
     let previousFocus = null;
 
-    function openFood(card, image, key) {
+    function openFood(card, image) {
         previousFocus = document.activeElement;
         modalImg.src = image.getAttribute("src");
         modalImg.alt = image.alt;
         modalTitle.textContent = card.querySelector("figcaption span").textContent.trim();
-        modalDescription.textContent = details[key];
+        modalDescription.textContent = card.querySelector("p").textContent;
         modalPrice.textContent = card.querySelector(".price").textContent.trim();
         modal.hidden = false;
         closeButton.focus();
@@ -261,13 +264,9 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("#menu .food-card").forEach(function (card) {
         const image = card.querySelector("img");
         if (!image) return;
-        const match = image.getAttribute("src").match(/\/(buuz|khuushuur|tsuivan|khorkhog)\.svg$/);
-        if (!match) return;
-        const key = match[1];
-
         image.style.cursor = "pointer";
         image.addEventListener("click", function () {
-            openFood(card, image, key);
+            openFood(card, image);
         });
 
         // Гараас удирдахад зориулсан товч
@@ -276,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
         button.className = "food-detail-btn";
         button.textContent = "Дэлгэрэнгүй харах";
         button.addEventListener("click", function () {
-            openFood(card, image, key);
+            openFood(card, image);
         });
         card.querySelector("p").after(button);
     });

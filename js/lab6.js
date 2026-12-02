@@ -127,10 +127,17 @@ document.getElementById('loadEmpty').addEventListener('click', () => loadNews('d
 document.getElementById('newsError').addEventListener('click', () => loadNews('data/missing.json'));
 document.getElementById('newsFeedback').addEventListener('submit', event => {
   event.preventDefault();
+  if (document.documentElement.dataset.hosting === "pages") return;
   const form = event.currentTarget;
   const data = { name: form.elements.name.value.trim(), message: form.elements.message.value.trim() };
   sendFeedback(data, form);
 });
 document.getElementById('postError').addEventListener('click', () => sendFeedback({ name: '', message: '' }));
+if (document.documentElement.dataset.hosting === "pages") {
+  document.getElementById("sendFeedback").disabled = true;
+  document.getElementById("postError").disabled = true;
+  for (const field of document.querySelectorAll("#newsFeedback input, #newsFeedback textarea")) field.disabled = true;
+  showStatus(postStatus, "static", "GitHub Pages дээр HTML, JSON мэдээ нээлттэй. POST туршилтад төслийг Start.bat эсвэл npm start командаар ажиллуулна уу.");
+}
 loadNotice('fragments/news-notice.html');
 loadNews('data/news.json');

@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/site-shell.css">
 </head>
 
-<body>
+<body class="restaurant-home">
   <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
   <header class="site-masthead">
     <div class="shell-width masthead-row">
@@ -45,60 +45,21 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> МОНГОЛ УЛАМЖЛАЛТ АМТ</p>
-          <h1 id="hero-title">Гэрийн хоолны <em>жинхэнэ амт.</em></h1>
-          <p class="hero-intro">Бууз, хуушуур, цуйван, хорхог — танил дотно амтыг нэг дороос. Манай жишиг цэстэй
-            танилцаарай.</p>
-          <div class="hero-actions">
-            <a class="btn" href="menu/index.html">Цэс үзэх <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="booking/index.html">Ширээ захиалах</a>
-            <a class="text-link" href="services/delivery.html">Хүргэлт үзэх</a>
-          </div>
-          <p class="hero-note"><a href="menu/dish.html">Буузтай танилцах</a><span aria-hidden="true"> · </span><a href="#lab5-choice">Дуртай хоолдоо санал өгөх</a></p>
-        </div>
-        <figure class="hero-art">
-          <img src="img/hero.svg" width="720" height="510" alt="Уулс, гэр болон уур савссан буузыг дүрсэлсэн зураг"
-            fetchpriority="high">
-          <figcaption class="art-label">Амт бүрт уламжлал бий.</figcaption>
-        </figure>
-      </div>
+      <figure class="hero-art"><img src="img/khukh-hero.png" width="1536" height="1024" fetchpriority="high" alt="Хөх тавган дээр өрсөн жигнэсэн бууз"><figcaption><a href="menu/dish.html?id=buuz">Буузны орц, порц</a></figcaption></figure>
+      <div class="wrap hero-grid"><div class="hero-copy">
+        <p class="kitchen-kicker">Монгол гэрийн гал тогоо</p>
+        <h1 id="hero-title">Гэрийн хоолны <em>жинхэнэ амт.</em></h1>
+        <p class="hero-intro">Уур савссан бууз, шаргал хуушуур, гарын цуйван. Монгол айлын ширээнд тавтай морил.</p>
+        <div class="hero-actions"><a class="btn" href="menu/index.html">Хоолны цэс үзэх</a><a class="btn btn-outline" href="booking/index.html">Ширээ захиалах</a></div>
+      </div></div>
     </section>
-
-    <section class="section explore-section" aria-labelledby="explore-title">
-      <div class="wrap">
-        <p class="section-kicker">ВЭБИЙН ХЭСГҮҮД</p>
-        <h2 id="explore-title">Дэлгэрэнгүй танилцаарай</h2>
-        <div class="explore-grid"><a class="explore-item" href="about.html"><small>01</small>
-            <h3>Бидний тухай</h3>
-            <p>Төслийн түүх ба зорилго</p><span aria-hidden="true">↗</span>
-          </a><a class="explore-item" href="news.html"><small>02</small>
-            <h3>Мэдээлэл</h3>
-            <p>Хөгжүүлэлтийн тэмдэглэл</p><span aria-hidden="true">↗</span>
-          </a><a class="explore-item" href="contact.html"><small>03</small>
-            <h3>Холбоо барих</h3>
-            <p>Маягт болон хаягийн жишээ</p><span aria-hidden="true">↗</span>
-          </a><a class="explore-item" href="sitemap.html"><small>04</small>
-            <h3>Сайтын зураглал</h3>
-            <p>Багийн 30 хуудасны төлөвлөгөө</p><span aria-hidden="true">↗</span>
-          </a></div>
-      </div>
-    </section>
-    <section class="highlights" aria-label="Онцлох мэдээлэл">
-      <div class="wrap highlights-grid">
-        <p><span aria-hidden="true">✳</span> Монгол уламжлалт хоол</p>
-        <p><span aria-hidden="true">✳</span> Зурагтай, ойлгомжтой цэс</p>
-        <p><span aria-hidden="true">✳</span> Утасанд тохирсон загвар</p>
-      </div>
-    </section>
-
+    <nav class="kitchen-links" aria-label="Шууд үзэх"><div class="wrap"><a href="services/delivery.html">Хүргэлтийн бүс, үнэ</a><a href="#lab5-choice">Бууз уу, хуушуур уу?</a><a href="visit/hours.html">Ажиллах цаг</a></div></nav>
     <section class="section" id="menu" aria-labelledby="menu-title">
       <div class="wrap">
         <div class="section-heading">
           <div>
             <p class="section-kicker">АМТТАЙ ТАНИЛЦ</p>
-            <h2 id="menu-title">Манай хоолны цэс</h2>
+            <h2 id="menu-title">Гал тогооны онцлох хоол</h2>
             <p class="lead">Дуртай хоолоо сонгоорой. Доорх үнэ нь сургалтын зориулалттай жишиг үнэ юм.</p>
           </div>
           <a class="text-link" href="#book">Ширээ захиалах <span aria-hidden="true">↗</span></a>
@@ -107,7 +68,7 @@
         <div class="cards">
           <article class="food-card" data-food-id="buuz">
             <figure>
-              <img src="img/buuz.svg" alt="Таваг дээрх уур савссан буузны зураг" width="720" height="540"
+              <img src="media/buuz.png" alt="Таваг дээрх уур савссан буузны зураг" width="720" height="540"
                 loading="lazy">
               <figcaption><span>Бууз</span><span class="price">9,500₮</span></figcaption>
             </figure>
@@ -117,7 +78,7 @@
           </article>
           <article class="food-card" data-food-id="khuushuur">
             <figure>
-              <img src="img/khuushuur.svg" alt="Алтан шаргал хуушуурны зураг" width="720" height="540" loading="lazy">
+              <img src="media/huushuur.png" alt="Алтан шаргал хуушуурны зураг" width="720" height="540" loading="lazy">
               <figcaption><span>Хуушуур</span><span class="price">10,500₮</span></figcaption>
             </figure>
             <p>Шүүслэг, шарсан. 3 ширхэг.</p>
@@ -126,7 +87,7 @@
           </article>
           <article class="food-card" data-food-id="tsuivan">
             <figure>
-              <img src="img/tsuivan.svg" alt="Ногоотой цуйвангийн зураг" width="720" height="540" loading="lazy">
+              <img src="media/tsuivan.png" alt="Ногоотой цуйвангийн зураг" width="720" height="540" loading="lazy">
               <figcaption><span>Цуйван</span><span class="price">14,000₮</span></figcaption>
             </figure>
             <p>Гар сунгасан гурил, ногоотой.</p>
@@ -135,7 +96,7 @@
           </article>
           <article class="food-card" data-food-id="khorkhog">
             <figure>
-              <img src="img/khorkhog.svg" alt="Халуун чулуун хорхогны зураг" width="720" height="540" loading="lazy">
+              <img src="media/horhog.png" alt="Халуун чулуун хорхогны зураг" width="720" height="540" loading="lazy">
               <figcaption><span>Хорхог</span><span class="price">38,000₮</span></figcaption>
             </figure>
             <p>Хонины мах, халуун чулуугаар. 2–3 хүнд.</p>
@@ -210,14 +171,14 @@
           </div>
 
           <div class="lab5-options">
-            <article class="lab5-card">
+            <article class="lab5-card" data-food-id="buuz">
               <h3>Бууз</h3>
               <p>Үхрийн мах, сонгинотой. 5 ширхэг · 9,500₮</p>
               <p class="lab5-percent" id="buuzPercent">50%</p>
               <p>Санал: <span id="buuzCount">0</span></p>
               <button class="btn" id="buuzButton" type="button">Бууз сонгох</button>
             </article>
-            <article class="lab5-card">
+            <article class="lab5-card" data-food-id="khuushuur">
               <h3>Хуушуур</h3>
               <p>Шүүслэг, шарсан. 3 ширхэг · 10,500₮</p>
               <p class="lab5-percent" id="huushuurPercent">50%</p>

@@ -95,6 +95,19 @@ document.addEventListener("DOMContentLoaded", async function () {
     drawMenu();
   }
   if (page === "compare") {
+    const prices = [];
+    for (const row of document.querySelectorAll("tr[data-food-id]")) {
+      const item = data.items.find(food => food.id === row.dataset.foodId);
+      if (!item) { row.hidden = true; continue; }
+      const each = Math.round(item.price / Number(row.dataset.people));
+      row.cells[0].textContent = item.name;
+      row.cells[2].textContent = item.serving;
+      row.cells[4].textContent = money(item.price);
+      row.cells[5].textContent = money(each);
+      prices.push({cell:row.cells[5], each});
+    }
+    const minimum = Math.min(...prices.map(row => row.each));
+    for (const row of prices) row.cell.classList.toggle("best", row.each === minimum);
     const a = document.getElementById("food-a");
     const b = document.getElementById("food-b");
     data.items.forEach(function (food) {
@@ -178,6 +191,9 @@ document.addEventListener("DOMContentLoaded", async function () {
           text("p", "Анхаарах орц · " + dish.allergens));
       }
       if (id === "buuz") {
+        document.getElementById("page-title").textContent = dish.name + " — дэлгэрэнгүй";
+        document.getElementById("dish-title").textContent = dish.name;
+        document.title = dish.name + " | Хөх тэнгэр";
         info.querySelector(".dish-price").textContent = money(dish.price) + " / " + dish.serving;
         info.querySelector(".ing-list").replaceChildren(...dish.ingredients.split(", ").map(part => text("li", part)));
       }
