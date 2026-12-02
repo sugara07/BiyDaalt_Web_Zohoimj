@@ -1,0 +1,153 @@
+@scope (.culture-seasons) {
+    .scene-wrap { position: relative; margin-bottom: 24px; }
+    .motion-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .motion-btn {
+      display: inline-block; margin-bottom: 10px; padding: 8px 16px; cursor: pointer;
+      background: #e9e9eb; color: #1c1c1e; border-radius: 12px; font-size: 14px; font-weight: 600;
+      user-select: none;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .motion-btn::after { content: "⏸ Хөдөлгөөнийг зогсоох"; }
+    .motion-toggle:checked + .motion-btn::after { content: "▶ Хөдөлгөөнийг үргэлжлүүлэх"; }
+    .motion-btn:hover { background: #b37e28; color: #fff; transform: translateY(-2px); }
+    .motion-toggle:focus-visible + .motion-btn { outline: 3px solid #b37e28; outline-offset: 3px; }
+    .motion-toggle:checked ~ .scene * { animation-play-state: paused; }
+
+    .scene {
+      position: relative; overflow: hidden; border-radius: 20px;
+      height: clamp(240px, 40vw, 380px);
+      background: #d6ecd9;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+      isolation: isolate;
+    }
+    .sky, .ground { position: absolute; left: 0; right: 0; }
+    .sky { inset: 0; background: #d6ecd9; animation: sky-c 24s infinite; }
+    .ground { bottom: 0; height: 24%; background: #6fa14a; animation: ground-c 24s infinite; }
+
+    .sun {
+      position: absolute; top: 9%; right: 8%; width: clamp(38px, 8vw, 72px); aspect-ratio: 1;
+      border-radius: 50%; background: #ffd66b; box-shadow: 0 0 40px 14px #ffd66b99;
+      animation: glow 4s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { transform: scale(.92); opacity: .75; }
+      to   { transform: scale(1.1); opacity: 1; }
+    }
+
+    .layer { position: absolute; left: 0; width: 200%; display: flex; animation: drift linear infinite; }
+    .tile { flex: 0 0 50%; height: 100%; position: relative; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+
+    .clouds { top: 7%; height: 24%; animation-duration: 90s; }
+    .clouds .tile::before, .clouds .tile::after {
+      content: ""; position: absolute; height: 38%; border-radius: 99px;
+      background: #ffffffcc; box-shadow: 18px -10px 0 4px #ffffffcc;
+    }
+    .clouds .tile::before { left: 12%; top: 20%; width: 14%; }
+    .clouds .tile::after  { left: 58%; top: 50%; width: 11%; }
+
+    .far { bottom: 24%; height: 36%; animation-duration: 48s; }
+    .far .tile {
+      background: #8fb8a3; animation: far-c 24s infinite;
+      clip-path: polygon(0 100%, 0 62%, 10% 30%, 20% 58%, 32% 12%, 46% 55%, 58% 28%, 72% 60%, 84% 22%, 100% 62%, 100% 100%);
+    }
+
+    .mid { bottom: 18%; height: 26%; animation-duration: 22s; }
+    .mid .tile {
+      background: #78ad63; animation: mid-c 24s infinite;
+      clip-path: polygon(0 100%, 0 55%, 12% 30%, 26% 52%, 40% 22%, 55% 50%, 70% 28%, 86% 52%, 100% 55%, 100% 100%);
+    }
+
+    .near { bottom: 0; height: 13%; z-index: 6; animation-duration: 6s; }
+    .near .tile {
+      background: #6fa14a; filter: brightness(.72); animation: ground-c 24s infinite;
+      clip-path: polygon(0 100%, 0 50%, 4% 10%, 8% 55%, 12% 5%, 16% 50%, 20% 15%, 24% 55%, 28% 8%, 32% 50%, 36% 12%, 40% 55%, 44% 5%, 48% 50%, 52% 10%, 56% 55%, 60% 8%, 64% 50%, 68% 12%, 72% 55%, 76% 6%, 80% 50%, 84% 14%, 88% 55%, 92% 8%, 96% 50%, 100% 50%, 100% 100%);
+    }
+
+    @keyframes sky-c {
+      0%, 20% { background-color: #d6ecd9; }
+      25%, 45% { background-color: #8fd0f0; }
+      50%, 70% { background-color: #f2c58b; }
+      75%, 95% { background-color: #cfdcea; }
+      100% { background-color: #d6ecd9; }
+    }
+    @keyframes far-c {
+      0%, 20% { background-color: #8fb8a3; } 25%, 45% { background-color: #5f9a8a; }
+      50%, 70% { background-color: #b98a5e; } 75%, 95% { background-color: #9fb3c8; }
+      100% { background-color: #8fb8a3; }
+    }
+    @keyframes mid-c {
+      0%, 20% { background-color: #78ad63; } 25%, 45% { background-color: #4f9a3f; }
+      50%, 70% { background-color: #c7842f; } 75%, 95% { background-color: #e8eef5; }
+      100% { background-color: #78ad63; }
+    }
+    @keyframes ground-c {
+      0%, 20% { background-color: #6fa14a; } 25%, 45% { background-color: #3f8a2e; }
+      50%, 70% { background-color: #a8741f; } 75%, 95% { background-color: #f4f7fb; }
+      100% { background-color: #6fa14a; }
+    }
+
+    .cart {
+      position: absolute; left: 16%; bottom: 11%; z-index: 5;
+      width: 12em; height: 9em; font-size: clamp(9px, 2.2vw, 18px);
+    }
+    .cart-body {
+      position: absolute; left: 0; bottom: 1.4em; width: 100%; height: 7.6em;
+      transform-origin: 50% 100%;
+      animation: bump .5s ease-in-out infinite alternate;
+    }
+    @keyframes bump {
+      from { transform: translateY(0) rotate(-.8deg); }
+      to   { transform: translateY(-.25em) rotate(.8deg); }
+    }
+    .bed { position: absolute; bottom: 0; left: .5em; width: 11em; height: 1.4em; background: #6b4423; border-radius: .3em; }
+    .pot { position: absolute; bottom: 1.4em; left: 3em; width: 6em; height: 3em; background: #2b2b2e; border-radius: 0 0 3em 3em; }
+    .pot::before { content: ""; position: absolute; top: -.35em; left: -.4em; right: -.4em; height: .7em; background: #4a4a50; border-radius: 1em; }
+    .steam { position: absolute; bottom: 4.6em; left: 3.6em; width: 4.8em; height: 3em; }
+    .steam i {
+      position: absolute; bottom: 0; width: 1.3em; height: 1.3em; border-radius: 50%;
+      background: #fffffff0; box-shadow: 0 0 .5em #0002; opacity: 0;
+      animation: steam 2.4s ease-out infinite;
+    }
+    .steam i:nth-child(1) { left: 0;   animation-delay: 0s; }
+    .steam i:nth-child(2) { left: 1.7em; animation-delay: .8s; }
+    .steam i:nth-child(3) { left: 3.4em; animation-delay: 1.6s; }
+    @keyframes steam {
+      0%   { transform: translateY(0) scale(.6); opacity: 0; }
+      25%  { opacity: .9; }
+      100% { transform: translateY(-3.6em) scale(1.5); opacity: 0; }
+    }
+    .wheel {
+      position: absolute; bottom: 0; width: 3.2em; height: 3.2em; border-radius: 50%;
+      border: .3em solid #4a2e17;
+      background: repeating-conic-gradient(#4a2e17 0 8deg, transparent 8deg 45deg);
+      animation: spin 1.6s linear infinite;
+    }
+    .wheel:nth-of-type(1) { left: 1em; }
+    .wheel:nth-of-type(2) { left: 7.6em; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .badge {
+      position: absolute; top: .8rem; left: .8rem; z-index: 8; display: grid;
+      background: #102747d9; color: #fff; padding: 8px 16px; border-radius: 99px;
+      font-size: clamp(12px, 2.8vw, 15px); font-weight: 600;
+    }
+    .badge span { grid-area: 1 / 1; opacity: 0; animation: season-label 24s infinite; white-space: nowrap; }
+    .badge span:nth-child(2) { animation-delay: 6s; }
+    .badge span:nth-child(3) { animation-delay: 12s; }
+    .badge span:nth-child(4) { animation-delay: 18s; }
+    @keyframes season-label {
+      0%   { opacity: 0; transform: translateY(6px); }
+      3%, 22% { opacity: 1; transform: none; }
+      25%, 100% { opacity: 0; transform: translateY(-6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .scene *, .culture-btn, .motion-btn, .season-legend li {
+        animation: none !important;
+        transition: none !important;
+      }
+      .culture-btn:hover, .culture-btn:focus-visible, .motion-btn:hover, .season-legend li:hover { transform: none; }
+      .badge, .motion-btn, .motion-toggle { display: none; }
+    }
+}

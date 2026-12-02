@@ -8,12 +8,7 @@
     <meta name="theme-color" content="#102747">
     <title>Хоол хийх арга | Хөх тэнгэр</title>
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css">
     
 
     <style>
@@ -171,26 +166,35 @@
             }
         }
     </style>
-<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script></head>
+<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script><link rel="stylesheet" href="css/site-shell.css">
+</head>
 
 <body data-page="etiquette">
     <a class="skip-link" href="#main">Үндсэн агуулга руу</a>
 
-    <header class="topbar">
-        <div class="wrap nav-bar">
-            <a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр</a>
-            <nav aria-label="Үндсэн цэс">
-                <ul>
-                    <li><a href="index.html">Нүүр</a></li>
-                    <li><a href="about.html">Бидний тухай</a></li>
-                    <li><a href="news.html">Мэдээлэл</a></li>
-                    <li><a href="contact.html">Холбоо барих</a></li>
-                    <li><a href="sitemap.html">Сайтын зураглал</a></li>
-                </ul>
-            </nav>
-            <a class="nav-cta" href="index.html#menu">Цэс үзэх ↗</a>
-        </div>
-    </header><nav class="team-shortcuts" aria-label="Багийн зургаан хэсэг"><a href="index.html">Нүүр</a><a href="services/index.html">Үйлчилгээ</a><a href="booking/index.html">Захиалга</a><a href="menu/index.html">Цэс</a><a href="visit/index.html">Зочлох</a><a href="cultureint.html">Хоолны өв</a></nav>
+    <header class="site-masthead">
+    <div class="shell-width masthead-row">
+      <a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+      <nav class="primary-links" aria-label="Сайтын үндсэн хэсгүүд">
+          <a href="index.html">Нүүр</a>
+          <a href="menu/index.html">Хоолны цэс</a>
+          <a href="services/index.html">Үйлчилгээ</a>
+          <a href="booking/index.html">Захиалга</a>
+          <a href="visit/index.html">Зочлох</a>
+          <a href="cultureint.html" aria-current="location">Хоолны өв</a>
+      </nav>
+    </div>
+    <div class="section-links-band">
+      <nav class="shell-width section-links" aria-label="Хоолны өв хэсгийн хуудаснууд">
+          <a href="cultureint.html">Танилцуулга</a>
+          <a href="cooking.html" aria-current="page">Хийх арга</a>
+          <a href="recipe.html">Жор</a>
+          <a href="media.html">Медиа</a>
+          <a href="terminology.html">Нэр томьёо</a>
+          <a href="recipedelge.html">Жорын дэлгэрэнгүй</a>
+      </nav>
+    </div>
+  </header>
 
     <main id="main">
         <section class="page-hero">
@@ -250,7 +254,7 @@
                         <div class="recipe-details-info">
                             <div class="card-tag">ШӨЛТЭЙ ХООЛ</div>
                             <h2>Тэжээллэг махан шөл хийх арга</h2>
-                            <p>Биеийг дулаацуулж, дархлаа дэмжих амттай шөл. Чанартай ястай махыг удаан чанаж шүүсийг нь
+                            <p>Ястай махыг удаан чанаж шүүсийг нь
                                 гаргаад ногоогоор баяжуулна.</p>
 
                             <div class="meta-badges">
@@ -391,20 +395,21 @@
 
             </div>
         </section>
-    <section class="section"><div class="wrap live-extra"><h2>Гал тогооны харилцааны зөвлөмж</h2><p>Хоол бэлтгэхэд хамтран ажиллах, бусдыг хүндэтгэхтэй холбоотой жишиг тайлбар.</p><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><div id="etiquette-tabs" class="project-controls"></div><div id="etiquette-output" class="project-result" aria-live="polite"></div></div></section></main>
+    <section class="section"><div class="wrap live-extra"><h2>Гал тогооны харилцааны зөвлөмж</h2><p>Хоол бэлтгэхэд хамтран ажиллах, бусдыг хүндэтгэхтэй холбоотой жишиг тайлбар.</p><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><h3>Бууз хийх дараалал</h3><p id="cook-step" class="project-result" role="status"></p>
+    <button type="button" class="project-action" id="prev-step">Өмнөх</button> <button type="button" class="project-action" id="next-step">Дараах</button> <button type="button" class="project-action" id="first-step">Эхнээс нь</button>
+<div id="etiquette-tabs" class="project-controls"></div><div id="etiquette-output" class="project-result" aria-live="polite"></div></div></section></main>
 
-    <footer class="site-footer">
-        <div class="wrap footer-grid">
-            <div>
-                <a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр</a>
-                <p>Монгол хоолны сэдэвтэй сургалтын веб төсөл.</p>
-            </div>
-            <div>
-                <p>© 2026. Сургалтын зориулалттай.</p>
-                <a href="sitemap.html">Сайтын зураглал ↗</a>
-            </div>
-        </div>
-    </footer>
+    <footer class="site-end">
+    <div class="shell-width end-row">
+      <div><a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+        <p>© 2026 Хөх тэнгэр · Монгол гэрийн хоолны сургалтын сайт</p>
+      </div>
+      <nav aria-label="Нэмэлт холбоос">
+        <a href="contact.html">Холбоо барих</a>
+        <a href="sitemap.html">Сайтын зураглал</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 
 </html>

@@ -8,11 +8,6 @@
   <meta name="theme-color" content="#102747">
   <title>Нэр томьёо | Хөх тэнгэр</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <style>
@@ -189,26 +184,35 @@
       }
     }
   </style>
-<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script></head>
+<link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script><link rel="stylesheet" href="css/site-shell.css">
+</head>
 
 <body data-page="sourcing">
   <a class="skip-link" href="#main">Үндсэн агуулга руу</a>
 
-  <header class="topbar">
-    <div class="wrap nav-bar">
-      <a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр</a>
-      <nav aria-label="Үндсэн цэс">
-        <ul>
-          <li><a href="index.html">Нүүр</a></li>
-          <li><a href="about.html">Бидний тухай</a></li>
-          <li><a href="news.html">Мэдээлэл</a></li>
-          <li><a href="contact.html">Холбоо барих</a></li>
-          <li><a href="sitemap.html">Сайтын зураглал</a></li>
-        </ul>
+  <header class="site-masthead">
+    <div class="shell-width masthead-row">
+      <a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+      <nav class="primary-links" aria-label="Сайтын үндсэн хэсгүүд">
+          <a href="index.html">Нүүр</a>
+          <a href="menu/index.html">Хоолны цэс</a>
+          <a href="services/index.html">Үйлчилгээ</a>
+          <a href="booking/index.html">Захиалга</a>
+          <a href="visit/index.html">Зочлох</a>
+          <a href="cultureint.html" aria-current="location">Хоолны өв</a>
       </nav>
-      <a class="nav-cta" href="index.html#menu">Цэс үзэх ↗</a>
     </div>
-  </header><nav class="team-shortcuts" aria-label="Багийн зургаан хэсэг"><a href="index.html">Нүүр</a><a href="services/index.html">Үйлчилгээ</a><a href="booking/index.html">Захиалга</a><a href="menu/index.html">Цэс</a><a href="visit/index.html">Зочлох</a><a href="cultureint.html">Хоолны өв</a></nav>
+    <div class="section-links-band">
+      <nav class="shell-width section-links" aria-label="Хоолны өв хэсгийн хуудаснууд">
+          <a href="cultureint.html">Танилцуулга</a>
+          <a href="cooking.html">Хийх арга</a>
+          <a href="recipe.html">Жор</a>
+          <a href="media.html">Медиа</a>
+          <a href="terminology.html" aria-current="page">Нэр томьёо</a>
+          <a href="recipedelge.html">Жорын дэлгэрэнгүй</a>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
     <section class="page-hero">
@@ -272,12 +276,7 @@
             <span class="tag">Айраг</span>
             <span class="tag">Ээдэм</span>
           </div>
-          <p><strong>Боловсруулах уламжлалт арга:</strong> Үхэр, ямаа, хонины сүүг саагаад хөөрүүлснийг <em>болсон
-              сүү</em> гэнэ. Болсон сүүг бүлээсгээд хөрөнгө хийж, модон болон паалантай саванд хийж хучаад 3–4 цаг
-            болгож <strong>тараг</strong> бүрнэ. Гүүний сүүг дор хаяж 4000–5000 удаа бүлж исгээд хөхүүрийн шинэ
-            <strong>айраг</strong> ууна. Хонь, ямаа, үхрийн сүүг хөрөнгөөр ээдүүлж, шар ус шүүрэх даавуунд ороож
-            боогоод, хоёр хавтгай модны завсар хавчиж шахаад 3 цаг орчим болсны дараа <strong>бяслаг</strong> бэлэн
-            болно.</p>
+          <p>Таргийг сүүнд хөрөнгө хийж бүрнэ. Айргийг гүүний сүүгээр исгэж, хөхүүрт бүлүүрээр олон дахин бүлнэ. Бяслаг хийхэд ээдмийг шүүж шахдаг.</p>
         </article>
 
         <article class="detail-block">
@@ -312,8 +311,7 @@
             </div>
             <div class="sub-card">
               <h4>Хатаасан мах буюу Борц</h4>
-              <p>Үхрийн махыг намрын адаг сард хүнс бэлдэх үеэр хөлдүүгээр хадгалаад хавар хатааж борцолдог. Халуунд
-                хадгалахад хялбар бөгөөд аян замд муудахгүй, чанараа алддаггүй онцлогтой.</p>
+              <p>Борц бол нарийхан зүсэж хатаасан мах. Шөлтэй хоолонд жижиглэн хийж хэрэглэдэг.</p>
             </div>
             <div class="sub-card">
               <h4>Хийх уламжлалт аргууд</h4>
@@ -332,8 +330,7 @@
             <span class="badge-num">3</span>
             <h3>Гурилан идээ</h3>
           </div>
-          <p>Хот суурин газарт жигнэсэн боов, харин малчид боорцог гол төлөв хэрэглэнэ. Цагаан сар, хурим найр, баяр
-            ёслолын үед хэвийн боовыг хүндэтгэлийн ширээнд <strong>9–21 ул боовоор 3–9 үе</strong> өрсөн идээ засна.</p>
+          <p>Хэвийн боов, боорцог, гамбир нь гурилан идээний жишээ. Цагаан сарын баярын ширээнд хэвийн боов өрж тавьдаг.</p>
           <div class="tag-list">
             <span class="tag">Хэвийн боов</span>
             <span class="tag">Боорцог</span>
@@ -364,18 +361,18 @@
 
       </div>
     </section>
-  <section class="section"><div class="wrap live-extra"><h2>Орцын хяналтын нэр томьёо</h2><p>Орц, хадгалалт, тээвэрлэлтийн нийтлэг ойлголтыг товч тайлбарлана.</p><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><div id="sourcing-list" class="project-grid"></div></div></section></main>
+  <section class="section"><div class="wrap live-extra"><h2>Орцын хяналтын нэр томьёо</h2><p>Орц, хадгалалт, тээвэрлэлтийн нийтлэг ойлголтыг товч тайлбарлана.</p><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><label>Нэр томьёо хайх<input id="term-query" type="search"></label><div id="term-list"></div><p><a href="https://ich.unesco.org/en/RL/traditional-technique-of-making-airag-in-khokhuur-and-its-associated-customs-01172">ЮНЕСКО · Айраг бэлтгэх уламжлал, хэрэгсэл</a> · <a href="https://www.discovermongolia.mn/about-mongolia/culture-art-history/mongolian-traditional-food-and-beverage">Discover Mongolia · Сүү, мах боловсруулах арга</a></p>
+<div id="sourcing-list" class="project-grid"></div></div></section></main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <a class="logo" href="index.html">✦ Хөх тэнгэр</a>
-        <p>Монгол хоолны сэдэвтэй сургалтын веб төсөл.</p>
+  <footer class="site-end">
+    <div class="shell-width end-row">
+      <div><a class="brand-link" href="index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+        <p>© 2026 Хөх тэнгэр · Монгол гэрийн хоолны сургалтын сайт</p>
       </div>
-      <div>
-        <p>© 2026. Сургалтын зориулалттай.</p>
-        <a href="sitemap.html">Сайтын зураглал ↗</a>
-      </div>
+      <nav aria-label="Нэмэлт холбоос">
+        <a href="contact.html">Холбоо барих</a>
+        <a href="sitemap.html">Сайтын зураглал</a>
+      </nav>
     </div>
   </footer>
 </body>

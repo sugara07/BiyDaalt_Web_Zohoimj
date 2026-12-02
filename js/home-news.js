@@ -8,13 +8,21 @@ document.addEventListener("DOMContentLoaded", async function () {
   status.dataset.state = "loading";
   status.textContent = "Мэдээг ачаалж байна…";
   try {
-    const response = await fetch("data/home-news.json");
+    const response = await fetch("data/home-news.json", {signal: AbortSignal.timeout(10000)});
     if (!response.ok) throw new Error("HTTP " + response.status);
+    if (!(response.headers.get("Content-Type") || "").includes("application/json")) throw Error("JSON мэдээлэл шаардлагатай.");
     news = await response.json();
     if (!Array.isArray(news)) throw new Error("JSON массив биш");
+    if (news.some(item => !item || typeof item.title !== "string" || typeof item.date !== "string" || typeof item.desc !== "string" || typeof item.tag !== "string")) {
+      throw new Error("Мэдээний өгөгдөл буруу");
+    }
   } catch (error) {
     status.dataset.state = "error";
-    status.textContent = "Алдаа: мэдээг ачаалж чадсангүй. Live Server дээр шалгана уу.";
+    status.textContent = "Алдаа: мэдээг ачаалж чадсангүй";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Дахин ачаалах";
+    retry.addEventListener("click", () => location.reload());
+    status.append(" ", retry);
     return;
   }
   function render() {

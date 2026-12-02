@@ -1,7 +1,7 @@
-name: Verify static site structure
+name: Verify both submissions and the Node.js site
 on:
   push:
-    branches: [main, "feature/itm202-six-team-pages"]
+    branches: [main, "feature/itm202-six-team-pages", "integration/phase2-verification"]
   pull_request:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +29,172 @@ jobs:
         run: node tests/check-site.mjs --static phase1-static
       - name: Install browser testing dependency
         run: npm install --prefix "$RUNNER_TEMP/itm202-browser" --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+      - name: Locate Chrome on the runner
+        run: echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - name: Open both versions at 360, 768 and 1280 px in Chrome
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/itm202-browser/node_modules/playwright
         run: node tests/check-browser.mjs phase1-static
+      - name: Start Node.js and run the Phase 2 and final integration suites
+        shell: bash
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/itm202-browser/node_modules/playwright
+        run: |
+          set -euo pipefail
+          test -x "$CHROMIUM_PATH"
+          mkdir -p "$RUNNER_TEMP/itm202-logs"
+          node server.js > "$RUNNER_TEMP/itm202-logs/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused \
+            http://127.0.0.1:8000/index.html --output /dev/null
+          node tests/check-phase2.mjs 2>&1 | tee "$RUNNER_TEMP/itm202-logs/phase2.log"
+          node tests/check-final.mjs 2>&1 | tee "$RUNNER_TEMP/itm202-logs/final.log"
+      - name: Test the static export under its real project prefix
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/itm202-browser/node_modules/playwright
+          SMOKE_BASE: http://127.0.0.1:8181/BiyDaalt_Web_Zohoimj/
+          EVIDENCE_DIR: ${{ runner.temp }}/pages-screens
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/preview"
+          node scripts/build-pages.mjs --out "$RUNNER_TEMP/preview/BiyDaalt_Web_Zohoimj"
+          python3 -m http.server 8181 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" > "$RUNNER_TEMP/itm202-logs/preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$SMOKE_BASE" -o /dev/null
+          node tests/check-pages.mjs 2>&1 | tee "$RUNNER_TEMP/itm202-logs/pages.log"
+      - name: Save desktop, tablet and phone previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-screens
+          path: ${{ runner.temp }}/pages-screens/
+          if-no-files-found: ignore
+      - name: Verify the clean submission archive
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output="$RUNNER_TEMP/Khukh-Tenger-BiyDaalt2-Final.zip" HEAD
+          unzip -q "$RUNNER_TEMP/Khukh-Tenger-BiyDaalt2-Final.zip" -d "$RUNNER_TEMP/submission"
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha1
+          import os, subprocess
+          root = Path(os.environ["RUNNER_TEMP"]) / "submission"
+          entries = subprocess.check_output(["git","ls-tree","-rz","HEAD"]).split(b"\0")
+          for entry in filter(None,entries):
+              meta, name = entry.split(b"\t",1)
+              data = (root / os.fsdecode(name)).read_bytes()
+              assert sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == meta.split()[2].decode(), name
+          PY
+          cd "$RUNNER_TEMP/submission"
+          node tests/check-site.mjs
+          HOST=127.0.0.1 PORT=8192 npm start > "$RUNNER_TEMP/itm202-logs/archive.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8192/healthz
+          curl -fsS http://127.0.0.1:8192/index.html -o /dev/null
+      - name: Save the tested source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khukh-Tenger-BiyDaalt2-Final
+          path: ${{ runner.temp }}/submission/
+          include-hidden-files: true
+      - name: Preserve failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: itm202-failure-logs
+          path: ${{ runner.temp }}/itm202-logs
+          if-no-files-found: ignore
+          retention-days: 7
+
+  windows-start:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - shell: pwsh
+        run: ./tests/check-start.ps1
+
+  publish:
+    needs: [check, windows-start]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/integration/phase2-verification'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency: publish-restaurant-pages
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish verified changes to the existing Pages branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            echo "Initial Pages branch will be created by the repository maintainer after these tests."
+            exit 0
+          fi
+          test "$(git ls-remote origin "refs/heads/integration/phase2-verification" | cut -f1)" = "$GITHUB_SHA" || exit 0
+          node scripts/build-pages.mjs --out "$RUNNER_TEMP/restaurant-public"
+          git fetch --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pages-index"
+          git --work-tree="$RUNNER_TEMP/restaurant-public" add --all --force
+          tree=$(git write-tree)
+          if [[ "$tree" != "$(git rev-parse 'origin/gh-pages^{tree}')" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            sha=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish tested $GITHUB_SHA")
+            git push origin "$sha:refs/heads/gh-pages"
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+
+  verify-live:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify the public GitHub Pages release over HTTPS
+        env:
+          SMOKE_BASE: https://sugara07.github.io/BiyDaalt_Web_Zohoimj/
+          LIVE_PAGES: "1"
+          EVIDENCE_DIR: ${{ runner.temp }}/public-screens
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/itm202-browser/node_modules/playwright
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/itm202-browser" --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          node scripts/build-pages.mjs --out "$RUNNER_TEMP/expected"
+          ok=false
+          for attempt in {1..45}; do
+            if curl -fsSL "${SMOKE_BASE}index.html?rev=$GITHUB_SHA" -o "$RUNNER_TEMP/live.html" && cmp -s "$RUNNER_TEMP/live.html" "$RUNNER_TEMP/expected/index.html"; then
+              ok=true
+              break
+            fi
+            sleep 5
+          done
+          test "$ok" = true
+          node tests/check-pages.mjs
+      - name: Save public viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-pages-screens
+          path: ${{ runner.temp }}/public-screens/
+          if-no-files-found: ignore

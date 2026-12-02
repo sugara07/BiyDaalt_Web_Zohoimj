@@ -6,28 +6,35 @@
   <meta name="description" content="Хөх тэнгэр рестораны хоолны үнэ, хэмжээ, хэдэн хүнд тохирохыг харьцуулсан хүснэгт.">
   <title>Үнэ, хэмжээний харьцуулалт | Хөх тэнгэр</title>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/menu.css">
-<link rel="stylesheet" href="../css/project-bridge.css"><link rel="stylesheet" href="../css/project.css"><script defer src="../js/menu.js"></script></head>
+<link rel="stylesheet" href="../css/project-bridge.css"><link rel="stylesheet" href="../css/project.css"><script defer src="../js/cart.js"></script>
+<script defer src="../js/menu.js"></script><link rel="stylesheet" href="../css/site-shell.css">
+</head>
 <body data-page="compare">
 <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
-<header class="topbar">
-  <div class="wrap nav-bar">
-    <a class="logo" href="../index.html" aria-label="Хөх тэнгэр — Нүүр хуудас"><span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр</a>
-    <nav aria-label="Үндсэн цэс"><ul>
-      <li><a href="../index.html">Нүүр</a></li>
-      <li><a href="index.html" aria-current="page">Хоолны цэс</a></li>
-      <li><a href="../about.html">Бидний тухай</a></li>
-      <li><a href="../services/index.html">Үйлчилгээ</a></li>
-      <li><a href="../news.html">Мэдээлэл</a></li>
-      <li><a href="../contact.html">Холбоо барих</a></li>
-      <li><a href="../sitemap.html">Сайтын зураглал</a></li>
-    </ul></nav>
-  </div>
-</header><nav class="team-shortcuts" aria-label="Багийн зургаан хэсэг"><a href="../index.html">Нүүр</a><a href="../services/index.html">Үйлчилгээ</a><a href="../booking/index.html">Захиалга</a><a href="index.html">Цэс</a><a href="../visit/index.html">Зочлох</a><a href="../cultureint.html">Хоолны өв</a></nav>
+<header class="site-masthead">
+    <div class="shell-width masthead-row">
+      <a class="brand-link" href="../index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="../img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+      <nav class="primary-links" aria-label="Сайтын үндсэн хэсгүүд">
+          <a href="../index.html">Нүүр</a>
+          <a href="index.html" aria-current="location">Хоолны цэс</a>
+          <a href="../services/index.html">Үйлчилгээ</a>
+          <a href="../booking/index.html">Захиалга</a>
+          <a href="../visit/index.html">Зочлох</a>
+          <a href="../cultureint.html">Хоолны өв</a>
+      </nav>
+    </div>
+    <div class="section-links-band">
+      <nav class="shell-width section-links" aria-label="Хоолны цэс хэсгийн хуудаснууд">
+          <a href="index.html">Бүх хоол</a>
+          <a href="dish.html">Бууз</a>
+          <a href="sets.html">Багц хоол</a>
+          <a href="ingredients.html">Найрлага</a>
+          <a href="compare.html" aria-current="page">Үнэ харьцуулах</a>
+      </nav>
+    </div>
+  </header>
 <main id="main">
   <section class="menu-hero" aria-labelledby="page-title">
     <div class="wrap">
@@ -45,22 +52,28 @@
           <caption>Хоолны жишиг үнэ ба хэмжээ</caption>
           <thead><tr><th scope="col">Хоол</th><th scope="col">Ангилал</th><th scope="col">Хэмжээ</th><th scope="col">Хэдэн хүнд</th><th scope="col">Үнэ</th><th scope="col">Хүн тутамд</th></tr></thead>
           <tbody>
-      <tr><th scope="row">Бууз</th><td>Мантуун хоол</td><td>5 ширхэг</td><td>1 хүн</td><td class="num">9,500₮</td><td class="num" class="best">9,500₮</td></tr>
-      <tr><th scope="row">Хуушуур</th><td>Мантуун хоол</td><td>3 ширхэг</td><td>1 хүн</td><td class="num">10,500₮</td><td class="num">10,500₮</td></tr>
-      <tr><th scope="row">Цуйван</th><td>Гурилтай хоол</td><td>1 таваг</td><td>1 хүн</td><td class="num">14,000₮</td><td class="num">14,000₮</td></tr>
-      <tr><th scope="row">Хорхог</th><td>Махан хоол</td><td>Том таваг</td><td>2–3 хүн</td><td class="num">38,000₮</td><td class="num">15,200₮</td></tr>
+      <tr data-food-id="buuz" data-people="1"><th scope="row">Бууз</th><td>Мантуун хоол</td><td>5 ширхэг</td><td>1 хүн</td><td class="num">9,500₮</td><td class="num best">9,500₮</td></tr>
+      <tr data-food-id="khuushuur" data-people="1"><th scope="row">Хуушуур</th><td>Мантуун хоол</td><td>3 ширхэг</td><td>1 хүн</td><td class="num">10,500₮</td><td class="num">10,500₮</td></tr>
+      <tr data-food-id="tsuivan" data-people="1"><th scope="row">Цуйван</th><td>Гурилтай хоол</td><td>1 таваг</td><td>1 хүн</td><td class="num">14,000₮</td><td class="num">14,000₮</td></tr>
+      <tr data-food-id="khorkhog" data-people="2.5"><th scope="row">Хорхог</th><td>Махан хоол</td><td>Том таваг</td><td>2–3 хүн</td><td class="num">38,000₮</td><td class="num">15,200₮</td></tr>
           </tbody>
         </table>
       </div>
       <p class="notice"><strong>Тайлбар:</strong> Бүх үнэ сургалтын жишиг. Хамгийн хямд нь ногоон өнгөөр тэмдэглэгдсэн. Олон хүнтэй бол <a href="sets.html">багц хоол</a> илүү хэмнэлттэй.</p>
     </div>
   </section>
-<section class="section"><div class="wrap live-extra"><h2>Интерактив харьцуулалт</h2><p>Хоёр хоолыг сонгоод үнийн болон орцын мэдээллийг зэрэгцүүлж харьцуулна.</p><div class="project-controls"><div><label for="food-a">Эхний хоол</label><select id="food-a"></select></div><div><label for="food-b">Хоёр дахь хоол</label><select id="food-b"></select></div></div><button type="button" class="project-action" id="compare-food">Харьцуулах</button><p id="data-status" role="status">Ачаалж байна…</p><div class="project-table-scroll"><table><caption>JSON өгөгдлөөс харьцуулсан үзүүлэлт</caption><tbody id="compare-body"></tbody></table></div></div></section></main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div><a class="logo" href="../index.html"><span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр</a><p>Монгол гэрийн хоолны жишиг вэб сайт.</p></div>
-    <div><p>© 2026 Хөх тэнгэр. Сургалтын зориулалттай төсөл. Үнэ нь жишиг.</p><a href="../sitemap.html">Сайтын зураглал ↗</a> · <a href="index.html">Хоолны цэс ↗</a></div>
-  </div>
-</footer>
+<section class="section"><div class="wrap live-extra"><h2>Интерактив харьцуулалт</h2><p>Хоёр хоолыг сонгоод үнийн болон орцын мэдээллийг зэрэгцүүлж харьцуулна.</p><div class="project-controls"><div><label for="food-a">Эхний хоол</label><select id="food-a"></select></div><div><label for="food-b">Хоёр дахь хоол</label><select id="food-b"></select></div></div><button type="button" class="project-action" id="compare-food">Харьцуулах</button><p id="data-status" role="status">Ачаалж байна…</p><button type="button" class="project-action" id="reset-compare">Дахин эхлүүлэх</button>
+<div class="project-table-scroll"><table><caption>Сонгосон хоёр хоолны үзүүлэлт</caption><tbody id="compare-body"></tbody></table></div></div></section></main>
+<footer class="site-end">
+    <div class="shell-width end-row">
+      <div><a class="brand-link" href="../index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="../img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+        <p>© 2026 Хөх тэнгэр · Монгол гэрийн хоолны сургалтын сайт</p>
+      </div>
+      <nav aria-label="Нэмэлт холбоос">
+        <a href="../contact.html">Холбоо барих</a>
+        <a href="../sitemap.html">Сайтын зураглал</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

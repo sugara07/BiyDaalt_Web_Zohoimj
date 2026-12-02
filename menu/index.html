@@ -6,28 +6,35 @@
   <meta name="description" content="Хөх тэнгэр рестораны хоолны каталог: бууз, хуушуур, цуйван, хорхог ангиллаар.">
   <title>Хоолны каталог | Хөх тэнгэр</title>
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/menu.css">
-<link rel="stylesheet" href="../css/project-bridge.css"><link rel="stylesheet" href="../css/project.css"><script defer src="../js/menu.js"></script></head>
+<link rel="stylesheet" href="../css/project-bridge.css"><link rel="stylesheet" href="../css/project.css"><script defer src="../js/cart.js"></script>
+<script defer src="../js/menu.js"></script><link rel="stylesheet" href="../css/site-shell.css">
+</head>
 <body data-page="index">
 <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
-<header class="topbar">
-  <div class="wrap nav-bar">
-    <a class="logo" href="../index.html" aria-label="Хөх тэнгэр — Нүүр хуудас"><span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр</a>
-    <nav aria-label="Үндсэн цэс"><ul>
-      <li><a href="../index.html">Нүүр</a></li>
-      <li><a href="index.html" aria-current="page">Хоолны цэс</a></li>
-      <li><a href="../about.html">Бидний тухай</a></li>
-      <li><a href="../services/index.html">Үйлчилгээ</a></li>
-      <li><a href="../news.html">Мэдээлэл</a></li>
-      <li><a href="../contact.html">Холбоо барих</a></li>
-      <li><a href="../sitemap.html">Сайтын зураглал</a></li>
-    </ul></nav>
-  </div>
-</header><nav class="team-shortcuts" aria-label="Багийн зургаан хэсэг"><a href="../index.html">Нүүр</a><a href="../services/index.html">Үйлчилгээ</a><a href="../booking/index.html">Захиалга</a><a href="index.html">Цэс</a><a href="../visit/index.html">Зочлох</a><a href="../cultureint.html">Хоолны өв</a></nav>
+<header class="site-masthead">
+    <div class="shell-width masthead-row">
+      <a class="brand-link" href="../index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="../img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+      <nav class="primary-links" aria-label="Сайтын үндсэн хэсгүүд">
+          <a href="../index.html">Нүүр</a>
+          <a href="index.html" aria-current="page">Хоолны цэс</a>
+          <a href="../services/index.html">Үйлчилгээ</a>
+          <a href="../booking/index.html">Захиалга</a>
+          <a href="../visit/index.html">Зочлох</a>
+          <a href="../cultureint.html">Хоолны өв</a>
+      </nav>
+    </div>
+    <div class="section-links-band">
+      <nav class="shell-width section-links" aria-label="Хоолны цэс хэсгийн хуудаснууд">
+          <a href="index.html" aria-current="page">Бүх хоол</a>
+          <a href="dish.html">Бууз</a>
+          <a href="sets.html">Багц хоол</a>
+          <a href="ingredients.html">Найрлага</a>
+          <a href="compare.html">Үнэ харьцуулах</a>
+      </nav>
+    </div>
+  </header>
 <main id="main">
   <section class="menu-hero" aria-labelledby="page-title">
     <div class="wrap">
@@ -36,9 +43,12 @@
       <p>Монгол гэрийн хоолны бүх төрлийг нэг дороос үзээрэй.</p>
     </div>
   </section>
+<section class="section"><div class="wrap live-extra"><h2>Хоолоо сонгох</h2><p>Нэрээр хайх эсвэл төрлөөр шүүж хоолны үнэ, орц, порцыг үзээрэй.</p><div class="project-controls"><div><label for="menu-query">Хоолны нэр</label><input id="menu-query" type="search" placeholder="Бууз, цуйван…"></div><div><label for="menu-filter">Төрөл</label><select id="menu-filter"><option value="all">Бүгд</option><option value="main">Үндсэн хоол</option><option value="drink">Ундаа</option><option value="side">Хачир</option><option value="dessert">Амттан</option></select></div></div><p id="data-status" role="status">Ачаалж байна…</p><button type="button" class="project-action" id="clear-menu">Шүүлт арилгах</button>
+<div id="menu-items" class="project-grid"></div></div></section>
+<noscript>
   <section class="menu-section" aria-labelledby="catalog-title">
     <div class="wrap">
-      <h2 id="catalog-title">Хоолны каталог</h2>
+      <h2 id="catalog-title">Онцлох дөрвөн хоол</h2>
       <p class="lead" style="margin-bottom:22px">Ангиллаа сонгоод хоолтой танилцаарай. Үнэ нь сургалтын зориулалттай жишиг үнэ.</p>
       <ul class="category-nav" aria-label="Хоолны ангилал">
         <li><a href="#boov">Мантуун хоол</a></li>
@@ -96,12 +106,18 @@
       </div>
     </div>
   </section>
-<section class="section"><div class="wrap live-extra"><h2>JSON цэсээс хайж үзэх</h2><p>Доорх картуудыг <code>data/menu.json</code>-оос ачаална. Байнгын үнэ биш, сургалтын жишээ.</p><div class="project-controls"><div><label for="menu-query">Хоолны нэр</label><input id="menu-query" type="search" placeholder="Бууз, цуйван…"></div><div><label for="menu-filter">Төрөл</label><select id="menu-filter"><option value="all">Бүгд</option><option value="main">Үндсэн хоол</option><option value="drink">Ундаа</option><option value="side">Хачир</option></select></div></div><p id="data-status" role="status">Ачаалж байна…</p><div id="menu-items" class="project-grid"></div></div></section></main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div><a class="logo" href="../index.html"><span class="logo-symbol" aria-hidden="true">✦</span> Хөх тэнгэр</a><p>Монгол гэрийн хоолны жишиг вэб сайт.</p></div>
-    <div><p>© 2026 Хөх тэнгэр. Сургалтын зориулалттай төсөл. Үнэ нь жишиг.</p><a href="../sitemap.html">Сайтын зураглал ↗</a> · <a href="index.html">Хоолны цэс ↗</a></div>
-  </div>
-</footer>
+</noscript>
+</main>
+<footer class="site-end">
+    <div class="shell-width end-row">
+      <div><a class="brand-link" href="../index.html" aria-label="Хөх тэнгэр — нүүр хуудас"><img src="../img/favicon.svg" width="32" height="32" alt="">Хөх тэнгэр</a>
+        <p>© 2026 Хөх тэнгэр · Монгол гэрийн хоолны сургалтын сайт</p>
+      </div>
+      <nav aria-label="Нэмэлт холбоос">
+        <a href="../contact.html">Холбоо барих</a>
+        <a href="../sitemap.html">Сайтын зураглал</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
