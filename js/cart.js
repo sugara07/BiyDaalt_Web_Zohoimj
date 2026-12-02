@@ -56,7 +56,7 @@ window.RestaurantCart = (() => {
   function load() {
     if (!pendingMenu) {
       pendingMenu = fetch(menuURL, {signal: AbortSignal.timeout(10000)}).then(response => {
-        if (!response.ok || !/application\/json/i.test(response.headers.get("Content-Type") || "")) {
+        if (!response.ok || !/^application\/json(?:\s*;|$)/i.test(response.headers.get("Content-Type") || "")) {
           throw Error("Цэсийн мэдээллийг татаж чадсангүй.");
         }
         return response.json();

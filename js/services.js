@@ -210,7 +210,11 @@
   const couponResult = document.getElementById("coupon-result");
 
   if (couponForm && couponResult) {
+    let previousOfferDay = "";
     function refreshOffers() {
+      const day = new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Ulaanbaatar"}).format(new Date());
+      if (previousOfferDay && previousOfferDay !== day) couponResult.hidden = true;
+      previousOfferDay = day;
       for (const card of qsa(".coupon")) {
         const code = card.querySelector(".coupon-code").textContent.trim();
         const expired = RestaurantCart.expired(code);
@@ -221,6 +225,7 @@
     refreshOffers();
     window.addEventListener("pageshow", refreshOffers);
     document.addEventListener("visibilitychange", refreshOffers);
+    setInterval(refreshOffers, 60_000);
     const codeInput = couponForm.querySelector('input[name="code"]');
 
     couponForm.addEventListener("reset", () => { couponResult.hidden = true; });
@@ -233,6 +238,7 @@
 
     couponForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      refreshOffers();
       if (!couponForm.reportValidity()) return;
 
       const code = codeInput.value.trim().toUpperCase();

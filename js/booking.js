@@ -216,6 +216,10 @@ function setupBookingLookup() {
         return;
       }
 
+      // Анхны захиалгаа цуцалсан ч FIRST5 дахин хүчинтэй болохгүй.
+      if (!localStorage.getItem("restaurant_first_order") && records[0]?.id) {
+        localStorage.setItem("restaurant_first_order", records[0].id);
+      }
       localStorage.setItem("restaurant_bookings", JSON.stringify(remaining));
       result.textContent = "Демо захиалгыг энэ браузераас устгалаа.";
       clearSelection();

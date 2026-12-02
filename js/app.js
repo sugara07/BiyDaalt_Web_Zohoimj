@@ -57,7 +57,11 @@
   }
   function recalculate() {
     let first = false;
-    try { first = bookings().every(row => row?.id === editingId); } catch { /* Буруу бүртгэлд хөнгөлөлт өгөхгүй. */ }
+    try {
+      const records = bookings();
+      const firstId = localStorage.getItem("restaurant_first_order") || records[0]?.id;
+      first = !firstId || firstId === editingId;
+    } catch { /* Буруу бүртгэлд хөнгөлөлт өгөхгүй. */ }
     return cart.quote({guests: Number(form.elements.guests.value), first});
   }
   function render() {

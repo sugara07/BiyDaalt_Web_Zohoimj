@@ -385,13 +385,22 @@ test("Cart · delivery once, valid code, no stacking, threshold revalidation, ex
   await form.locator('[name="date"]').fill("2026-12-07");
   await form.locator('[name="time"]').fill("14:15");
   await form.locator('[type="submit"]').click();
-  await page.locator("#booking-result a").waitFor();
+  const lookup = page.locator("#booking-result a");
+  await lookup.waitFor();
+  const manageURL = await lookup.getAttribute("href");
   await go(page, "booking/index.html");
   await plus.click();
   await plus.click();
   await plus.click();
   await applyCoupon(page, "FIRST5");
   await total(page, "#cart-discount", 0);
+  await go(page, manageURL);
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#manage-delete").click();
+  assert.equal(await bookingCount(page), 0);
+  await go(page, "booking/index.html");
+  await total(page, "#cart-discount", 0);
+  assert.match(await page.locator("#cart-conditions").innerText(), /нөхцөл/);
 }));
 test("Coupon calculator · real restaurant date compared with expiry independently of the fixture clock", () => scenario(async (page) => {
   await go(page, "services/offers.html");

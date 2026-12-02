@@ -123,9 +123,13 @@ body .skip-link { position: fixed; z-index: 110; color: var(--navy); font: 650 1
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
-.cart-review ul { list-style: none; padding: 0; margin: 0; }
-.cart-review li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-block: 10px; }
-.cart-review li + li { border-top: 1px solid #cbd6df; }
+.cart-review h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+#cart-lines { margin: 10px 0 16px; }
+#cart-lines p { margin: 0; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.cart-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 14px; }
+#booking-foods article { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-block: 9px; border-bottom: 1px solid var(--line); }
+.food-card .cart-controls { margin: 6px 16px 14px; }
+.cart-controls output { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
 .cart-controls { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; }
 [data-cart-change] {
   display: inline-flex;
