@@ -71,6 +71,35 @@ jobs:
           name: pages-screens
           path: ${{ runner.temp }}/pages-screens/
           if-no-files-found: ignore
+      - name: Verify the clean submission archive
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output="$RUNNER_TEMP/Khukh-Tenger-BiyDaalt2-Final.zip" HEAD
+          unzip -q "$RUNNER_TEMP/Khukh-Tenger-BiyDaalt2-Final.zip" -d "$RUNNER_TEMP/submission"
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha1
+          import os, subprocess
+          root = Path(os.environ["RUNNER_TEMP"]) / "submission"
+          entries = subprocess.check_output(["git","ls-tree","-rz","HEAD"]).split(b"\0")
+          for entry in filter(None,entries):
+              meta, name = entry.split(b"\t",1)
+              data = (root / os.fsdecode(name)).read_bytes()
+              assert sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == meta.split()[2].decode(), name
+          PY
+          cd "$RUNNER_TEMP/submission"
+          node tests/check-site.mjs
+          HOST=127.0.0.1 PORT=8192 npm start > "$RUNNER_TEMP/itm202-logs/archive.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8192/healthz
+          curl -fsS http://127.0.0.1:8192/index.html -o /dev/null
+      - name: Save the tested source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khukh-Tenger-BiyDaalt2-Final
+          path: ${{ runner.temp }}/submission/
+          include-hidden-files: true
       - name: Preserve failure logs
         if: failure()
         uses: actions/upload-artifact@v4

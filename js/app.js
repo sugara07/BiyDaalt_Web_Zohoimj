@@ -194,7 +194,9 @@
     editingId = order.foods.length ? null : order.id;
     save.hidden = !editingId;
     const link = document.createElement("a");
-    link.href = (compact ? "manage.html?id=" : "booking/manage.html?id=") + encodeURIComponent(order.id);
+    const lookupURL = new URL(compact ? "manage.html" : "booking/manage.html", document.baseURI);
+    lookupURL.searchParams.set("id", order.id);
+    link.href = lookupURL.href;
     link.textContent = "Энэ захиалгыг шалгах";
     result.replaceChildren("Демо захиалга хадгалагдлаа. Дугаар: #" + order.id + " · " + money(order.total) + ". ", link);
     try { cart.clear(); } catch { feedback.textContent = "Захиалга хадгалагдсан. Сагсыг цэвэрлэж чадсангүй."; }

@@ -48,3 +48,5 @@ Windows дээр Node.js 22 буюу шинэ хувилбар суулгаса�
 Render дээр Node Web Service үүсгэхэд зориулсан `render.yaml` бэлэн. Free plan, `HOST=0.0.0.0`, Render-ийн олгосон PORT, `npm start`, `/healthz` ашиглана. Үнэгүй сервер удаан хугацаанд хүсэлтгүй бол унтаж, дараагийн хүсэлтээр дахин асна. Автомат шинэчлэлтэд тухайн commit-ийн шалгалт тэнцсэн байх шаардлагатай.
 
 Нүүрийн буузны гол зургийг AI-аар вебт зориулан бүтээв. Хоолны картуудад төслийн өөрийн гэрэл зураг, санал асуулгад өмнөх SVG зургууд орсон. [GitHub Pages-ийн эх үүсвэр](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Render Web Service](https://render.com/docs/web-services) · [Render Free](https://render.com/docs/free)
+
+[Pages хувилбарын шалгалт ба хүлээлгэн өгөх заавар](docs/pages-review.md) · [Зургаан минутын танилцуулгын зохиомж](docs/pages-voiceover.md).
