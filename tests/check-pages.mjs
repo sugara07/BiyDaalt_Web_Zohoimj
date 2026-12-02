@@ -24,6 +24,42 @@ try {
     }
     console.log("PASS project homepage",width);
   }
+  if (process.env.LIVE_PAGES === "1") {
+    const folders = ["","booking","menu","services","visit"];
+    const {readdir} = await import("node:fs/promises");
+    let count = 0;
+    for (const width of [360,768,1280]) {
+      await page.setViewportSize({width,height:900});
+      for (const folder of folders) {
+        for (const name of await readdir(new URL("../"+folder+"/",import.meta.url))) {
+          if (!name.endsWith(".html")) continue;
+          const path = [folder,name].filter(Boolean).join("/");
+          const res = await page.goto(base+path,{waitUntil:"load"});
+          assert.equal(res.status(),200,path);
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            await Promise.all([...document.images].map(img => {img.loading="eager";return img.decode().catch(()=>{});}));
+          });
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1 &&
+            [...document.images].every(img => img.naturalWidth>0)),path+" at "+width);
+          count++;
+        }
+      }
+    }
+    assert.equal(count,93);
+    await page.goto(base,{waitUntil:"networkidle"});
+    const unit = await page.locator('.food-card[data-food-id="buuz"] .price').innerText();
+    await page.getByRole("button",{name:"Бууз нэмэх",exact:true}).first().click();
+    assert.ok((await page.locator("#cart-total").innerText()).includes(unit));
+    await page.getByRole("button",{name:"Бууз хасах",exact:true}).first().click();
+    console.log("PASS 31 public HTTPS pages at 360, 768 and 1280 px; actual listed price matches the cart");
+    for (const asset of ["media/buuz.mp4","media/huushuur.mp4","media/shimiin%20arhi.mp4","media/tagaanidee.mp4"]) {
+      const response=await fetch(base+asset,{headers:{Range:"bytes=0-7"}});
+      assert.equal(response.status,206,asset);
+      assert.equal((await response.arrayBuffer()).byteLength,8,asset);
+    }
+    console.log("PASS all four public MP4 byte-range requests");
+  }
   const catalog = JSON.parse(await readFile(new URL("../data/menu.json",import.meta.url)));
   catalog.items.find(item => item.id === "buuz").price = 10000;
   await page.route("**/data/menu.json", req => req.fulfill({json:catalog}));

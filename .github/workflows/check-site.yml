@@ -156,3 +156,45 @@ jobs:
             git push origin "$sha:refs/heads/gh-pages"
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
+
+  verify-live:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify the public GitHub Pages release over HTTPS
+        env:
+          SMOKE_BASE: https://sugara07.github.io/BiyDaalt_Web_Zohoimj/
+          LIVE_PAGES: "1"
+          EVIDENCE_DIR: ${{ runner.temp }}/public-screens
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/itm202-browser/node_modules/playwright
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/itm202-browser" --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          node scripts/build-pages.mjs --out "$RUNNER_TEMP/expected"
+          ok=false
+          for attempt in {1..45}; do
+            if curl -fsSL "${SMOKE_BASE}index.html?rev=$GITHUB_SHA" -o "$RUNNER_TEMP/live.html" && cmp -s "$RUNNER_TEMP/live.html" "$RUNNER_TEMP/expected/index.html"; then
+              ok=true
+              break
+            fi
+            sleep 5
+          done
+          test "$ok" = true
+          node tests/check-pages.mjs
+      - name: Save public viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-pages-screens
+          path: ${{ runner.temp }}/public-screens/
+          if-no-files-found: ignore
