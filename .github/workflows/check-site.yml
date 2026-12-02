@@ -1,7 +1,7 @@
 name: Verify both submissions and the Node.js site
 on:
   push:
-    branches: [main, "feature/itm202-six-team-pages", "integration/phase2-verification"]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -124,7 +124,7 @@ jobs:
 
   publish:
     needs: [check, windows-start]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/integration/phase2-verification'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     concurrency: publish-restaurant-pages
@@ -143,7 +143,7 @@ jobs:
             echo "Initial Pages branch will be created by the repository maintainer after these tests."
             exit 0
           fi
-          test "$(git ls-remote origin "refs/heads/integration/phase2-verification" | cut -f1)" = "$GITHUB_SHA" || exit 0
+          test "$(git ls-remote origin "refs/heads/main" | cut -f1)" = "$GITHUB_SHA" || exit 0
           node scripts/build-pages.mjs --out "$RUNNER_TEMP/restaurant-public"
           git fetch --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
           export GIT_INDEX_FILE="$RUNNER_TEMP/pages-index"

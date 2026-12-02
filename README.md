@@ -35,7 +35,7 @@ node server.js
 
 ## Хувилбар ба нотолгоо
 
-[Бие даалт 1 · статик](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f042) · [Нэгтгэлийн өмнөх main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/d51c536) · [Өмнөх Бие даалт 2](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/725bac27) · [Засварласан салбар](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/integration/phase2-verification) · [PR #10 ба тухайн хувилбарын шалгалтууд](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/pull/10/checks).
+[Бие даалт 1 · статик](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f042) · [Нэгтгэлийн өмнөх main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/d51c536) · [Өмнөх Бие даалт 2](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/725bac27) · [Бие даалт 2 · main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [PR #10 ба тухайн хувилбарын шалгалтууд](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/pull/10/checks).
 
 [Өөрчлөлтийн бүртгэл](docs/change-log.md) · [Тест ажиллуулах заавар ба бодит үр дүн](docs/test-checklist.md) · [16 онооны тулгалт](docs/assignment-review.md) · [Хамгаалалтын бэлтгэл](docs/defense-guide.md) · [Эх сурвалж ба туслах хэрэгсэл](docs/research-sources.md).
 
@@ -52,3 +52,7 @@ Render дээр Node Web Service үүсгэхэд зориулсан `render.yam
 Нүүрийн буузны гол зургийг AI-аар вебт зориулан бүтээв. Хоолны картуудад төслийн өөрийн гэрэл зураг, санал асуулгад өмнөх SVG зургууд орсон. [GitHub Pages-ийн эх үүсвэр](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Render Web Service](https://render.com/docs/web-services) · [Render Free](https://render.com/docs/free)
 
 [Pages хувилбарын шалгалт ба хүлээлгэн өгөх заавар](docs/pages-review.md) · [Зургаан минутын танилцуулгын зохиомж](docs/pages-voiceover.md).
+
+## Салбарын зохион байгуулалт
+
+`main` нь Бие даалт 2-ын нэгдсэн эх код. Зургаан `feature/` салбарын хариуцлага, өмнөх ажлын түүх болон хяналтын зааврыг [хариуцлагын хүснэгт](docs/team-responsibilities.md)-ээс үзнэ. Цаашдын Pages байршуулалтыг `main`-ийн амжилттай шалгалтын дараа хийнэ. `gh-pages` нь нийтлэлийн техникийн салбар, `submission/phase1-static` нь эхний шатны тусдаа хувилбар ба регресс тестийн эх. Гишүүдийн хувийн хяналт, хамгаалалт тусдаа.

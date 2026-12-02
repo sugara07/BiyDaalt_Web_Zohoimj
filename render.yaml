@@ -3,7 +3,7 @@ services:
     name: khukh-tenger-demo
     runtime: node
     plan: free
-    branch: integration/phase2-verification
+    branch: main
     buildCommand: node --check server.js
     startCommand: npm start
     healthCheckPath: /healthz
