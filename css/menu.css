@@ -72,3 +72,62 @@
 .legend span{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 
 @media (max-width:560px){.menu-cards .food-card{flex-basis:100%}.ing-list{columns:1}.menu-section{padding:40px 0}}
+
+/* Keep search controls together and bring the first dish into view. */
+.menu-catalog .menu-hero { padding-block: clamp(24px, 4vw, 48px); }
+.menu-catalog .menu-hero h1 { margin-bottom: 8px; }
+.menu-catalog .crumbs { margin-bottom: 12px; }
+.catalog-section { padding-block: clamp(20px, 3vw, 40px) 56px; }
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d9d2c3;
+}
+.catalog-filters label:first-child { flex: 1.618 1 16rem; }
+.catalog-filters label { flex: 1 1 10rem; }
+.catalog-filters button {
+  min-height: 47px;
+  padding-inline: 16px;
+  border: 1px solid #b4ab97;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--navy);
+  font: 600 .95rem var(--body);
+  cursor: pointer;
+}
+.catalog-filters button:hover { background: #ebe5d8; }
+.catalog-section #data-status { margin: 12px 0; color: var(--muted); font-size: .92rem; }
+.catalog-section #menu-items {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.catalog-section .menu-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 16px;
+  border: 1px solid #ddd6c6;
+  border-radius: 8px;
+  background: white;
+}
+.catalog-section .menu-item a { display: block; color: var(--navy); text-decoration: none; border-radius: 8px; }
+.catalog-section .menu-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.618;
+  object-fit: cover;
+  border-radius: 7px 7px 0 0;
+  margin: 0;
+}
+.catalog-section .menu-item h2 { margin: 14px 16px 4px; font: 700 1.35rem/1.25 var(--head); }
+.catalog-section .menu-item a:hover h2, .catalog-section .menu-item a:focus-visible h2 { text-decoration: underline; }
+.catalog-section .menu-item p { margin: 3px 16px; line-height: 1.5; }
+.catalog-section .menu-portion { display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: space-between; }
+.catalog-section .menu-portion strong { color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+@media (max-width: 550px) {
+  .catalog-filters { gap: 8px 12px; }
+  .catalog-filters label:first-child { flex-basis: 100%; }
+  .catalog-filters label { flex-basis: 8rem; }
+}

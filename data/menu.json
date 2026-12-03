@@ -8,7 +8,7 @@
       "serving": "5 ширхэг",
       "ingredients": "Үхрийн мах, хонины мах, гурил, сонгино",
       "allergens": "Улаан буудайн гурил",
-      "image": "../img/buuz.svg"
+      "image": "../media/buuz.png"
     },
     {
       "id": "khuushuur",
@@ -18,7 +18,7 @@
       "serving": "3 ширхэг",
       "ingredients": "Мах, гурил, сонгино, тос",
       "allergens": "Улаан буудайн гурил",
-      "image": "../img/khuushuur.svg"
+      "image": "../media/huushuur.png"
     },
     {
       "id": "tsuivan",
@@ -28,7 +28,7 @@
       "serving": "1 порц",
       "ingredients": "Мах, гурил, лууван, сонгино",
       "allergens": "Улаан буудайн гурил",
-      "image": "../img/tsuivan.svg"
+      "image": "../media/tsuivan.png"
     },
     {
       "id": "khorkhog",
@@ -38,7 +38,7 @@
       "serving": "2–3 хүн",
       "ingredients": "Хонины мах, төмс, лууван",
       "allergens": "Орцыг бодит газраас лавлах",
-      "image": "../img/khorkhog.svg"
+      "image": "../media/horhog.png"
     },
     {
       "id": "milk-tea",

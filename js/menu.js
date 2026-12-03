@@ -67,23 +67,30 @@ document.addEventListener("DOMContentLoaded", async function () {
           food.name.toLowerCase().includes(query);
       });
       status.dataset.state = rows.length ? "success" : "empty";
-      status.textContent = rows.length ? rows.length + " хоол олдлоо." : "Тохирох хоол олдсонгүй.";
-      if (!rows.length) { target.append(text("p", "Өөр нэр эсвэл төрөл сонгоно уу.")); return; }
+      if (!rows.length) {
+        status.textContent = data.items.length
+          ? "Тохирох хоол олдсонгүй. Өөр нэр эсвэл төрөл сонгоно уу."
+          : "Одоогоор цэсэнд хоол алга.";
+        return;
+      }
+      status.textContent = rows.length + " хоол олдлоо.";
       rows.forEach(function (food) {
         const card = document.createElement("article");
-        card.className = "project-tile";
+        card.className = "project-tile menu-item";
+        const details = document.createElement("a");
+        details.href = "dish.html?id=" + encodeURIComponent(food.id);
         if (food.image) {
           const img = document.createElement("img");
           img.src = food.image;
-          img.alt = food.name + "-ны жишиг зураг";
+          img.alt = "";
           img.loading = "lazy";
-          card.appendChild(img);
+          details.append(img);
         }
-        card.append(text("h3", food.name), text("p", food.serving),
-          text("strong", money(food.price)), text("p", food.ingredients));
-        const link = text("a", food.name + " · Дэлгэрэнгүй");
-        link.href = "dish.html?id=" + encodeURIComponent(food.id);
-        card.append(text("small", labels[food.type]), document.createElement("br"), link);
+        details.append(text("h2", food.name));
+        const portion = text("p", food.serving);
+        portion.className = "menu-portion";
+        portion.append(text("strong", money(food.price)));
+        card.append(details, portion, text("p", food.ingredients));
         target.appendChild(card);
       });
     }

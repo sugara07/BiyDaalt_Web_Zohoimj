@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../css/project-bridge.css"><link rel="stylesheet" href="../css/project.css"><script defer src="../js/cart.js"></script>
 <script defer src="../js/menu.js"></script><link rel="stylesheet" href="../css/site-shell.css">
 </head>
-<body data-page="index">
+<body class="menu-catalog" data-page="index">
 <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
 <header class="site-masthead">
     <div class="shell-width masthead-row">
@@ -40,11 +40,25 @@
     <div class="wrap">
       <ol class="crumbs" aria-label="Хуудасны зам"><li><a href="../index.html">Нүүр</a></li><li>Хоолны цэс</li></ol>
       <h1 id="page-title">Хоолны цэс</h1>
-      <p>Монгол гэрийн хоолны бүх төрлийг нэг дороос үзээрэй.</p>
+      <p>Дуртай хоолоо нэр, төрлөөр нь олж, орц, порц, жишиг үнийг хараарай.</p>
     </div>
   </section>
-<section class="section"><div class="wrap live-extra"><h2>Хоолоо сонгох</h2><p>Нэрээр хайх эсвэл төрлөөр шүүж хоолны үнэ, орц, порцыг үзээрэй.</p><div class="project-controls"><div><label for="menu-query">Хоолны нэр</label><input id="menu-query" type="search" placeholder="Бууз, цуйван…"></div><div><label for="menu-filter">Төрөл</label><select id="menu-filter"><option value="all">Бүгд</option><option value="main">Үндсэн хоол</option><option value="drink">Ундаа</option><option value="side">Хачир</option><option value="dessert">Амттан</option></select></div></div><p id="data-status" role="status">Ачаалж байна…</p><button type="button" class="project-action" id="clear-menu">Шүүлт арилгах</button>
-<div id="menu-items" class="project-grid"></div></div></section>
+  <section class="catalog-section wrap" aria-label="Хоол хайх, сонгох">
+    <div class="catalog-filters" role="search" aria-label="Цэснээс хайх">
+      <label for="menu-query">Хоолны нэр
+        <input id="menu-query" type="search" placeholder="Бууз, цуйван…">
+      </label>
+      <label for="menu-filter">Төрөл
+        <select id="menu-filter">
+          <option value="all">Бүгд</option><option value="main">Үндсэн хоол</option>
+          <option value="drink">Ундаа</option><option value="side">Хачир</option><option value="dessert">Амттан</option>
+        </select>
+      </label>
+      <button type="button" id="clear-menu">Шүүлт арилгах</button>
+    </div>
+    <p id="data-status" role="status">Цэс ачаалж байна…</p>
+    <div id="menu-items" class="project-grid"></div>
+  </section>
 <noscript>
   <section class="menu-section" aria-labelledby="catalog-title">
     <div class="wrap">

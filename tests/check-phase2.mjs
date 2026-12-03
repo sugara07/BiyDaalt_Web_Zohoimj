@@ -124,6 +124,7 @@ try {
         waitUntil: "load",
       });
       assert.equal(response.status(), 200);
+      if (path === "menu/index.html") await state("#data-status", "success");
       await page.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all(

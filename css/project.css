@@ -88,11 +88,26 @@
 #booking-form fieldset { min-width: 0; }
 #seat-options button:disabled { opacity: .48; cursor: default; }
 #seat-options button[aria-pressed=true] { border: 2px solid #a47724; background: #fff3ce; }
-#visit-spaces .project-tile { transition: transform .18s ease; }
+#visit-spaces .project-tile { animation-fill-mode: backwards; transition: transform .18s ease; }
 #visit-spaces .project-tile:hover { transform: translateY(-3px); }
 #booking-result a { display: inline-block; padding: 6px; }
 #cook-step { transition: background-color .2s; }
 #cook-step:focus-within { background-color: #fff1d0; }
 #term-list summary, .lab6-panel summary { cursor: pointer; padding: 8px 0; }
 #set-result, #catering-price { display: block; margin: 12px 0; font-weight: 650; }
-@media(prefers-reduced-motion:reduce) { #visit-spaces .project-tile, #cook-step { transition: none; transform: none; } }
+@media(prefers-reduced-motion:reduce) { #visit-spaces .project-tile:hover, #cook-step { transition: none; transform: none; } }
+
+.project-booking .booking-heading { padding-block: clamp(24px, 4vw, 48px) 20px; margin: 0; }
+.booking-heading > a { display: inline-flex; align-items: center; min-height: 44px; }
+.project-booking #book { align-items: flex-start; }
+.project-booking #book > .project-paper { width: 100%; }
+.project-booking #booking-foods { display: block; }
+.project-booking #booking-foods article { padding-block: 8px; }
+#seat-options button, .project-favorite { transition: background-color .18s, border-color .18s; }
+.project-favorite[aria-pressed=true] { background: #fff3ce; border-color: #a47724; }
+@media (min-width: 900px) {
+  .project-booking #book { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); }
+}
+@media (min-width: 769px) and (max-width: 899px) {
+  .project-booking #book { flex-direction: column; }
+}

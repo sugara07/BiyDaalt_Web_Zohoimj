@@ -165,6 +165,9 @@ async function checkFlows(page, base) {
   await waitForData(page, "#data-status", "success");
   await page.locator("#menu-query").fill("цуЙВан");
   assert.equal(await page.locator("#menu-items article").count(), 1);
+  await page.locator("#menu-query").fill("тохирохгүй хайлт");
+  await waitForData(page, "#data-status", "empty");
+  assert.match(await page.locator("#data-status").innerText(), /Өөр нэр эсвэл төрөл/);
   await open(page, base, "menu/compare.html");
   await waitForData(page, "#data-status", "success");
   await page.locator("#food-a").selectOption("buuz");
@@ -226,6 +229,7 @@ async function checkData(page, base) {
     await page.route(endpoint, (route) => route.fulfill({ json: empty }));
     await open(page, base, path);
     await waitForData(page, selector, "empty");
+    if (path === "menu/index.html") assert.match(await page.locator(selector).innerText(), /цэсэнд хоол алга/);
     await page.unroute(endpoint);
     await page.route(endpoint, (route) => route.fulfill({ status: 404, body: "Test data unavailable" }));
     await open(page, base, path);

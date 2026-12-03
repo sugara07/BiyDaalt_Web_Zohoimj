@@ -3,9 +3,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  STATIC_COMMIT: 616f0420d965fcf2ddaad435a8d95e016852e6c1
 
 jobs:
   check:
@@ -15,11 +19,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Select the immutable phase-one source
+        id: static
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=$(git ls-remote origin refs/tags/v1.0-static)
+          if [[ -n "$ref" ]]; then
+            echo "ref=refs/tags/v1.0-static" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=$STATIC_COMMIT" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
-          ref: submission/phase1-static
+          ref: ${{ steps.static.outputs.ref }}
           path: phase1-static
           persist-credentials: false
+      - name: Check phase-one tag provenance
+        run: test "$(git -C phase1-static rev-parse HEAD)" = "$STATIC_COMMIT"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -124,7 +141,7 @@ jobs:
 
   publish:
     needs: [check, windows-start]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     concurrency: publish-restaurant-pages
@@ -156,6 +173,16 @@ jobs:
             git push origin "$sha:refs/heads/gh-pages"
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
+      - name: Preserve the verified static assignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git ls-remote origin refs/tags/v1.0-static)" ]]; then
+            git fetch --depth=1 origin "$STATIC_COMMIT"
+            git push origin "$STATIC_COMMIT:refs/tags/v1.0-static"
+          fi
+          git fetch --no-tags origin refs/tags/v1.0-static
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$STATIC_COMMIT"
 
   verify-live:
     needs: publish
