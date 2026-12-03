@@ -6,6 +6,14 @@
 
 [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/) · [Бие даалт 1 — шалгасан статик эх](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f0420d965fcf2ddaad435a8d95e016852e6c1) · [31 хуудасны зураглал](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/sitemap.html)
 
+## Монгол хоолны соёл · гишүүний ажлын салбар
+
+**Таван хуудас** [cultureint.html](cultureint.html) · [cooking.html](cooking.html) · [recipe.html](recipe.html) · [media.html](media.html) · [terminology.html](terminology.html)
+
+**Нотлох код ба өгөгдөл** [js/culture.js](js/culture.js) · [css/culture-seasons.css](css/culture-seasons.css) · [data/culture.json](data/culture.json) · [media.html](media.html)
+
+[Гишүүний лабораторийн тайлбар](docs/team-responsibilities.md) · [Багшид өгөх нэгдсэн main хувилбар](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main)
+
 ## Зургаан гишүүний хариуцлага
 
 | Чиглэл | Ажлын салбар | Хариуцсан таван хуудас |
