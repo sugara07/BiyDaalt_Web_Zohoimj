@@ -6,6 +6,14 @@
 
 [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/) · [Бие даалт 1 — шалгасан статик эх](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f0420d965fcf2ddaad435a8d95e016852e6c1) · [31 хуудасны зураглал](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/sitemap.html)
 
+## Нүүр, мэдээлэл · гишүүний ажлын салбар
+
+**Таван хуудас** [index.html](index.html) · [about.html](about.html) · [news.html](news.html) · [contact.html](contact.html) · [sitemap.html](sitemap.html)
+
+**Нотлох код ба өгөгдөл** [js/lab5.js](js/lab5.js) · [js/lab6.js](js/lab6.js) · [js/home-news.js](js/home-news.js) · [css/lab4-animation.css](css/lab4-animation.css) · [css/lab5.css](css/lab5.css) · [css/lab6.css](css/lab6.css) · [data/news.json](data/news.json) · [fragments/news-notice.html](fragments/news-notice.html)
+
+[Гишүүний лабораторийн тайлбар](docs/team-responsibilities.md) · [Багшид өгөх нэгдсэн main хувилбар](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main)
+
 ## Зургаан гишүүний хариуцлага
 
 | Чиглэл | Ажлын салбар | Хариуцсан таван хуудас |
