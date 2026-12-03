@@ -1,5 +1,5 @@
 "use strict";
-// GitHub ажлын мэдээг JSON-оос уншиж хайна.
+// Сайтын шинэчлэлийг JSON-оос уншиж хайна.
 document.addEventListener("DOMContentLoaded", async function () {
   const status = document.getElementById("news-load-status");
   const filter = document.getElementById("news-filter");
