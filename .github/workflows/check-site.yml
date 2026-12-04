@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: verify-restaurant-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -19,20 +23,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Select the immutable phase-one source
-        id: static
-        shell: bash
-        run: |
-          set -euo pipefail
-          ref=$(git ls-remote origin refs/tags/v1.0-static)
-          if [[ -n "$ref" ]]; then
-            echo "ref=refs/tags/v1.0-static" >> "$GITHUB_OUTPUT"
-          else
-            echo "ref=$STATIC_COMMIT" >> "$GITHUB_OUTPUT"
-          fi
       - uses: actions/checkout@v4
         with:
-          ref: ${{ steps.static.outputs.ref }}
+          ref: refs/tags/v1.0-static
           path: phase1-static
           persist-credentials: false
       - name: Check phase-one tag provenance
@@ -145,23 +138,43 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     concurrency: publish-restaurant-pages
+    outputs:
+      mode: ${{ steps.source.outputs.mode }}
     permissions:
       contents: write
       pages: write
     steps:
       - uses: actions/checkout@v4
+      - name: Read the configured Pages source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" || exit 0
+          settings=$(gh api "repos/$GITHUB_REPOSITORY/pages")
+          mode=$(jq -r '.build_type' <<< "$settings")
+          case "$mode" in
+            legacy) jq -e '.source.branch == "gh-pages" and .source.path == "/"' <<< "$settings" > /dev/null ;;
+            workflow) ;;
+            *) echo "Unexpected Pages build type: $mode" >&2; exit 1 ;;
+          esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Build the tested public site
+        if: steps.source.outputs.mode != ''
+        run: node scripts/build-pages.mjs --out "$RUNNER_TEMP/restaurant-public"
+      - name: Upload the Pages artifact
+        if: steps.source.outputs.mode == 'workflow'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/restaurant-public
       - name: Publish verified changes to the existing Pages branch
+        if: steps.source.outputs.mode == 'legacy'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
-            echo "Initial Pages branch will be created by the repository maintainer after these tests."
-            exit 0
-          fi
-          test "$(git ls-remote origin "refs/heads/main" | cut -f1)" = "$GITHUB_SHA" || exit 0
-          node scripts/build-pages.mjs --out "$RUNNER_TEMP/restaurant-public"
           git fetch --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
           export GIT_INDEX_FILE="$RUNNER_TEMP/pages-index"
           git --work-tree="$RUNNER_TEMP/restaurant-public" add --all --force
@@ -173,19 +186,28 @@ jobs:
             git push origin "$sha:refs/heads/gh-pages"
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
-      - name: Preserve the verified static assignment
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ -z "$(git ls-remote origin refs/tags/v1.0-static)" ]]; then
-            git fetch --depth=1 origin "$STATIC_COMMIT"
-            git push origin "$STATIC_COMMIT:refs/tags/v1.0-static"
-          fi
-          git fetch --no-tags origin refs/tags/v1.0-static
-          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$STATIC_COMMIT"
+
+  deploy-pages:
+    needs: publish
+    if: needs.publish.outputs.mode == 'workflow'
+    runs-on: ubuntu-24.04
+    concurrency: deploy-restaurant-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
   verify-live:
-    needs: publish
+    needs: [publish, deploy-pages]
+    if: >-
+      always() && !cancelled() && needs.publish.result == 'success' &&
+      (needs.publish.outputs.mode == 'legacy' || needs.deploy-pages.result == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

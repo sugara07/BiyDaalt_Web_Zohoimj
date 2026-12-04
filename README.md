@@ -4,7 +4,7 @@
 
 Зочин хоолны орц, порц, үнийг харьцуулж, сагсаа бүрдүүлэн, ирэх цаг болон танхимаа сонгож демо захиалга үүсгэнэ. Багшид үзүүлэх нэгдсэн эх нь `main`.
 
-[Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/) · [Бие даалт 1 — шалгасан статик эх](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f0420d965fcf2ddaad435a8d95e016852e6c1) · [31 хуудасны зураглал](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/sitemap.html)
+[Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/) · [Бие даалт 1 — шалгасан статик эх](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/v1.0-static) · [31 хуудасны зураглал](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/sitemap.html)
 
 ## Зургаан гишүүний хариуцлага
 
