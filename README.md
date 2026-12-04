@@ -1,48 +1,13 @@
-# Хөх тэнгэр — Монгол уламжлалт хоолны рестораны веб сайт
+# Хөх тэнгэр · Хоолны цэс
 
-**F.ITM202 Веб хөгжүүлэлт · Team 4 · Бие даалт 2**
+[Нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
 
-Зочин хоолны орц, порц, үнийг харьцуулж, сагсаа бүрдүүлэн, ирэх цаг болон танхимаа сонгож демо захиалга үүсгэнэ. Багшид үзүүлэх нэгдсэн эх нь `main`.
+**Хариуцсан таван хуудас** [menu/index.html](menu/index.html), [menu/dish.html](menu/dish.html), [menu/compare.html](menu/compare.html), [menu/ingredients.html](menu/ingredients.html), [menu/sets.html](menu/sets.html)
 
-[Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/) · [Бие даалт 1 — шалгасан статик эх](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/616f0420d965fcf2ddaad435a8d95e016852e6c1) · [31 хуудасны зураглал](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/sitemap.html)
+**Хариуцах код ба өгөгдөл** [css/menu.css](css/menu.css), [js/menu.js](js/menu.js), [data/menu.json](data/menu.json)
 
-## Хоолны цэс · гишүүний ажлын салбар
+Цэсийн JSON каталогийг энэ хэсэг хариуцна. Нүүр, төлбөрийн тооцоо ба сагс мөн энэ каталогоос үнэ уншдаг.
 
-**Таван хуудас** [menu/index.html](menu/index.html) · [menu/dish.html](menu/dish.html) · [menu/compare.html](menu/compare.html) · [menu/ingredients.html](menu/ingredients.html) · [menu/sets.html](menu/sets.html)
+**Git түүх** [PR #5](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/pull/5) дахь [afd7b2d](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/commit/afd7b2d94f5d94d464ce5ae58147aeea44d9741c) нь цэсийн таван хуудасны эх. Каталог ба сагсны уялдаа нь багийн дараагийн нэгтгэл.
 
-**Нотлох код ба өгөгдөл** [css/menu.css](css/menu.css) · [js/menu.js](js/menu.js) · [js/cart.js](js/cart.js) · [data/menu.json](data/menu.json) · [css/project.css](css/project.css)
-
-[Гишүүний лабораторийн тайлбар](docs/team-responsibilities.md) · [Багшид өгөх нэгдсэн main хувилбар](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main)
-
-## Зургаан гишүүний хариуцлага
-
-| Чиглэл | Ажлын салбар | Хариуцсан таван хуудас |
-| --- | --- | --- |
-| Нүүр, мэдээлэл | [feature/home-sugara](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/feature/home-sugara) | Нүүр, танилцуулга, мэдээний самбар, холбоо барих маягт, сайтын зураглал. |
-| Үйлчилгээ | [feature/services-amraa](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/feature/services-amraa) | Үйлчилгээний жагсаалт, хүргэлтийн бүс, кетерингийн төсөв, купон, одны үнэлгээ. |
-| Захиалга | [feature/booking-javkhlantugs](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/feature/booking-javkhlantugs) | Захиалгын маягт ба сагс, суудал сонголт, бүлгийн төсөв, дугаарын хайлт, дэлгэгддэг FAQ. |
-| Хоолны цэс | [feature/menu-davkhar](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/feature/menu-davkhar) | Шүүлттэй каталог, нэг хоолны тайлбар, хоёр хоолны хүснэгт, орцын лавлах, багцын тооцоо. |
-| Зочлох | [feature/visit-javhaa](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/feature/visit-javhaa) | Зочлох заавар, долоо хоногийн хүснэгт, танхимын карт, хүртээмжийн сонголт, төлөвлөгч. |
-| Монгол хоолны соёл | [feature/culture-sarka](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/feature/culture-sarka) | Соёлын танилцуулга, хоол хийх дараалал, жорын тооцоо, медиа тоглуулагч, нэр томьёоны толь. |
-
-[Хуудасны зам, Lab 1–6, эх commit ба нотлох код](docs/team-responsibilities.md). Нэмэлт дэлгэрэнгүй жор соёлын хэсэгт багтана. Нэр, кодын албан бүртгэлийг багшид өгөх хувийн багцад хөтөлнө.
-
-## Бие даалт 2-ын гол боломж
-
-Хоолны үнэ ба сагс нэг JSON каталог ашиглана. Зочлох төлөвлөгч болон захиалгын маягт цагийн хуваарь, суудлын багтаамжаа хамт шалгана. Гишүүн бүр өөрийн хэсэгт JavaScript үйлдэл, дөрвөн төлөвтэй өгөгдөл ачаалалт, CSS хөдөлгөөн хэрэгжүүлсэн.
-
-## Технологи
-
-HTML5, CSS3, Flexbox, Vanilla JavaScript, Fetch, JSON, localStorage болон Node.js. Фонт, зураг, дөрвөн видео, аудио багцад бий.
-
-## Ажиллуулах
-
-Node.js 22 буюу түүнээс шинэ хувилбар суулгана. Windows-д ZIP-ээ задлаад **Start.bat**-ийг хоёр дарна. Бусад орчинд төслийн үндсэн хавтсанд дараах командыг ажиллуулаад [локал веб](http://127.0.0.1:8000/)-ийг нээнэ.
-
-```sh
-node server.js
-```
-
-Демо захиалга тухайн браузерт хадгалагдана. Жишээ нэр, утас хэрэглэнэ. GitHub Pages дээр цэс, маягт, сагс болон JSON GET ажиллана. Lab 6-ын POST хүсэлтийг локал Node.js сервер шалгаж, `saved:false` гэж хариулна. Бодит захиалга, төлбөр, серверийн байнгын хадгалалт хэрэгжүүлээгүй.
-
-[Эх сурвалж ба AI туслалцаа](docs/research-sources.md) · [Өөрчлөлтийн бүртгэл](docs/change-log.md) · [Туршилтын үр дүн](docs/test-checklist.md) · [Хоёр минутын хамгаалалт](docs/defense-guide.md)
+Энэ README нь одоогийн ажлын хүрээг заана. Хувийн оролцоог эх commit, лабораторийн хувилбар, өөрийн тайлбараар батална. [Нийтлэг код ба хамгаалалтын зааг](docs/team-responsibilities.md) · [Туршилт](docs/test-checklist.md).
