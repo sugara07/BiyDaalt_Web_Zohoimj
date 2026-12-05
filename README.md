@@ -1,8 +1,10 @@
 # Хөх тэнгэр · Захиалга
 
-[Нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
+[Бие даалт 2 · нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
 
 **Хариуцсан таван хуудас** [booking/index.html](booking/index.html), [booking/seating.html](booking/seating.html), [booking/group.html](booking/group.html), [booking/manage.html](booking/manage.html), [booking/faq.html](booking/faq.html)
+
+**Бие даалт 1 · статик эх** [index.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/booking/index.html) · [seating.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/booking/seating.html) · [group.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/booking/group.html) · [manage.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/booking/manage.html) · [faq.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/booking/faq.html)
 
 **Хариуцах код ба өгөгдөл** [js/booking.js](js/booking.js), [data/booking.json](data/booking.json)
 
