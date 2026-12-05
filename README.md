@@ -1,8 +1,10 @@
 # Хөх тэнгэр · Хоолны цэс
 
-[Нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
+[Бие даалт 2 · нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
 
 **Хариуцсан таван хуудас** [menu/index.html](menu/index.html), [menu/dish.html](menu/dish.html), [menu/compare.html](menu/compare.html), [menu/ingredients.html](menu/ingredients.html), [menu/sets.html](menu/sets.html)
+
+**Бие даалт 1 · статик эх** [index.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/menu/index.html) · [dish.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/menu/dish.html) · [compare.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/menu/compare.html) · [ingredients.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/menu/ingredients.html) · [sets.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/menu/sets.html)
 
 **Хариуцах код ба өгөгдөл** [css/menu.css](css/menu.css), [js/menu.js](js/menu.js), [data/menu.json](data/menu.json)
 
