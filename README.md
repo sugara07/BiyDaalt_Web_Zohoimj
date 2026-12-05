@@ -1,8 +1,10 @@
 # Хөх тэнгэр · Монгол хоолны соёл
 
-[Нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
+[Бие даалт 2 · нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
 
 **Хариуцсан таван хуудас** [cultureint.html](cultureint.html), [cooking.html](cooking.html), [recipe.html](recipe.html), [media.html](media.html), [terminology.html](terminology.html)
+
+**Бие даалт 1 · статик эх** [cultureint.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/cultureint.html) · [cooking.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/cooking.html) · [recipe.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/recipe.html) · [media.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/media.html) · [terminology.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/terminology.html)
 
 **Хариуцах код ба өгөгдөл** [js/culture.js](js/culture.js), [css/culture-seasons.css](css/culture-seasons.css), [data/culture.json](data/culture.json)
 
