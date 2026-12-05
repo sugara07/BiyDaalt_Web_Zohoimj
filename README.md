@@ -1,8 +1,10 @@
 # Хөх тэнгэр · Зочлох
 
-[Нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
+[Бие даалт 2 · нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
 
 **Хариуцсан таван хуудас** [visit/index.html](visit/index.html), [visit/hours.html](visit/hours.html), [visit/spaces.html](visit/spaces.html), [visit/access.html](visit/access.html), [visit/planner.html](visit/planner.html)
+
+**Бие даалт 1 · статик эх** [index.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/visit/index.html) · [hours.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/visit/hours.html) · [spaces.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/visit/spaces.html) · [access.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/visit/access.html) · [planner.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/visit/planner.html)
 
 **Хариуцах код ба өгөгдөл** [js/visit.js](js/visit.js), [data/visit.json](data/visit.json)
 
