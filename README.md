@@ -1,8 +1,10 @@
 # Хөх тэнгэр · Нүүр, мэдээлэл
 
-[Нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
+[Бие даалт 2 · нэгдсэн main](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/tree/main) · [Онлайн веб](https://sugara07.github.io/BiyDaalt_Web_Zohoimj/)
 
 **Хариуцсан таван хуудас** [index.html](index.html), [about.html](about.html), [news.html](news.html), [contact.html](contact.html), [sitemap.html](sitemap.html)
+
+**Бие даалт 1 · статик эх** [index.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/index.html) · [about.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/about.html) · [news.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/news.html) · [contact.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/contact.html) · [sitemap.html](https://github.com/sugara07/BiyDaalt_Web_Zohoimj/blob/v1.0-static/sitemap.html)
 
 **Хариуцах код ба өгөгдөл** [js/lab5.js](js/lab5.js), [js/lab6.js](js/lab6.js), [js/home-news.js](js/home-news.js), [css/lab03-news.css](css/lab03-news.css), [css/lab4-animation.css](css/lab4-animation.css), [css/lab5.css](css/lab5.css), [css/lab6.css](css/lab6.css), [data/home-news.json](data/home-news.json), [data/news.json](data/news.json), [data/empty-news.json](data/empty-news.json), [fragments/news-notice.html](fragments/news-notice.html)
 
