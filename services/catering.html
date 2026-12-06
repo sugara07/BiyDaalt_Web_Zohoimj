@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/services.css">
   <script src="../js/services.js" defer></script>
 <link rel="stylesheet" href="../css/project-bridge.css"><link rel="stylesheet" href="../css/site-shell.css">
+<script defer src="../js/site-nav.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
@@ -46,42 +47,19 @@
         <li><a href="index.html">Үйлчилгээ</a></li>
         <li aria-current="page">Арга хэмжээ</li>
       </ol>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> АРГА ХЭМЖЭЭНИЙ ХООЛ</p>
-      <h1 id="hero-title">Таны баяр, <em>бидний хоол.</em></h1>
-      <p class="lead">Төрсөн өдөр, хурим, сургалт, корпорацийн уулзалт — 10–500 зочны арга хэмжээнд зориулсан хоолны багцыг таны хүсэлтээр бэлтгэнэ.</p>
-      <ul class="hero-points">
-        <li>Урьдчилан амталгаа</li>
-        <li>Буфет эсвэл ширээний үйлчилгээ</li>
-        <li>3–7 хоногийн өмнө захиална</li>
-      </ul>
+      <h1 id="hero-title">Арга хэмжээний хоол</h1>
+      <p class="lead">Зочдын тоо, үйлчилгээний төрлөөр хоолны төсвөө тооцоорой.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="form-title">
     <div class="wrap split">
       <div class="panel form-panel">
-        <p class="section-kicker">ХҮСЭЛТИЙН МАЯГТ</p>
-        <h2 id="form-title">Арга хэмжээний хоол захиалах</h2>
+        <h2 id="form-title">Зочдын тоо ба төсөв</h2>
         <p class="panel-intro">Доорх мэдээллийг бөглөсний дараа таны оруулсан мэдээллийн тойм дэлгэц дээр харагдана.</p>
         <div class="demo-alert" role="note"><strong>Демо хувилбар.</strong> Энэ маягт мэдээллийг серверт илгээхгүй, хадгалахгүй. Хүсэлт бодитоор бүртгэгдэхгүй.</div>
 
         <form id="catering-form">
-          <fieldset>
-            <legend>Холбоо барих</legend>
-            <label>Нэр
-              <input type="text" name="name" autocomplete="name" minlength="2" maxlength="70" placeholder="Овог, нэр" required>
-            </label>
-            <label>Утас
-              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) \-]{6,20}" title="Утасны дугаарыг 6–20 тэмдэгтээр оруулна уу" placeholder="+976 99xxxxxx" required>
-            </label>
-            <label>И-мэйл
-              <input type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
-            </label>
-            <label>Байгууллага <span class="optional">(заавал биш)</span>
-              <input type="text" name="company" autocomplete="organization" maxlength="80" placeholder="Компани, сургууль...">
-            </label>
-          </fieldset>
-
           <fieldset>
             <legend>Арга хэмжээний мэдээлэл</legend>
             <label>Арга хэмжээний төрөл
@@ -142,6 +120,23 @@
           </fieldset>
 
           <output id="catering-price" aria-live="polite"></output>
+          <fieldset>
+            <legend>Холбоо барих</legend>
+            <label>Нэр
+              <input type="text" name="name" autocomplete="name" minlength="2" maxlength="70" placeholder="Овог, нэр" required>
+            </label>
+            <label>Утас
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) \-]{6,20}" title="Утасны дугаарыг 6–20 тэмдэгтээр оруулна уу" placeholder="+976 99xxxxxx" required>
+            </label>
+            <label>И-мэйл
+              <input type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+            </label>
+            <label>Байгууллага <span class="optional">(заавал биш)</span>
+              <input type="text" name="company" autocomplete="organization" maxlength="80" placeholder="Компани, сургууль...">
+            </label>
+          </fieldset>
+
+
           <button class="btn btn-outline" type="reset">Дахин эхлүүлэх</button>
           <button class="btn submit-btn" type="submit" disabled>Хүсэлтээ шалгах <span aria-hidden="true">→</span></button>
           <p class="form-hint">Товч нь хүсэлтийг илгээхгүй, зөвхөн дэлгэц дээр харуулна.</p>
