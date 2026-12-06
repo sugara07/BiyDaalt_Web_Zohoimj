@@ -38,6 +38,14 @@
       background: #e2e8f0;
     }
 
+    #all:focus-visible~.recipe-categories label[for="all"],
+    #guril-checked:focus-visible~.recipe-categories label[for="guril-checked"],
+    #makhan-checked:focus-visible~.recipe-categories label[for="makhan-checked"],
+    #shol-checked:focus-visible~.recipe-categories label[for="shol-checked"] {
+      outline: 3px solid #125ca1;
+      outline-offset: 3px;
+    }
+
     #all:checked~.recipe-categories label[for="all"],
     #guril-checked:checked~.recipe-categories label[for="guril-checked"],
     #makhan-checked:checked~.recipe-categories label[for="makhan-checked"],
@@ -176,6 +184,7 @@
     .filter-radio:focus-visible ~ .recipe-categories, .recipe-checkbox:focus-visible + label { outline: 2px solid #234c77; }
   </style>
 <link rel="stylesheet" href="css/project-bridge.css"><link rel="stylesheet" href="css/project.css"><script defer src="js/culture.js"></script><link rel="stylesheet" href="css/site-shell.css">
+<script defer src="js/site-nav.js"></script>
 </head>
 
 <body data-page="recipes">
@@ -216,8 +225,10 @@
     </section>
 
     <section class="section">
-      <div class="wrap">
-        <label>Жор хайх<input id="recipe-search" type="search"></label><p id="recipe-matches" role="status"></p>
+      <div class="wrap recipe-layout">
+        <div class="recipe-browser">
+        <div class="recipe-find"><label>Жор хайх<input id="recipe-search" type="search" placeholder="Жорын нэр"></label><p id="recipe-matches" role="status"></p><a href="#recipe-portions">Орц тооцоолох ↓</a></div>
+
         <input type="radio" id="all" name="recipe-filter" checked class="filter-radio">
         <input type="radio" id="guril-checked" name="recipe-filter" class="filter-radio">
         <input type="radio" id="makhan-checked" name="recipe-filter" class="filter-radio">
@@ -385,9 +396,11 @@
           </article>
 
         </div>
+        </div>
+        <section class="portion-panel" id="recipe-portions"><h2>Орцын тооцоолуур</h2><p id="recipe-help">Жороо сонгоод 1–30 хүний тоо оруулна уу. Орцын хэмжээ сонголт бүрээр шинэчлэгдэнэ.</p><form id="recipe-form" class="project-form"><label for="recipe-kind">Жор</label><select id="recipe-kind"></select><label for="recipe-people">Хүний тоо</label><input id="recipe-people" type="number" min="1" max="30" step="1" value="4" aria-describedby="recipe-help" required><button class="project-action" type="submit" disabled>Орц тооцоолох</button></form><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><div id="recipe-result" role="status" class="project-result"></div></section>
       </div>
     </section>
-  <section class="section"><div class="wrap live-extra"><h2>Хүнээс хамаарсан жорын тооцоо</h2><p id="recipe-help">Жороо сонгоод 1–30 хүний тоо оруулна уу. Орцын хэмжээ сонголт бүрээр шинэчлэгдэнэ.</p><form id="recipe-form" class="project-form"><label for="recipe-kind">Жор</label><select id="recipe-kind"></select><label for="recipe-people">Хүний тоо</label><input id="recipe-people" type="number" min="1" max="30" step="1" value="4" aria-describedby="recipe-help" required><button class="project-action" type="submit" disabled>Орц тооцоолох</button></form><p id="data-status" role="status">JSON мэдээлэл ачаалж байна…</p><div id="recipe-result" role="status" class="project-result"></div></div></section></main>
+  </main>
 
   <footer class="site-end">
     <div class="shell-width end-row">
