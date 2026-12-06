@@ -7,6 +7,7 @@
 <script defer src="../js/reservation.js"></script><script defer src="../js/cart.js"></script>
 <script defer src="../js/booking.js"></script><script defer src="../js/app.js"></script>
 <link rel="stylesheet" href="../css/site-shell.css">
+<script defer src="../js/site-nav.js"></script>
 </head>
 <body class="project-page project-booking" data-page="index">
 <a class="skip-link" href="#main">Үндсэн агуулга руу</a>
@@ -38,16 +39,9 @@
     <p>Ирэх өдөр, цаг, зочдын тоогоо сонгоорой. Демо захиалгаа энэ браузерт дугаараар нь шалгаж болно.</p>
     <a href="manage.html">Өмнөх захиалгаа шалгах</a>
   </section>
-<section class="project-split" id="book">
+<section id="book">
+  <form id="booking-form" class="booking-layout">
   <div class="project-paper"><h2>Захиалгын мэдээлэл</h2><p>Сургалтын демод жишээ нэр, утас ашиглаарай.</p>
-  <form id="booking-form">
-              <fieldset>
-                <legend>Таны мэдээлэл</legend>
-                <label>Нэр <input type="text" name="name" autocomplete="name" minlength="2" maxlength="70"
-                    placeholder="Нэрээ оруулна уу" required></label>
-                <label>Утас <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) \-]{6,20}"
-                    title="Утасны дугаарыг 6–20 тэмдэгтээр оруулна уу" placeholder="+976 99xxxxxx" required></label>
-              </fieldset>
               <fieldset>
                 <legend>Хэзээ, хаана суух вэ?</legend>
                 <p id="reservation-status" class="form-hint" role="status" data-state="loading">Ажиллах цаг, танхим ачаалж байна…</p>
@@ -68,12 +62,20 @@
                 <label class="full">Нэмэлт хүсэлт <textarea name="note" rows="3" maxlength="300"
                     placeholder="Хүсэлт байвал энд бичнэ үү"></textarea></label>
               </fieldset>
-              <a href="#menu">Сагс, хүргэлт, купоноо шалгах</a>
-              <button class="btn submit-btn" type="submit" disabled>Демо захиалга үүсгэх</button>
-              <noscript><p class="form-hint">Демо захиалга ашиглахын тулд JavaScript-ийг идэвхжүүлнэ үү.</p></noscript>
-            </form><p id="booking-result" role="status" hidden></p></div>
+              <fieldset>
+                <legend>Таны мэдээлэл</legend>
+                <label>Нэр <input type="text" name="name" autocomplete="name" minlength="2" maxlength="70"
+                    placeholder="Нэрээ оруулна уу" required></label>
+                <label>Утас <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) \-]{6,20}"
+                    title="Утасны дугаарыг 6–20 тэмдэгтээр оруулна уу" placeholder="+976 99xxxxxx" required></label>
+              </fieldset>
+  </div>
   <div class="project-paper" id="menu"><h2>Хоол урьдчилан сонгох</h2><div id="booking-foods"></div>
     <p id="order-preview" role="status"></p></div>
+  <div class="booking-confirm"><button class="btn submit-btn" type="submit" disabled>Демо захиалга үүсгэх</button>
+              <noscript><p class="form-hint">Демо захиалга ашиглахын тулд JavaScript-ийг идэвхжүүлнэ үү.</p></noscript>
+    <p id="booking-result" role="status" hidden></p></div>
+  </form>
 </section>
 <section class="project-split booking-help" aria-label="Захиалгын тусламж">
   <article class="project-paper">

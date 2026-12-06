@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/project-bridge.css">  <link rel="stylesheet" href="css/lab5.css">
   <script defer src="js/lab5.js"></script>
 <link rel="stylesheet" href="css/site-shell.css">
+<script defer src="js/site-nav.js"></script>
 </head>
 
 <body class="restaurant-home">
@@ -78,7 +79,7 @@
               <figcaption><span>Бууз</span><span class="price">9,500₮</span></figcaption>
             </figure>
             <p>Үхрийн мах, сонгинотой. 5 ширхэг.</p>
-            <a href="#book" aria-label="Бууз сонгоод ширээ захиалах">Захиалга хэсэг рүү <span
+            <a href="#book" aria-label="Бууз сонгоод ширээ захиалах">Ширээ захиалах <span
                 aria-hidden="true">→</span></a>
           </article>
           <article class="food-card" data-food-id="khuushuur">
@@ -87,7 +88,7 @@
               <figcaption><span>Хуушуур</span><span class="price">10,500₮</span></figcaption>
             </figure>
             <p>Шүүслэг, шарсан. 3 ширхэг.</p>
-            <a href="#book" aria-label="Хуушуур сонгоод ширээ захиалах">Захиалга хэсэг рүү <span
+            <a href="#book" aria-label="Хуушуур сонгоод ширээ захиалах">Ширээ захиалах <span
                 aria-hidden="true">→</span></a>
           </article>
           <article class="food-card" data-food-id="tsuivan">
@@ -96,7 +97,7 @@
               <figcaption><span>Цуйван</span><span class="price">14,000₮</span></figcaption>
             </figure>
             <p>Гар сунгасан гурил, ногоотой.</p>
-            <a href="#book" aria-label="Цуйван сонгоод ширээ захиалах">Захиалга хэсэг рүү <span
+            <a href="#book" aria-label="Цуйван сонгоод ширээ захиалах">Ширээ захиалах <span
                 aria-hidden="true">→</span></a>
           </article>
           <article class="food-card" data-food-id="khorkhog">
@@ -105,7 +106,7 @@
               <figcaption><span>Хорхог</span><span class="price">38,000₮</span></figcaption>
             </figure>
             <p>Хонины мах, халуун чулуугаар. 2–3 хүнд.</p>
-            <a href="#book" aria-label="Хорхог сонгоод ширээ захиалах">Захиалга хэсэг рүү <span
+            <a href="#book" aria-label="Хорхог сонгоод ширээ захиалах">Ширээ захиалах <span
                 aria-hidden="true">→</span></a>
           </article>
         </div>
@@ -284,13 +285,6 @@
           <div class="booking-card">
             <form id="booking-form">
               <fieldset>
-                <legend>Таны мэдээлэл</legend>
-                <label>Нэр <input type="text" name="name" autocomplete="name" minlength="2" maxlength="70"
-                    placeholder="Нэрээ оруулна уу" required></label>
-                <label>Утас <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) \-]{6,20}"
-                    title="Утасны дугаарыг 6–20 тэмдэгтээр оруулна уу" placeholder="+976 99xxxxxx" required></label>
-              </fieldset>
-              <fieldset>
                 <legend>Захиалгын мэдээлэл</legend>
                 <p id="reservation-status" class="form-hint" role="status" data-state="loading">Ажиллах цаг, танхим ачаалж байна…</p>
                 <label>Огноо <input id="booking-date" type="date" name="date" required></label>
@@ -311,6 +305,13 @@
                 <label class="full checkbox-label"><input type="checkbox" name="bday"> Төрсөн өдрийн тэмдэглэгээ</label>
                 <label class="full">Нэмэлт хүсэлт <textarea name="note" rows="3" maxlength="300"
                     placeholder="Хүсэлт байвал энд бичнэ үү"></textarea></label>
+              </fieldset>
+              <fieldset>
+                <legend>Таны мэдээлэл</legend>
+                <label>Нэр <input type="text" name="name" autocomplete="name" minlength="2" maxlength="70"
+                    placeholder="Нэрээ оруулна уу" required></label>
+                <label>Утас <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) \-]{6,20}"
+                    title="Утасны дугаарыг 6–20 тэмдэгтээр оруулна уу" placeholder="+976 99xxxxxx" required></label>
               </fieldset>
               <a href="#menu">Сагс, хүргэлт, купоноо шалгах</a>
               <button class="btn submit-btn" type="submit" disabled>Демо захиалга үүсгэх</button>
