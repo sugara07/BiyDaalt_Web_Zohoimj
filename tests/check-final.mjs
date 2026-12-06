@@ -53,6 +53,20 @@ for (const [member, pages] of [...memberPages, ["recipedelge.html"]].entries()) 
         const response = await go(page, path);
         assert.equal(response.status(), 200, path);
         await page.waitForLoadState("load");
+        const menu = page.getByRole("button", { name: "Цэс", exact: true });
+        const section = page.getByRole("button", { name: "Дэд цэс", exact: true });
+        if (width <= 850) {
+          assert.equal(await menu.getAttribute("aria-expanded"), "false");
+          await menu.focus();
+          await menu.press("Enter");
+          assert.equal(await menu.getAttribute("aria-expanded"), "true");
+        } else {
+          assert.equal(await menu.count(), 0);
+        }
+        assert.equal(await section.getAttribute("aria-expanded"), "false");
+        await section.focus();
+        await section.press("Space");
+        assert.equal(await section.getAttribute("aria-expanded"), "true");
         const problems = await page.evaluate(async (sections) => {
           await document.fonts.ready;
           const issues = [];
@@ -93,6 +107,14 @@ for (const [member, pages] of [...memberPages, ["recipedelge.html"]].entries()) 
           return issues;
         }, primaryPaths);
         assert.deepEqual(problems, [], path + " at " + width + "px: " + problems.join(", "));
+        await page.keyboard.press("Escape");
+        assert.equal(await section.getAttribute("aria-expanded"), "false");
+        assert.equal(await section.evaluate(el => el === document.activeElement), true);
+        if (width <= 850) {
+          await page.keyboard.press("Escape");
+          assert.equal(await menu.getAttribute("aria-expanded"), "false");
+          assert.equal(await menu.evaluate(el => el === document.activeElement), true);
+        }
       }
     }
   }));

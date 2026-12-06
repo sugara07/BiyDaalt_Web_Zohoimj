@@ -168,7 +168,11 @@
       catch { feedback.textContent = "Сагсны сонголтыг хадгалж чадсангүй."; }
     });
   }
-  form.addEventListener("input", () => { submitted = false; render(); });
+  form.addEventListener("input", event => {
+    submitted = false;
+    // Cart controls save their own values and then trigger cartchange.
+    if (!panel.contains(event.target)) render();
+  });
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (submitted || !form.reportValidity()) return;

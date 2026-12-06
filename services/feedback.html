@@ -12,6 +12,7 @@
   <script src="../js/services.js" defer></script>
 <link rel="stylesheet" href="../css/project-bridge.css"><script defer src="../js/services-data.js"></script>
 <link rel="stylesheet" href="../css/site-shell.css">
+<script defer src="../js/site-nav.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
@@ -47,24 +48,15 @@
         <li><a href="index.html">Үйлчилгээ</a></li>
         <li aria-current="page">Санал хүсэлт</li>
       </ol>
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> САНАЛ ХҮСЭЛТ</p>
-      <h1 id="hero-title">Таны үнэлгээ <em>бидэнд чухал.</em></h1>
-      <p class="lead">Хоол, хүргэлт, үйлчилгээний талаар сэтгэгдлээ хуваалцаарай. Магтаал, санал, гомдлыг адил анхааралтай хүлээн авч, ажлын 24 цагийн дотор хариу өгнө.</p>
-      <ul class="hero-points">
-        <li>1–5 одны үнэлгээ</li>
-        <li>24 цагийн дотор хариу</li>
-        <li>Мэдээлэл нууцлагдана</li>
-      </ul>
+      <h1 id="hero-title">Үйлчилгээний үнэлгээ</h1>
+      <p class="lead">Хоол, хүргэлт, үйлчилгээг одоор үнэлж сэтгэгдлээ бичээрэй.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="form-title">
     <div class="wrap split">
       <div class="panel form-panel">
-        <p class="section-kicker">ҮНЭЛГЭЭ БА САНАЛ</p>
-        <h2 id="form-title">Санал хүсэлт илгээх</h2>
-        <p class="panel-intro">Одны үнэлгээгээ сонгоод, сэтгэгдлээ товч бичнэ үү. Дараах товч нь мэдээллийн тоймыг дэлгэц дээр харуулна.</p>
-        <div class="demo-alert" role="note"><strong>Демо хувилбар.</strong> Мэдээлэл серверт илгээгдэхгүй, хадгалагдахгүй. Энэ маягтаар бодит гомдол бүртгэгдэхгүй.</div>
+        <h2 id="form-title">Санал хүсэлтээ бичих</h2>
 
         <form id="feedback-form">
           <fieldset class="rating-fieldset">
@@ -150,6 +142,7 @@
             <label class="full consent"><input type="checkbox" name="consent" required> Мэдээлэл зөв гэдгээ баталж, энэ нь демо маягт гэдгийг ойлгосон.</label>
           </fieldset>
 
+          <div class="demo-alert" role="note"><strong>Демо хувилбар.</strong> Мэдээлэл серверт илгээгдэхгүй, хадгалагдахгүй. Энэ маягтаар бодит гомдол бүртгэгдэхгүй.</div>
           <button class="btn submit-btn" type="submit" disabled>Үнэлгээгээ шалгах <span aria-hidden="true">→</span></button>
           <p class="form-hint">Товч нь мэдээлэл илгээхгүй, зөвхөн дэлгэц дээр харуулна.</p>
         </form>
@@ -157,24 +150,7 @@
         <div id="feedback-result" class="form-result" role="status" aria-live="polite" hidden></div>
       </div>
 
-      <aside class="aside-stack" aria-label="Хариу өгөх журам">
-        <div class="panel">
-          <p class="section-kicker">БИД ХЭРХЭН ХАРИУЛДАГ ВЭ?</p>
-          <h3>Гурван алхам</h3>
-          <ul class="check-list">
-            <li>Хүсэлтийг хүлээн авч бүртгэнэ.</li>
-            <li>Хариуцсан ажилтан 24 цагийн дотор холбогдоно.</li>
-            <li>Шийдлийг танд мэдэгдэж, шаардлагатай бол дахин холбогдоно.</li>
-          </ul>
-          <p class="aside-note">Гомдлын хувьд захиалгын дугаар, огноо, асуудлын товч тайлбарыг хавсаргавал хурдан шийдвэрлэнэ.</p>
-        </div>
-
-        <div class="panel">
-          <h3>Яаралтай холбоо барих</h3>
-          <p class="aside-text">Хүргэлтийн асуудал, гомдлын хувьд шууд утсаар холбогдоорой.</p>
-          <p class="aside-note is-plain">Утас: +976 1100 0000<br>И-мэйл: hello@khukhtengeri.mn<br>Ажиллах цаг: 10:00–22:00</p>
-        </div>
-
+      <aside class="aside-stack" aria-label="Маягтын тусламж">
         <div class="panel">
           <h3>Түгээмэл асуулт</h3>
           <details>
@@ -187,7 +163,7 @@
           </details>
           <details>
             <summary>Хариуг хэрхэн авах вэ?</summary>
-            <p>Таны оруулсан и-мэйл эсвэл утасны дугаараар холбогдоно. Демо хувилбарт хариу илгээгдэхгүй.</p>
+            <p>Үнэлгээний тойм энэ хуудсанд гарна. И-мэйл, утсаар хариу илгээхгүй.</p>
           </details>
         </div>
       </aside>
