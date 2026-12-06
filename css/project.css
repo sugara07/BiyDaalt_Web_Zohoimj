@@ -99,15 +99,35 @@
 
 .project-booking .booking-heading { padding-block: clamp(24px, 4vw, 48px) 20px; margin: 0; }
 .booking-heading > a { display: inline-flex; align-items: center; min-height: 44px; }
-.project-booking #book { align-items: flex-start; }
-.project-booking #book > .project-paper { width: 100%; }
-.project-booking #booking-foods { display: block; }
-.project-booking #booking-foods article { padding-block: 8px; }
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin-top: 20px;
+}
+.booking-layout > .project-paper { margin: 0; }
+.booking-layout fieldset + fieldset { margin-top: 20px; }
+.booking-layout #reservation-status { grid-column: 1 / -1; margin: 0; }
+.booking-layout .booking-confirm { grid-column: 1 / -1; }
+.booking-layout .submit-btn { width: auto; min-width: min(100%, 260px); }
+.booking-layout #booking-foods article { padding-block: 8px; }
+@media (max-width: 850px) {
+  .booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .booking-layout .submit-btn { width: 100%; }
+}
 #seat-options button, .project-favorite { transition: background-color .18s, border-color .18s; }
 .project-favorite[aria-pressed=true] { background: #fff3ce; border-color: #a47724; }
-@media (min-width: 900px) {
-  .project-booking #book { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); }
+
+.project-hero { padding: clamp(20px, 4vw, 42px) 0 18px; margin-bottom: 18px; }
+.project-hero h1 { font-size: clamp(1.95rem, 4vw, 3rem); }
+.project-hero .project-status { margin: 0; }
+.project-page .inline-check {
+  display: flex; align-items: center; gap: .65rem;
+  min-height: 44px; margin-block: 6px; cursor: pointer;
 }
-@media (min-width: 769px) and (max-width: 899px) {
-  .project-booking #book { flex-direction: column; }
-}
+.inline-check input[type="checkbox"] { width: 20px; height: 20px; margin: 0; flex: none; }
+#visit-spaces .project-tile { display: flex; flex-direction: column; }
+#visit-spaces .project-tile strong { margin-top: auto; }
+#visit-spaces .project-tile a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+.project-form button[type="reset"] { background: #fff; color: #16364c; border: 1px solid #899ba6; }

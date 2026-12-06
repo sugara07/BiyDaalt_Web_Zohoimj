@@ -86,11 +86,28 @@ document.addEventListener("DOMContentLoaded", async function () {
           img.loading = "lazy";
           details.append(img);
         }
+        if (food.imageCaption) details.append(text("small", food.imageCaption));
         details.append(text("h2", food.name));
         const portion = text("p", food.serving);
         portion.className = "menu-portion";
         portion.append(text("strong", money(food.price)));
         card.append(details, portion, text("p", food.ingredients));
+        const actions = document.createElement("div");
+        actions.className = "menu-card-actions";
+        const more = text("a", "Дэлгэрэнгүй");
+        more.href = details.href;
+        more.setAttribute("aria-label", food.name + " — дэлгэрэнгүй");
+        const add = text("button", "Сагсанд нэмэх");
+        add.type = "button";
+        add.setAttribute("aria-label", food.name + " сагсанд нэмэх");
+        const feedback = text("p", "");
+        feedback.className = "menu-cart-message";
+        feedback.setAttribute("role", "status");
+        add.addEventListener("click", () => {
+          if (addToCart(food.id, 1, feedback)) feedback.textContent = food.name + " сагсанд нэмэгдлээ.";
+        });
+        actions.append(more, add);
+        card.append(actions, feedback);
         target.appendChild(card);
       });
     }
@@ -188,8 +205,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         figure.hidden = !dish.image;
         if (dish.image) {
           figure.querySelector("img").src = dish.image;
-          figure.querySelector("img").alt = dish.name;
-          figure.querySelector("figcaption").textContent = dish.name + " · Жишиг дүрслэл";
+          figure.querySelector("img").alt = dish.imageCaption || dish.name;
+          figure.querySelector("figcaption").textContent = dish.imageCaption || dish.name + " · Жишиг дүрслэл";
         }
         const title = text("h2", dish.name);
         title.id = "dish-title";

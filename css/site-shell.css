@@ -231,3 +231,38 @@ main :is(input, select, textarea):focus-visible { outline: 3px solid #125ca1 !im
  .kitchen-links .wrap {width:100%;}
  .kitchen-links a {font-size:.89rem;padding:.8rem .35rem;align-content:center;}
 }
+
+/* Both levels keep their original links. The shared controller folds them in narrow spaces. */
+.site-masthead [hidden] { display: none !important; }
+.nav-ready .masthead-row { display: flex; flex-wrap: nowrap; min-height: 64px; gap: 12px; }
+.nav-ready .primary-links { margin-inline-start: auto; }
+.nav-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+  min-height: 44px; padding: 7px 13px; border: 1px solid #c7beaa; border-radius: 6px;
+  color: #17354a; background: #fffdf7; font: 650 .94rem/1.35 var(--body); cursor: pointer;
+}
+.nav-toggle:hover, .nav-toggle[aria-expanded="true"] { background: #eee7d6; border-color: #a68c5c; }
+.menu-toggle::before {
+  content: ""; width: 17px; height: 12px; border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat;
+}
+.section-toggle::after {
+  content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: rotate(45deg); margin-block-end: 4px;
+}
+.section-toggle[aria-expanded="true"]::after { transform: rotate(225deg); margin-block: 4px 0; }
+.nav-ready .section-links { padding-block: 6px; }
+.nav-ready nav a { min-height: 44px; }
+@media (max-width: 850px) {
+  .nav-ready .masthead-row { flex-wrap: wrap; gap: 6px 10px; min-height: 60px; padding-block: 7px; }
+  .menu-toggle { margin-inline-start: auto; }
+  .nav-ready .primary-links { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .nav-ready .primary-links a, .nav-ready .section-links a { justify-content: flex-start; padding: 8px 12px; font-size: .95rem; }
+  .nav-ready .section-toggle { margin-block-end: 4px; }
+  .nav-ready .section-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+.restaurant-home #menu .food-card { display: flex; flex-direction: column; align-items: stretch; }
+.restaurant-home #menu .food-card p { flex: 1; font-size: .96rem; }
+.restaurant-home #menu .food-card .food-detail-btn { min-height: 44px; font-size: .95rem; }
+.restaurant-home #menu .food-card > a { min-height: 44px; align-items: center; font-size: .93rem; }
+.restaurant-home #menu .cart-controls { justify-content: flex-end; }
