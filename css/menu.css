@@ -131,3 +131,11 @@
   .catalog-filters label:first-child { flex-basis: 100%; }
   .catalog-filters label { flex-basis: 8rem; }
 }
+
+.menu-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: auto 16px 0; padding-top: 14px; }
+.catalog-section .menu-card-actions a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.menu-card-actions button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--navy); border-radius: 6px; background: var(--navy); color: white; font: 650 .93rem var(--body); cursor: pointer; }
+.menu-card-actions button:hover { background: #284d64; }
+.menu-item small { display: block; margin: 5px 16px; color: #535d63; }
+.catalog-section .menu-cart-message:empty { margin: 0; }
+.catalog-section .menu-cart-message:not(:empty) { color: #22543a; }

@@ -87,7 +87,9 @@
       "price": 9000,
       "serving": "1 зүсэм",
       "ingredients": "Аарц, гурил, өндөг, сахар",
-      "allergens": "Сүү, улаан буудайн гурил, өндөг"
+      "allergens": "Сүү, улаан буудайн гурил, өндөг",
+      "image": "../media/tsagaan-idee-poster.jpg",
+      "imageCaption": "Орцын жишээ · Цагаан идээ бэлтгэх үе"
     }
   ],
   "seasonal": [
