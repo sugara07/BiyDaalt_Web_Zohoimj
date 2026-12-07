@@ -254,12 +254,19 @@ main :is(input, select, textarea):focus-visible { outline: 3px solid #125ca1 !im
 .nav-ready .section-links { padding-block: 6px; }
 .nav-ready nav a { min-height: 44px; }
 @media (max-width: 850px) {
-  .nav-ready .masthead-row { flex-wrap: wrap; gap: 6px 10px; min-height: 60px; padding-block: 7px; }
-  .menu-toggle { margin-inline-start: auto; }
-  .nav-ready .primary-links { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .nav-ready .primary-links a, .nav-ready .section-links a { justify-content: flex-start; padding: 8px 12px; font-size: .95rem; }
-  .nav-ready .section-toggle { margin-block-end: 4px; }
-  .nav-ready .section-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .nav-ready .masthead-row { flex-wrap: wrap; justify-content: flex-start; gap: 4px 6px; min-height: 60px; padding-block: 7px; }
+  .nav-ready .menu-toggle { margin-inline-start: auto; }
+  .nav-ready .nav-toggle { padding-inline: 9px; gap: 6px; }
+  .nav-ready .primary-links, .nav-ready .section-links { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+  .nav-ready .primary-links { width: 100%; }
+  .nav-ready .primary-links a, .nav-ready .section-links a {
+    flex: 1 1 calc(50% - 6px); justify-content: flex-start; padding: 8px 10px; font-size: .95rem;
+  }
+}
+@media (max-width: 460px) {
+  .nav-ready .brand-link { font-size: 1.05rem; gap: 5px; }
+  .nav-ready .brand-link img { width: 28px; height: 28px; }
+  .nav-ready .menu-toggle { min-width: 44px; gap: 0; font-size: 0; }
 }
 .restaurant-home #menu .food-card { display: flex; flex-direction: column; align-items: stretch; }
 .restaurant-home #menu .food-card p { flex: 1; font-size: .96rem; }
