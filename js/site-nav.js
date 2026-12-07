@@ -1,28 +1,27 @@
 "use strict";
 
-// The HTML links also work with JavaScript switched off.
+// Without JavaScript both navigation lists remain ordinary visible HTML links.
 const masthead = document.querySelector(".site-masthead");
 const primary = masthead.querySelector(".primary-links");
 const sectionBand = masthead.querySelector(".section-links-band");
 const compactNav = window.matchMedia("(max-width: 850px)");
 
-function navButton(label, target, id) {
+function navButton(label, target, id, className) {
   const button = document.createElement("button");
   target.id = id;
   button.type = "button";
-  button.className = "nav-toggle";
+  button.className = "nav-toggle " + className;
   button.textContent = label;
   button.setAttribute("aria-controls", id);
-  button.setAttribute("aria-expanded", "false");
+  primary.before(button);
   return button;
 }
 
-const menuButton = navButton("Цэс", primary, "primary-navigation");
-const sectionButton = navButton("Дэд цэс", sectionBand, "section-navigation");
-menuButton.classList.add("menu-toggle");
-sectionButton.classList.add("section-toggle");
-primary.before(menuButton);
-primary.after(sectionButton);
+const sectionLabel = sectionBand.querySelector("nav").getAttribute("aria-label");
+const menuButton = navButton("Цэс", primary, "primary-navigation", "menu-toggle");
+const sectionButton = navButton(sectionLabel.replace(" хэсгийн хуудаснууд", ""),
+  sectionBand, "section-navigation", "section-toggle");
+sectionButton.setAttribute("aria-label", sectionLabel);
 
 function showSection(open) {
   sectionBand.hidden = !open;
@@ -30,32 +29,33 @@ function showSection(open) {
 }
 
 function showPrimary(open) {
-  menuButton.hidden = !compactNav.matches;
   primary.hidden = !open;
-  sectionButton.hidden = !open;
   menuButton.setAttribute("aria-expanded", String(open));
-  if (!open) showSection(false);
 }
 
 function resetNavigation() {
-  showSection(false);
-  showPrimary(!compactNav.matches);
+  const wide = !compactNav.matches;
+  menuButton.hidden = wide;
+  sectionButton.hidden = wide;
+  showPrimary(wide);
+  showSection(wide);
 }
 
 menuButton.addEventListener("click", () => showPrimary(primary.hidden));
 sectionButton.addEventListener("click", () => showSection(sectionBand.hidden));
 masthead.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-  if (!sectionBand.hidden) {
-    showSection(false);
-    sectionButton.focus();
-  } else if (compactNav.matches && !primary.hidden) {
+  if (event.key !== "Escape" || !compactNav.matches) return;
+  const inPrimary = primary.contains(event.target) || event.target === menuButton;
+  if (!primary.hidden && (inPrimary || sectionBand.hidden)) {
     showPrimary(false);
     menuButton.focus();
+  } else if (!sectionBand.hidden) {
+    showSection(false);
+    sectionButton.focus();
   }
 });
 document.addEventListener("click", event => {
-  if (!masthead.contains(event.target)) resetNavigation();
+  if (compactNav.matches && !masthead.contains(event.target)) resetNavigation();
 });
 compactNav.addEventListener("change", resetNavigation);
 masthead.classList.add("nav-ready");

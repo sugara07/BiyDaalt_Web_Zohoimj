@@ -8,7 +8,8 @@
       "serving": "5 ширхэг",
       "ingredients": "Үхрийн мах, хонины мах, гурил, сонгино",
       "allergens": "Улаан буудайн гурил",
-      "image": "../media/buuz.png"
+      "image": "../img/menu-buuz.webp",
+      "imageAlt": "Жигнүүрт өрсөн, амсрыг нь чимхэж битүүлсэн бууз"
     },
     {
       "id": "khuushuur",
@@ -18,7 +19,8 @@
       "serving": "3 ширхэг",
       "ingredients": "Мах, гурил, сонгино, тос",
       "allergens": "Улаан буудайн гурил",
-      "image": "../media/huushuur.png"
+      "image": "../img/menu-khuushuur.webp",
+      "imageAlt": "Таваг дээр өрсөн шаргал, хагас дугуй хуушуур"
     },
     {
       "id": "tsuivan",
@@ -28,7 +30,8 @@
       "serving": "1 порц",
       "ingredients": "Мах, гурил, лууван, сонгино",
       "allergens": "Улаан буудайн гурил",
-      "image": "../media/tsuivan.png"
+      "image": "../img/menu-tsuivan.webp",
+      "imageAlt": "Тавган дээр мах, ногоотой хольсон цуйван"
     },
     {
       "id": "khorkhog",
@@ -38,7 +41,8 @@
       "serving": "2–3 хүн",
       "ingredients": "Хонины мах, төмс, лууван",
       "allergens": "Орцыг бодит газраас лавлах",
-      "image": "../media/horhog.png"
+      "image": "../img/menu-khorkhog.webp",
+      "imageAlt": "Тавагласан хорхогийн ястай мах"
     },
     {
       "id": "milk-tea",
@@ -48,7 +52,8 @@
       "serving": "1 аяга",
       "ingredients": "Сүү, цай, ус",
       "allergens": "Сүү",
-      "image": "../media/suuteitsai.png"
+      "image": "../img/menu-milk-tea.webp",
+      "imageAlt": "Цагаан шаазанд аягалсан сүүтэй цай"
     },
     {
       "id": "salad",
@@ -58,7 +63,9 @@
       "serving": "1 таваг",
       "ingredients": "Байцаа, лууван, өргөст хэмх",
       "allergens": "Амтлагчийн орцыг лавлах",
-      "image": "../img/salad.svg"
+      "image": "../img/menu-salad.webp",
+      "imageAlt": "Тавагласан байцаа, лууван, өргөст хэмхийн салат",
+      "imageCaption": "Цэсийн орцоор бүтээсэн AI дүрслэл"
     },
     {
       "id": "airag",
@@ -68,7 +75,8 @@
       "serving": "1 аяга",
       "ingredients": "Гүүний сүү",
       "allergens": "Сүү",
-      "image": "../media/airag.png"
+      "image": "../img/menu-airag.webp",
+      "imageAlt": "Шаазан аяганд хийсэн гүүний айраг"
     },
     {
       "id": "mutton-soup",
@@ -78,7 +86,8 @@
       "serving": "1 аяга",
       "ingredients": "Хонины мах, ногоо, шөл",
       "allergens": "Шөлний амтлагчийг лавлах",
-      "image": "../img/shul.svg"
+      "image": "../img/menu-mutton-soup.webp",
+      "imageAlt": "Аягатай тунгалаг шөлөнд чанасан ястай хонины мах, төмс"
     },
     {
       "id": "curd-cake",
@@ -88,8 +97,9 @@
       "serving": "1 зүсэм",
       "ingredients": "Аарц, гурил, өндөг, сахар",
       "allergens": "Сүү, улаан буудайн гурил, өндөг",
-      "image": "../media/tsagaan-idee-poster.jpg",
-      "imageCaption": "Орцын жишээ · Цагаан идээ бэлтгэх үе"
+      "image": "../img/menu-curd-cake.webp",
+      "imageAlt": "Тавган дээрх шаргал оройтой, цайвар аарцан дүүргэлттэй нэг зүсэм бялуу",
+      "imageCaption": "Цэсийн орцоор бүтээсэн AI дүрслэл"
     }
   ],
   "seasonal": [
