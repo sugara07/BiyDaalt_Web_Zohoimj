@@ -82,16 +82,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (food.image) {
           const img = document.createElement("img");
           img.src = food.image;
-          img.alt = "";
+          img.alt = food.imageAlt || food.name;
+          img.width = 800;
+          img.height = 600;
           img.loading = "lazy";
           details.append(img);
         }
-        if (food.imageCaption) details.append(text("small", food.imageCaption));
         details.append(text("h2", food.name));
         const portion = text("p", food.serving);
         portion.className = "menu-portion";
         portion.append(text("strong", money(food.price)));
-        card.append(details, portion, text("p", food.ingredients));
+        const ingredients = text("p", food.ingredients);
+        ingredients.className = "menu-ingredients";
+        card.append(details, portion, ingredients);
         const actions = document.createElement("div");
         actions.className = "menu-card-actions";
         const more = text("a", "Дэлгэрэнгүй");
@@ -205,8 +208,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         figure.hidden = !dish.image;
         if (dish.image) {
           figure.querySelector("img").src = dish.image;
-          figure.querySelector("img").alt = dish.imageCaption || dish.name;
-          figure.querySelector("figcaption").textContent = dish.imageCaption || dish.name + " · Жишиг дүрслэл";
+          figure.querySelector("img").alt = dish.imageAlt || dish.name;
+          figure.querySelector("figcaption").textContent = dish.imageCaption || dish.name;
         }
         const title = text("h2", dish.name);
         title.id = "dish-title";

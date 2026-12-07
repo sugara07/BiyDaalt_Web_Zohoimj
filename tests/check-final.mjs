@@ -53,20 +53,36 @@ for (const [member, pages] of [...memberPages, ["recipedelge.html"]].entries()) 
         const response = await go(page, path);
         assert.equal(response.status(), 200, path);
         await page.waitForLoadState("load");
-        const menu = page.getByRole("button", { name: "Цэс", exact: true });
-        const section = page.getByRole("button", { name: "Дэд цэс", exact: true });
-        if (width <= 850) {
+        const menu = page.locator(".menu-toggle");
+        const section = page.locator(".section-toggle");
+        const primary = page.locator("#primary-navigation");
+        const secondary = page.locator("#section-navigation");
+        const narrow = width <= 850;
+        assert.equal(await menu.isVisible(), narrow);
+        assert.equal(await section.isVisible(), narrow);
+        assert.equal(await primary.isVisible(), !narrow);
+        assert.equal(await secondary.isVisible(), !narrow);
+        if (narrow) {
+          assert.ok((await page.locator("header").boundingBox()).height <= 72, "Compact closed navigation");
           assert.equal(await menu.getAttribute("aria-expanded"), "false");
-          await menu.focus();
+          assert.equal(await section.getAttribute("aria-expanded"), "false");
+          await section.press("Space");
+          assert.equal(await section.getAttribute("aria-expanded"), "true");
+          assert.equal(await secondary.isVisible(), true);
+          assert.equal(await primary.isVisible(), false);
           await menu.press("Enter");
           assert.equal(await menu.getAttribute("aria-expanded"), "true");
+          assert.equal(await secondary.isVisible(), true);
         } else {
-          assert.equal(await menu.count(), 0);
+          const rows = await primary.locator("a").evaluateAll(links =>
+            links.map(link => Math.round(link.getBoundingClientRect().top)));
+          assert.equal(new Set(rows).size, 1, "Six desktop sections share one row");
+          assert.ok((await secondary.boundingBox()).y >= (await primary.boundingBox()).y);
         }
-        assert.equal(await section.getAttribute("aria-expanded"), "false");
-        await section.focus();
-        await section.press("Space");
-        assert.equal(await section.getAttribute("aria-expanded"), "true");
+        const expected = member >= 5 ? [...memberPages[5], "recipedelge.html"] : memberPages[member];
+        const actual = await secondary.locator("a:visible").evaluateAll(links =>
+          links.map(link => new URL(link.href).pathname.slice(1)));
+        assert.deepEqual(actual.sort(), expected.map(path => path.split("?")[0]).sort());
         const problems = await page.evaluate(async (sections) => {
           await document.fonts.ready;
           const issues = [];
@@ -107,13 +123,21 @@ for (const [member, pages] of [...memberPages, ["recipedelge.html"]].entries()) 
           return issues;
         }, primaryPaths);
         assert.deepEqual(problems, [], path + " at " + width + "px: " + problems.join(", "));
-        await page.keyboard.press("Escape");
-        assert.equal(await section.getAttribute("aria-expanded"), "false");
-        assert.equal(await section.evaluate(el => el === document.activeElement), true);
-        if (width <= 850) {
+        if (narrow) {
+          await primary.locator("a").first().focus();
           await page.keyboard.press("Escape");
           assert.equal(await menu.getAttribute("aria-expanded"), "false");
           assert.equal(await menu.evaluate(el => el === document.activeElement), true);
+          assert.equal(await secondary.isVisible(), true);
+          await secondary.locator("a").first().focus();
+          await page.keyboard.press("Escape");
+          assert.equal(await section.getAttribute("aria-expanded"), "false");
+          assert.equal(await section.evaluate(el => el === document.activeElement), true);
+          assert.equal(await primary.isVisible(), false);
+        } else {
+          await secondary.locator("a").first().focus();
+          await page.keyboard.press("Escape");
+          assert.equal(await secondary.isVisible(), true);
         }
       }
     }
@@ -560,7 +584,7 @@ test("Booking · browser storage rejects write, no confirmation number or fabric
 test("Server · public asset MIME, length and matching HEAD/GET metadata", async () => {
   for (const [path, type] of [
     ["/css/site-shell.css", "text/css"], ["/js/lab6.js", "javascript"], ["/data/menu.json", "application/json"],
-    ["/img/buuz.svg", "image/svg+xml"], ["/media/airag.png", "image/png"], ["/fonts/Rubik.woff", "font/woff"],
+    ["/img/menu-buuz.webp", "image/webp"], ["/img/buuz.svg", "image/svg+xml"], ["/media/airag.png", "image/png"], ["/fonts/Rubik.woff", "font/woff"],
     ["/fragments/news-notice.html", "text/html"], ["/media/buuz-poster.jpg", "image/jpeg"],
   ]) {
     const get = await fetch(base + path);

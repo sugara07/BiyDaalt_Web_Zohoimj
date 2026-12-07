@@ -136,6 +136,11 @@
           el.cells[1].textContent = item.serving;
           el.cells[2].textContent = money(item.price);
         } else {
+          const photo = el.querySelector("img");
+          if (item.image) {
+            photo.src = new URL(item.image, new URL("data/menu.json", document.baseURI)).href;
+            photo.alt = item.imageAlt || item.name;
+          }
           el.querySelector("figcaption span").textContent = item.name;
           el.querySelector(".price").textContent = money(item.price);
           el.querySelector("p").textContent = item.serving + " · " + item.ingredients;
