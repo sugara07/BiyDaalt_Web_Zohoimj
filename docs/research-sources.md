@@ -71,3 +71,22 @@
 2026-12-04-нд багшийн өмнө хавсаргасан F.ITM202 DOCX, Team 4-ийн Drive хавтас дахь эхний танилцуулга ба эх кодын багц, ирүүлсэн Lab 4–6 архив, PR #1–11-ийн холбогдох түүхийг тулгав. Нэрийн төгсгөлд (2)(2) орсон тусдаа DOCX болон гишүүн бүрийн зургаан анхны лабораторийн зааврыг бүрэн баталгаажуулах эх олдоогүй.
 
 2026-12-04-ний дахин хяналтаар `F.ITM202 Self study (2)(2).docx` удирдамжийн 4 хуудсыг уншиж, хоёр үе шатны үнэлгээ, гишүүний таван хуудас, бие даасан лабораторийн нөхцөлийг тулгав. Гишүүн бүрийн зургаан анхны лабораторийн тусдаа заавар болон хувийн гүйцэтгэлийг бүрэн баталгаажуулаагүй хэвээр. `cooking.html` дахь эх сурвалжгүй таван хэрэглэгчийн үнэлгээний тоог нэгдсэн хувилбараас хасав; статик түүхэн tag-ийг өөрчлөөгүй.
+
+
+<a id="menu-photos"></a>
+
+## Цэсийн зураг · 2026-12-07
+
+Каталог, хоолны дэлгэрэнгүй, нүүрийн дөрвөн карт болон жорын хуудсанд нэг хоол ижил зурагтай. Доорх гэрэл зургийг хоолыг голлуулан 4:3 харьцаанд хүрээлж, 800 × 600 px WebP болгон багасгасан. Гэрэл зургийн хувилбар бүр эхийнхээ лицензээр түгээгдэнэ. Ногооны салат, аарцтай бялуунд цэсийн орцод тохируулж үүсгэсэн жишиг дүрслэл ашиглав. Хонины шөлний зурагт Буриадад тавагласан хонины махан шөл (бүхлээр) харагдана.
+
+| Хоол ба файл (`img/`) | Зохиогч | Эх бүтээл | Ашиглах нөхцөл |
+| --- | --- | --- | --- |
+| Бууз · `menu-buuz.webp` | Mizu_Basyo | [Buuz.jpg](https://commons.wikimedia.org/wiki/File:Buuz.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Хуушуур · `menu-khuushuur.webp` | Tamorlan (Jens courtesy) | [MongolFood01.jpg](https://commons.wikimedia.org/wiki/File:MongolFood01.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Цуйван · `menu-tsuivan.webp` | Brücke-Osteuropa | [Mongolian Cuisine 01.JPG](https://commons.wikimedia.org/wiki/File:Mongolian_Cuisine_01.JPG) | Зохиогч нийтийн өмчид шилжүүлсэн (public domain) |
+| Хорхог · `menu-khorkhog.webp` | Mizu_Basyo | [Khorkhog.jpg](https://commons.wikimedia.org/wiki/File:Khorkhog.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Сүүтэй цай · `menu-milk-tea.webp` | Takoradee | [Tsai.JPG](https://commons.wikimedia.org/wiki/File:Tsai.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Ногооны салат · `menu-salad.webp` | OpenAI ImageGen | OpenAI ImageGen | Төслийн захиалгаар үүсгэсэн жишиг дүрслэл |
+| Айраг · `menu-airag.webp` | Takoradee | [Bowl of Kumis.JPG](https://commons.wikimedia.org/wiki/File:Bowl_of_Kumis.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Хонины шөл · `menu-mutton-soup.webp` | Аркадий Зарубин | [Buhler-borgoy.jpg](https://commons.wikimedia.org/wiki/File:Buhler-borgoy.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Аарцтай бялуу · `menu-curd-cake.webp` | OpenAI ImageGen | OpenAI ImageGen | Төслийн захиалгаар үүсгэсэн жишиг дүрслэл |
